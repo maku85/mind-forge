@@ -1,0 +1,200 @@
+{
+  "HomePage": {
+    "title": "Mind Forge",
+    "subtitle": "Cognitive Enhancement Platform"
+  },
+  "Header": {
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "DailyTraining": {
+    "title": "Daily Routine",
+    "subtitle": "Personalized training for your brain",
+    "start": "Start Session",
+    "loading": "Generating routine...",
+    "motivationReady": "Are you ready for today's challenge? Focus on speed!",
+    "motivationExcellent": "You were excellent yesterday! Today let's aim for perfection.",
+    "motivationCalm": "Every small step counts. Today let's train with calm and precision.",
+    "sessionTargetPrefix": "Aim to exceed",
+    "sessionTargetSuffix": "total points!",
+    "delayed-recall": {
+      "words": "Apple,Cloud,River,Window,Table,Bread,Guitar,Mountain,Bridge,Watch"
+    }
+  },
+  "Games": {
+    "whyUseful": "Why is it useful?",
+    "realExample": "Real Example",
+    "exploreTitle": "Explore Games",
+    "trainsLabel": "What it trains:",
+    "memory-sequence": {
+      "name": "Memory Sequence",
+      "description": "Repeat the sequence of lights in this Simon-style game.",
+      "instruction": "Watch the sequence of colors and repeat it correctly. Train your short-term visual memory.",
+      "trains": "Visual working memory and planning ability.",
+      "watch": "Watch Carefully",
+      "repeat": "Repeat the Sequence",
+      "error": "Error!"
+    },
+    "go-no-go": {
+      "name": "Attention Control",
+      "description": "Train impulse control and reflexes by ignoring false targets.",
+      "instruction": "Test your impulse control. PRESS on green, IGNORE on red.",
+      "trains": "Inhibition system and focused concentration.",
+      "wait": "Waiting...",
+      "reflexes": "Reflexes",
+      "inhibition": "Inhibition",
+      "speed": "Speed",
+      "restart": "Restart",
+      "feedback": {
+        "focus": "Focus on impulse control",
+        "excellent": "Excellent control!",
+        "precision": "Great precision!",
+        "good": "Great training!"
+      }
+    },
+    "visual-search": {
+      "name": "Selective Attention",
+      "description": "Find the different element as fast as possible.",
+      "instruction": "Find the target among the distractors as fast as possible. Train your selective attention.",
+      "trains": "Selective attention, visual scanning.",
+      "find": "Find the target!",
+      "target": "Target",
+      "distractor": "Distractor",
+      "restart": "Restart Session"
+    },
+    "pattern-match": {
+      "name": "Logical Reasoning",
+      "description": "Complete the sequence by identifying the logical pattern.",
+      "instruction": "Memorize the pattern and reproduce it. Improves spatial memory.",
+      "trains": "Logical reasoning, pattern recognition.",
+      "complete": "Complete the Pattern"
+    },
+    "task-switch": {
+      "name": "Cognitive Flexibility",
+      "description": "Adapt quickly to rule changes between color and shape.",
+      "instruction": "Adapt to changing rules. Improves cognitive flexibility.",
+      "trains": "Cognitive flexibility, mental switching.",
+      "rule": "Current Rule",
+      "color": "COLOR",
+      "shape": "SHAPE",
+      "blue": "BLUE",
+      "purple": "PURPLE"
+    },
+    "n-back": {
+      "name": "Working Memory",
+      "description": "Recognize if the current stimulus matches the one N steps back.",
+      "instruction": "Does the current stimulus match the one {n} steps back? Train your working memory and mental updating.",
+      "trains": "Working memory, updating.",
+      "match": "Match",
+      "noMatch": "No Match"
+    },
+    "stroop": {
+      "name": "Cognitive Control",
+      "description": "Select the ink color ignoring the meaning of the word.",
+      "instruction": "Identify the COLOR of the text, ignoring the word itself. Trains inhibition.",
+      "trains": "Inhibition, executive control.",
+      "red": "RED",
+      "blue": "BLUE",
+      "green": "GREEN",
+      "yellow": "YELLOW"
+    },
+    "rapid-categorization": {
+      "name": "Cognitive Speed",
+      "description": "Rapidly classify numerical stimuli as even or odd.",
+      "instruction": "Classify stimuli as fast as possible. Boosts processing speed.",
+      "trains": "Processing speed, decision speed."
+    },
+    "sustained-attention": {
+      "name": "Sustained Attention",
+      "description": "Maintain focus over time reacting only to specific targets.",
+      "instruction": "Stay focused for a long duration and respond only to targets. Improves long-term focus.",
+      "trains": "Sustained attention, vigilance, mental endurance."
+    },
+    "delayed-recall": {
+      "name": "Delayed Recall",
+      "description": "Recall items presented at the start of the session.",
+      "instruction": "Recall the words you memorized at the start of the session.",
+      "trains": "Long-term consolidation, interference resistance."
+    }
+  },
+  "Statistics": {
+    "title": "Your Progress"
+  },
+  "Dashboard": {
+    "totalSessions": "Total Sessions",
+    "bestScore": "Best Score",
+    "weeklyAverage": "Weekly Average",
+    "trendTitle": "30-Day Trend",
+    "liveMetrics": "Live Metrics",
+    "insufficientData": "Insufficient data to generate trend chart. Keep training!",
+    "performanceByDomain": "Performance by Domain",
+    "coachAnalysis": "AI Coach Analysis 🤖",
+    "mentalBalance": "Mental Balance",
+    "optimizeRoutine": "Optimize your routine",
+    "balanceDescription": "Your profile is based on the latest sessions. Mind Forge will automatically adapt the games in upcoming daily sessions to target weaker areas.",
+    "improved": "improved by",
+    "thisWeek": "this week",
+    "dedicateMoreTime": "Spend a little more time on",
+    "inNextSessions": "in the next sessions",
+    "milestoneReached": "Milestone reached",
+    "sessionsCompleted": "sessions completed",
+    "keepGoingText": "Keep it up! Consistency is the secret to cognitive success.",
+    "greatJob": "Great job",
+    "analysisTitle": "Progress Analysis",
+    "activityHistory": "Activity History",
+    "exercisesCompleted": "exercises completed"
+  },
+  "Categories": {
+    "memory": "Memory",
+    "attention": "Attention",
+    "inhibition": "Inhibition",
+    "flexibility": "Flexibility",
+    "speed": "Processing Speed"
+  },
+  "Profile": {
+    "title": "Cognitive Profile",
+    "noProfile": "No profile found",
+    "noProfileDesc": "Complete at least one daily session to generate your cognitive profile.",
+    "startTraining": "Start Training",
+    "lastUpdated": "Last updated",
+    "analytics": "Mind Forge Analytics",
+    "back": "Back",
+    "lastSessionDetails": "Last Session Details",
+    "rating": {
+      "Elite": "Elite",
+      "Advanced": "Advanced",
+      "Solid": "Solid",
+      "Developing": "Developing",
+      "Beginner": "Beginner"
+    }
+  },
+  "Common": {
+    "back": "Back",
+    "score": "Score",
+    "accuracy": "Accuracy",
+    "round": "Round",
+    "correct": "Correct",
+    "errors": "Errors",
+    "time": "Time",
+    "seconds": "s",
+    "startGame": "Start Game",
+    "next": "Next",
+    "finish": "Finish",
+    "quit": "Quit",
+    "level": "Level"
+  },
+  "GameTransitions": {
+    "greatJob": "Great Job!",
+    "nextGame": "Next Game",
+    "prepairing": "Preparing...",
+    "sessionComplete": "Session Complete!",
+    "calculating": "Calculating your cognitive profile...",
+    "viewResults": "View Results",
+    "memorizeTitle": "Memorization",
+    "memorizePrompt": "Memorize these words. You will be asked to recall them later.",
+    "goalMet": "Target Reached",
+    "keepGoing": "Keep Training",
+    "great": "Great",
+    "needsWork": "Keep Practicing"
+  }
+}

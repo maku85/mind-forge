@@ -1,0 +1,209 @@
+{
+  "HomePage": {
+    "title": "Mind Forge",
+    "subtitle": "Piattaforma di Potenziamento Cognitivo"
+  },
+  "Header": {
+    "progress": "Progressi",
+    "profile": "Profilo"
+  },
+  "DailyTraining": {
+    "title": "Routine Giornaliera",
+    "subtitle": "Allenamento personalizzato per la tua mente",
+    "start": "Inizia Sessione",
+    "loading": "Generazione routine...",
+    "motivationReady": "Sei pronto per la sfida di oggi? Concentrati sulla velocità!",
+    "motivationExcellent": "Ieri sei stato eccellente! Oggi puntiamo alla perfezione.",
+    "motivationCalm": "Ogni piccolo passo conta. Oggi alleniamoci con calma e precisione.",
+    "sessionTargetPrefix": "Punta a superare i",
+    "sessionTargetSuffix": "punti totali!",
+    "delayed-recall": {
+      "words": "Mela,Nuvola,Fiume,Finestra,Tavolo,Pane,Chitarra,Montagna,Ponte,Orologio"
+    }
+  },
+  "Games": {
+    "whyUseful": "Perché è utile?",
+    "realExample": "Esempio Reale",
+    "exploreTitle": "Esplora i Giochi",
+    "trainsLabel": "Cosa Allena:",
+    "memory-sequence": {
+      "name": "Memory Sequence",
+      "description": "Ripeti la sequenza luminosa in questo gioco stile Simon.",
+      "instruction": "Osserva la sequenza di colori e ripetila correttamente. Allena la tua memoria visiva a breve termine.",
+      "trains": "Memoria di lavoro visiva e capacità di pianificazione.",
+      "watch": "Osserva con Attenzione",
+      "repeat": "Ripeti la Sequenza",
+      "error": "Errore!"
+    },
+    "go-no-go": {
+      "name": "Controllo Attenzione",
+      "description": "Allena il controllo degli impulsi e i riflessi ignorando i falsi target.",
+      "instruction": "Metti alla prova il controllo dei tuoi impulsi. PREMI sul verde, IGNORA il rosso.",
+      "trains": "Sistema di inibizione e concentrazione focalizzata.",
+      "wait": "In attesa...",
+      "reflexes": "Riflessi",
+      "inhibition": "Inibizione",
+      "speed": "Velocità",
+      "restart": "Ricomincia",
+      "feedback": {
+        "focus": "Concentrati sul controllo dell'impulso",
+        "excellent": "Controllo eccellente!",
+        "precision": "Grande precisione!",
+        "good": "Ottimo allenamento!"
+      }
+    },
+    "visual-search": {
+      "name": "Attenzione Selettiva",
+      "description": "Trova l'elemento diverso il più velocemente possibile.",
+      "instruction": "Trova il target tra i distrattori il più velocemente possibile. Allena la tua attenzione selettiva.",
+      "trains": "Attenzione selettiva, scanning visivo.",
+      "find": "Trova il target!",
+      "target": "Target",
+      "distractor": "Distrattore",
+      "restart": "Ricomincia Sessione"
+    },
+    "pattern-match": {
+      "name": "Ragionamento Logico",
+      "description": "Completa la sequenza individuando lo schema logico.",
+      "instruction": "Memorizza lo schema e riproducilo. Migliora la memoria spaziale.",
+      "trains": "Ragionamento logico, riconoscimento di pattern.",
+      "complete": "Completa lo schema"
+    },
+    "task-switch": {
+      "name": "Flessibilità Cognitiva",
+      "description": "Adattati rapidamente al cambio di regole tra colore e forma.",
+      "instruction": "Adattati alle regole che cambiano. Migliora la flessibilità cognitiva.",
+      "trains": "Flessibilità cognitiva, switching mentale.",
+      "rule": "Regola Corrente",
+      "color": "COLORE",
+      "shape": "FORMA",
+      "blue": "BLU",
+      "purple": "VIOLA"
+    },
+    "n-back": {
+      "name": "Memoria di Lavoro",
+      "description": "Riconosci se lo stimolo corrente è uguale a quello di N passi prima.",
+      "instruction": "Lo stimolo attuale corrisponde a quello di {n} passi fa? Allena la memoria di lavoro e l'aggiornamento mentale.",
+      "trains": "Memoria di lavoro, aggiornamento mentale.",
+      "match": "Corrisponde",
+      "noMatch": "Non Corrisponde"
+    },
+    "stroop": {
+      "name": "Stroop Task",
+      "description": "Identifica il colore del testo, ignorando la parola stessa.",
+      "instruction": "Identifica il colore del testo, ignorando la parola stessa. Allena l'inibizione.",
+      "trains": "Inibizione cognitiva, controllo dell'interferenza."
+    },
+    "rapid-categorization": {
+      "name": "Velocità Cognitiva",
+      "description": "Classifica rapidamente gli stimoli numerici come pari o dispari.",
+      "instruction": "Classifica gli stimoli il più velocemente possibile. Aumenta la velocità di elaborazione.",
+      "trains": "Velocità di elaborazione, velocità decisionale.",
+      "even": "PARI",
+      "odd": "DISPARI",
+      "classify": "Classifica"
+    },
+    "sustained-attention": {
+      "name": "Attenzione Sostenuta",
+      "description": "Mantieni la concentrazione nel tempo reagendo solo ai target specifici.",
+      "instruction": "Rimani focalizzato per una lunga durata e rispondi solo ai target. Migliora il focus a lungo termine.",
+      "trains": "Attenzione sostenuta, vigilanza, resistenza mentale.",
+      "vigilance": "Vigilanza e Attenzione",
+      "hitRate": "Hit Rate",
+      "falseAlarms": "Falsi Allarmi"
+    },
+    "delayed-recall": {
+      "name": "Recupero Ritardato",
+      "description": "Richiama gli oggetti presentati all'inizio della sessione.",
+      "instruction": "Richiama le parole che hai memorizzato all'inizio della sessione.",
+      "trains": "Consolidamento a lungo termine, resistenza all'interferenza.",
+      "consolidation": "Consolidamento Memoria",
+      "hits": "Target Corretti",
+      "intruders": "Intrusi (Errori)",
+      "prompt": "Quali erano i 5 termini mostrati all'inizio della sessione?",
+      "confirm": "Conferma Scelte",
+      "finalRecall": "Richiamo Finale",
+      "words": "Vento,Tavolo,Smeraldo,Lampada,Sentiero,Quadro,Orologio,Girasole,Bussola,Specchio,Nuvola,Ponte,Castello,Viaggio,Sogno"
+    }
+  },
+  "GameTransitions": {
+    "greatJob": "Ottimo Lavoro!",
+    "nextGame": "Prossimo Gioco",
+    "prepairing": "Preparazione...",
+    "sessionComplete": "Sessione Completata!",
+    "calculating": "Calcolo del tuo profilo cognitivo...",
+    "viewResults": "Vedi Risultati",
+    "memorizeTitle": "Memorizzazione",
+    "memorizePrompt": "Memorizza queste parole. Ti verrà chiesto di richiamarle più tardi.",
+    "goalMet": "Obiettivo Raggiunto",
+    "keepGoing": "Continua ad Allenarti",
+    "great": "Ottimo",
+    "needsWork": "Continua a Praticare"
+  },
+  "Statistics": {
+    "title": "Il Tuo Progresso"
+  },
+  "Dashboard": {
+    "totalSessions": "Sessioni Totali",
+    "bestScore": "Miglior Punteggio",
+    "weeklyAverage": "Media Settimanale",
+    "trendTitle": "Trend ultimi 30 giorni",
+    "liveMetrics": "Metriche Live",
+    "insufficientData": "Dati insufficienti per generare il grafico trend. Continua ad allenarti!",
+    "performanceByDomain": "Performance per Dominio",
+    "coachAnalysis": "Analisi del Coach AI 🤖",
+    "mentalBalance": "Equilibrio Mentale",
+    "optimizeRoutine": "Ottimizza la tua routine",
+    "balanceDescription": "Il tuo profilo è basato sulle ultime sessioni. Per migliorare le aree più deboli, Mind Forge adatterà automaticamente i giochi nelle prossime sessioni giornaliere.",
+    "improved": "è migliorata del",
+    "thisWeek": "questa settimana",
+    "dedicateMoreTime": "Dedica un po' più di tempo alla sezione",
+    "inNextSessions": "nelle prossime sessioni",
+    "milestoneReached": "Traguardo raggiunto",
+    "sessionsCompleted": "sessioni completate",
+    "keepGoingText": "Continua così! La costanza è il segreto del successo cognitivo.",
+    "greatJob": "Ottimo lavoro",
+    "analysisTitle": "Analisi Progressi",
+    "activityHistory": "Cronologia Attività",
+    "exercisesCompleted": "esercizi completati"
+  },
+  "Categories": {
+    "memory": "Memoria",
+    "attention": "Attenzione",
+    "inhibition": "Inibizione",
+    "flexibility": "Flessibilità",
+    "speed": "Velocità"
+  },
+  "Profile": {
+    "title": "Profilo Cognitivo",
+    "noProfile": "Nessun profilo trovato",
+    "noProfileDesc": "Completa almeno una sessione giornaliera per generare il tuo profilo cognitivo.",
+    "startTraining": "Inizia Allenamento",
+    "lastUpdated": "Ultimo aggiornamento",
+    "analytics": "Mind Forge Analytics",
+    "back": "Indietro",
+    "lastSessionDetails": "Dettagli Ultima Sessione",
+    "rating": {
+      "Elite": "Elite",
+      "Advanced": "Avanzato",
+      "Solid": "Solido",
+      "Developing": "In Sviluppo",
+      "Beginner": "Principiante"
+    }
+  },
+  "Common": {
+    "back": "Indietro",
+    "score": "Punteggio",
+    "accuracy": "Accuratezza",
+    "round": "Round",
+    "correct": "Corrette",
+    "errors": "Errori",
+    "time": "Tempo",
+    "seconds": "s",
+    "startGame": "Inizia Gioco",
+    "next": "Avanti",
+    "finish": "Finisci",
+    "quit": "Esci",
+    "level": "Livello"
+  }
+}
