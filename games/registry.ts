@@ -75,7 +75,7 @@ export const gamesRegistry: GameConfig[] = [
     id: "pattern-match",
     name: "Ragionamento Logico",
     description: "Completa la sequenza individuando lo schema logico.",
-    category: "speed",
+    category: "flexibility",
     color: "bg-amber-500",
     component: PatternMatch,
     benefits: {

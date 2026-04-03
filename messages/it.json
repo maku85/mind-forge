@@ -143,6 +143,10 @@
   "Statistics": {
     "title": "Il Tuo Progresso"
   },
+  "DailyProgress": {
+    "feedbackDefault": "Ottimo lavoro per aver mantenuto la mente attiva oggi!",
+    "feedbackWithSkills": "Oggi hai allenato {skills}. Ottima costanza!"
+  },
   "Dashboard": {
     "totalSessions": "Sessioni Totali",
     "bestScore": "Miglior Punteggio",

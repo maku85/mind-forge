@@ -120,6 +120,10 @@
   "Statistics": {
     "title": "Your Progress"
   },
+  "DailyProgress": {
+    "feedbackDefault": "Great job keeping your mind active today!",
+    "feedbackWithSkills": "Today you trained {skills}. Great consistency!"
+  },
   "Dashboard": {
     "totalSessions": "Total Sessions",
     "bestScore": "Best Score",
