@@ -23,7 +23,6 @@
   },
   "Games": {
     "whyUseful": "Why is it useful?",
-    "realExample": "Real Example",
     "exploreTitle": "Explore Games",
     "trainsLabel": "What it trains:",
     "memory-sequence": {
@@ -111,10 +110,12 @@
       "trains": "Sustained attention, vigilance, mental endurance."
     },
     "delayed-recall": {
+      "confirm": "Confirm",
       "name": "Delayed Recall",
       "description": "Recall items presented at the start of the session.",
       "instruction": "Recall the words you memorized at the start of the session.",
-      "trains": "Long-term consolidation, interference resistance."
+      "trains": "Long-term consolidation, interference resistance.",
+      "prompt": "Recall the words you memorized at the start of the session."
     }
   },
   "Statistics": {

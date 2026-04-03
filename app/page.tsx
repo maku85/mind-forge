@@ -8,8 +8,8 @@ export default function RootPage() {
 
   useEffect(() => {
     const languages = window.navigator.languages || [window.navigator.language];
-    const hasIt = languages.some(lang => lang.toLowerCase().startsWith('it'));
-    
+    const hasIt = languages.some((lang) => lang.toLowerCase().startsWith("it"));
+
     if (hasIt) {
       router.replace("/it");
     } else {
