@@ -74,7 +74,11 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
 
   // 1. MEMORY: N-Back + Memory Sequence + Delayed Recall (Consolidation)
   const memNBack = getGameAvg("n-back");
-  const memSeq = getGameAvg("memory-sequence");
+  // memory-sequence historically stored raw level (1-12+), normalize to 0-100
+  const memSeqRaw = getGameAvg("memory-sequence");
+  const memSeq = memSeqRaw > 0 && memSeqRaw <= 20
+    ? Math.min(100, Math.round((memSeqRaw / 12) * 100))
+    : memSeqRaw;
   const memConsolidation = getGameAvg("delayed-recall");
   
   // Weighting: 40% Consolidation, 30% N-Back, 30% Sequence

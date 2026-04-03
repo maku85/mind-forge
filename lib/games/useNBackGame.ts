@@ -86,7 +86,6 @@ export function useNBackGame(options: NBackOptions = {}) {
       setFeedback({ show: false });
       if (currentRound + 1 < roundsCount) {
         setCurrentRound(prev => prev + 1);
-        startTimeRef.current = Date.now();
         hasRespondedRef.current = false;
       } else {
         setStatus("finished");
@@ -97,6 +96,7 @@ export function useNBackGame(options: NBackOptions = {}) {
   // Auto-advance if no response
   useEffect(() => {
     if (status === "playing" && !hasRespondedRef.current) {
+        startTimeRef.current = Date.now();
         timerRef.current = setTimeout(() => {
             // If no response, count as incorrect if it WAS a match
             const actualIsMatch = currentRound >= nLevel && 
@@ -118,7 +118,6 @@ export function useNBackGame(options: NBackOptions = {}) {
                 setFeedback({ show: false });
                 if (currentRound + 1 < roundsCount) {
                     setCurrentRound(prev => prev + 1);
-                    startTimeRef.current = Date.now();
                     hasRespondedRef.current = false;
                 } else {
                     setStatus("finished");

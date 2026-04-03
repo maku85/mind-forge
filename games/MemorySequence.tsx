@@ -43,10 +43,12 @@ export default function MemorySequence({ name, onGameFinish, hideHeader, options
   // Finalize the score on game over. The final achieved score is the length user successfully recalled.
   useEffect(() => {
     if (status === "game_over") {
-      const finalScore = sequenceLength > 1 ? sequenceLength - 1 : 0;
-      finalizeScore(finalScore);
+      const level = sequenceLength > 1 ? sequenceLength - 1 : 0;
+      // Normalize to 0-100: level 12 = 100 (benchmark for elite performance)
+      const normalizedScore = Math.min(100, Math.round((level / 12) * 100));
+      finalizeScore(level); // keep raw level for UI display ("Level: 8")
       if (onGameFinish) {
-        setTimeout(() => onGameFinish(finalScore, { accuracy: 100, level: finalScore }), 1500);
+        setTimeout(() => onGameFinish(normalizedScore, { accuracy: 100, level }), 1500);
       }
     }
   }, [status, sequenceLength, finalizeScore, onGameFinish]);

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useState, useEffect, useMemo } from "react";
 import { getGameById } from "@/games";
+import { getCognitiveProfile } from "@/lib/storage";
 import { useDailyProgress } from "@/lib/useDailyProgress";
 import { useDailyRoutineAdvanced } from "@/lib/useDailyRoutineAdvanced";
 import ProgressDashboardAdvanced from "@/components/ProgressDashboardAdvanced";
@@ -26,7 +27,8 @@ export default function DailyContent() {
   const [sessionRecallTargets, setSessionRecallTargets] = useState<string[]>([]);
   
   const { history, recordSession, generateFeedback } = useDailyProgress();
-  const { sequence: rawRoutine, motivationalMessage, sessionTarget, estimatedTotalScore } = useDailyRoutineAdvanced(history);
+  const cognitiveProfile = useMemo(() => getCognitiveProfile(), []);
+  const { sequence: rawRoutine, motivationalMessage, sessionTarget, estimatedTotalScore } = useDailyRoutineAdvanced(history, cognitiveProfile);
 
   // Inject Delayed Recall as the last game of every session
   const routine = useMemo(() => {
@@ -62,15 +64,19 @@ export default function DailyContent() {
           setStep("playing");
         } else {
           // Finalize session
-          const session = recordSession(scores, metrics);
+          recordSession(scores, metrics);
           
-          import("@/lib/computeCognitiveProfile").then(({ computeCognitiveProfile }) => {
-            import("@/lib/storage").then(({ saveCognitiveProfile, getDailyHistory }) => {
-               const updatedHistory = getDailyHistory();
-               const profile = computeCognitiveProfile(updatedHistory);
-               saveCognitiveProfile(profile);
-            });
-          });
+          (async () => {
+            try {
+              const { computeCognitiveProfile } = await import("@/lib/computeCognitiveProfile");
+              const { saveCognitiveProfile, getDailyHistory } = await import("@/lib/storage");
+              const updatedHistory = getDailyHistory();
+              const profile = computeCognitiveProfile(updatedHistory);
+              saveCognitiveProfile(profile);
+            } catch {
+              // profile will be recomputed on next session
+            }
+          })();
 
           setStep("results");
         }

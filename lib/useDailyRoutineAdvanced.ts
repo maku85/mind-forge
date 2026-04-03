@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { useTranslations } from "next-intl";
 import { gamesRegistry, GameConfig } from "@/games";
-import { DailySession } from "./storage";
+import { DailySession, CognitiveProfile } from "./storage";
 
 export interface RoutineGameAdvanced {
   id: string;
@@ -20,15 +20,23 @@ export interface DailyRoutineAdvanced {
   sessionTarget: string;
 }
 
-export function useDailyRoutineAdvanced(history: DailySession[]) {
+// Maps game category strings to CognitiveProfile domain keys
+const CATEGORY_TO_PROFILE: Record<string, keyof Omit<CognitiveProfile, 'details' | 'lastUpdated'>> = {
+  memory: "memory",
+  attention: "attention",
+  inhibition: "inhibition",
+  flexibility: "flexibility",
+  speed: "processingSpeed",
+};
+
+export function useDailyRoutineAdvanced(history: DailySession[], profile?: CognitiveProfile | null) {
   const t = useTranslations('DailyTraining');
   const dashT = useTranslations('Dashboard');
-  
+
   const routine = useMemo((): DailyRoutineAdvanced => {
-    // 1. Analytics extraction
+    // 1. Analytics extraction from raw history (fallback when profile unavailable)
     const categoryStats: Record<string, { total: number; count: number; lastScore: number }> = {};
-    
-    // Process history to find trends
+
     history.forEach((session, idx) => {
       if (session.gameScores) {
         Object.entries(session.gameScores).forEach(([id, score]) => {
@@ -47,7 +55,16 @@ export function useDailyRoutineAdvanced(history: DailySession[]) {
       }
     });
 
-    const getAvg = (cat: string) => categoryStats[cat] ? categoryStats[cat].total / categoryStats[cat].count : 70;
+    // Prefer profile scores (averaged over last 7 sessions) over raw history stats.
+    // Fall back to history-derived average, then to neutral 70 for new users.
+    const getAvg = (cat: string): number => {
+      const profileKey = CATEGORY_TO_PROFILE[cat];
+      if (profile && profileKey) {
+        const profileScore = profile[profileKey] as number;
+        if (profileScore > 0) return profileScore;
+      }
+      return categoryStats[cat] ? categoryStats[cat].total / categoryStats[cat].count : 70;
+    };
 
     // 2. Game Selection Strategy
     // Using standardized English categories
@@ -142,7 +159,7 @@ export function useDailyRoutineAdvanced(history: DailySession[]) {
       motivationalMessage,
       sessionTarget: `${t('sessionTargetPrefix')} ${estimatedTotalScore} ${t('sessionTargetSuffix')}`
     };
-  }, [history, t, dashT]);
+  }, [history, profile, t, dashT]);
 
   return routine;
 }
