@@ -7,8 +7,8 @@ const withNextIntl = createNextIntlPlugin(
 
 const nextConfig: NextConfig = {
   output: "export",
-  // Needed for local testing with 127.0.0.1 blocking HMR
-  images: { unoptimized: true }, // Good practice for export
+  basePath: process.env.NODE_ENV === "production" ? "/mind-forge" : "", // GitHub Pages path prefix
+  images: { unoptimized: true },
   allowedDevOrigins: ["localhost", "127.0.0.1", "http://127.0.0.1:3001", "http://127.0.0.1:3000"],
 };
 
