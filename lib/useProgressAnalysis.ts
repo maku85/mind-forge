@@ -42,38 +42,44 @@ export function useProgressAnalysis(history: DailySession[]) {
       score: s.totalScore
     }));
 
-    // 3. Category analysis
-    const categories = Array.from(new Set(gamesRegistry.map(g => g.category)));
-    
-    const calculateCategoryAvg = (sessions: DailySession[], category: string) => {
-      let total = 0;
-      let count = 0;
-      sessions.forEach(s => {
-        if (s.gameScores) {
-          Object.entries(s.gameScores).forEach(([id, score]) => {
-            const game = gamesRegistry.find(g => g.id === id);
-            if (game && game.category === category) {
-              total += score;
-              count++;
-            }
-          });
+    // 3. Category analysis — single pass per window using a pre-built lookup map
+    const gameMap = new Map(gamesRegistry.map(g => [g.id, g]));
+
+    const aggregateByCategory = (sessions: DailySession[]) => {
+      const acc = new Map<string, { total: number; count: number }>();
+      for (const s of sessions) {
+        if (!s.gameScores) continue;
+        for (const [id, score] of Object.entries(s.gameScores)) {
+          const game = gameMap.get(id);
+          if (!game) continue;
+          const entry = acc.get(game.category) ?? { total: 0, count: 0 };
+          entry.total += score;
+          entry.count++;
+          acc.set(game.category, entry);
         }
-      });
-      return count > 0 ? total / count : 0;
+      }
+      return acc;
     };
 
+    const currentAcc  = aggregateByCategory(last7Days);
+    const previousAcc = aggregateByCategory(previous7Days);
+
+    const categoryColorMap = new Map(gamesRegistry.map(g => [g.category, g.color]));
+    const categories = Array.from(new Set(gamesRegistry.map(g => g.category)));
+
     const categoryPerformance: CategoryTrend[] = categories.map(cat => {
-      const currentAvg = calculateCategoryAvg(last7Days, cat);
-      const previousAvg = calculateCategoryAvg(previous7Days, cat);
+      const cur  = currentAcc.get(cat);
+      const prev = previousAcc.get(cat);
+      const currentAvg  = cur  ? cur.total  / cur.count  : 0;
+      const previousAvg = prev ? prev.total / prev.count : 0;
       const improvement = previousAvg > 0 ? ((currentAvg - previousAvg) / previousAvg) * 100 : 0;
-      const game = gamesRegistry.find(g => g.category === cat);
-      
+
       return {
         category: cat,
         currentAvg: Math.round(currentAvg),
         previousAvg: Math.round(previousAvg),
         improvement: Math.round(improvement * 10) / 10,
-        color: game?.color || "bg-slate-500"
+        color: categoryColorMap.get(cat) ?? "bg-slate-500"
       };
     }).filter(c => c.currentAvg > 0);
 

@@ -1,11 +1,12 @@
 "use client";
 
+import { memo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { BarChart2, User } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 
-export default function Header() {
+const Header = memo(function Header() {
   const t = useTranslations('Header');
 
   return (
@@ -31,4 +32,6 @@ export default function Header() {
       </nav>
     </header>
   );
-}
+});
+
+export default Header;

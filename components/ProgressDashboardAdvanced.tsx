@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { DailySession } from "@/lib/storage";
 import { useProgressAnalysis, CategoryTrend } from "@/lib/useProgressAnalysis";
@@ -9,7 +9,7 @@ interface DashboardProps {
   history: DailySession[];
 }
 
-export default function ProgressDashboardAdvanced({ history }: DashboardProps) {
+const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ history }: DashboardProps) {
   const t = useTranslations('Dashboard');
   const ct = useTranslations('Categories'); // Need to add this
   
@@ -162,4 +162,6 @@ export default function ProgressDashboardAdvanced({ history }: DashboardProps) {
 
     </div>
   );
-}
+});
+
+export default ProgressDashboardAdvanced;

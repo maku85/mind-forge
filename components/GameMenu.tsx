@@ -1,9 +1,10 @@
 "use client";
 
+import { memo } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
-export default function GameMenu({
+const GameMenu = memo(function GameMenu({
   id,
   name,
   color,
@@ -45,4 +46,6 @@ export default function GameMenu({
         </div>
       </div>
     );
-}
+});
+
+export default GameMenu;
