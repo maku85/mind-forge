@@ -97,7 +97,7 @@ export default function StroopGame({
     <GameLayout
       progress={{ type: "rounds", current: currentRound + 1, total: totalRounds }}
       hideHeader={hideHeader}
-      feedback={feedback}
+      feedback={feedback ? { ...feedback, correct: !!feedback.correct } : null}
       stimulus={
         <GameStimulusCard className="w-full max-w-md aspect-video">
           {currentStimulus && (

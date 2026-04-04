@@ -95,7 +95,7 @@ export default function NBackGame({
     <GameLayout
       progress={{ type: "rounds", current: currentRound + 1, total: totalRounds }}
       hideHeader={hideHeader}
-      feedback={feedback}
+      feedback={feedback ? { ...feedback, correct: !!feedback.correct } : null}
       command={
         <div className="px-8 py-3 rounded-2xl bg-slate-100 font-black uppercase tracking-[0.2em] text-[10px] text-slate-500 border border-slate-50">
           {tc("level")}: {nLevel}-Back
