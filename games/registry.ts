@@ -24,6 +24,7 @@ export type GameConfig = {
   category: string;
   color: string;
   component: ComponentType<GameProps>;
+  name?: string; // Optional human-friendly name, defaults to id if not provided
 };
 
 export const gamesRegistry: GameConfig[] = [

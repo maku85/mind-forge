@@ -126,7 +126,7 @@ export function useDailyRoutineAdvanced(history: DailySession[], profile?: Cogni
 
        return {
          id: game.id,
-         name: game.name,
+         name: game.name ?? "",
          category: game.category,
          options,
          durationEstimate: "1-2 min",
