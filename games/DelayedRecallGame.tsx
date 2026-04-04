@@ -5,6 +5,7 @@ import { useDelayedRecallGame } from "@/lib/games/useDelayedRecallGame";
 import { useScoring } from "@/lib/scoring";
 import { useEffect } from "react";
 import type { GameProps } from "./index";
+import GameProgressIndicator from "./GameProgressIndicator";
 
 export default function DelayedRecallGame({
   name,
@@ -83,13 +84,10 @@ export default function DelayedRecallGame({
 
   return (
     <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300 bg-white">
-      {!hideHeader && (
-        <div className="flex justify-end items-center mb-10 px-2">
-          <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-            {t("finalRecall")}
-          </div>
-        </div>
-      )}
+      <GameProgressIndicator
+        progress={{ type: "label", text: t("finalRecall") }}
+        hidden={hideHeader}
+      />
 
       <div className="flex-1 flex flex-col items-center max-w-2xl mx-auto w-full">
         <div className="text-center mb-12">

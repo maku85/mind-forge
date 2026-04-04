@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import type { GameProps } from "./index";
 import { useVisualSearchGame } from "@/lib/games/useVisualSearchGame";
 import { useScoring } from "@/lib/scoring";
+import GameIdleScreen from "./GameIdleScreen";
+import GameProgressIndicator from "./GameProgressIndicator";
 
 export default function VisualSearch({
   name,
@@ -49,37 +51,18 @@ export default function VisualSearch({
 
   if (status === "idle") {
     return (
-      <div className="flex-1 flex flex-col bg-slate-50 animate-in fade-in duration-500 text-center">
-        <div className="flex-1 flex flex-col items-center justify-center p-10">
+      <GameIdleScreen
+        name={name}
+        instruction={t("instruction")}
+        icon={
           <div className="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-emerald-50">
-            <svg
-              className="w-12 h-12"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
+            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <h1 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">
-            {name}
-          </h1>
-          <p className="text-slate-500 max-w-sm mb-10 leading-relaxed font-medium">
-            {t("instruction")}
-          </p>
-          <button
-            onClick={startGame}
-            className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
-          >
-            {tc("startGame")}
-          </button>
-        </div>
-      </div>
+        }
+        onStart={startGame}
+      />
     );
   }
 
@@ -127,13 +110,10 @@ export default function VisualSearch({
   return (
     <div className="flex-1 flex flex-col justify-center pt-4 px-4 animate-in fade-in duration-300">
       <div className="flex-1 flex flex-col items-center justify-center p-4">
-        {!hideHeader && (
-          <div className="flex justify-end items-center mb-10 px-2">
-            <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
-              {tc("round")}: {currentRound + 1} / {roundsCount}
-            </div>
-          </div>
-        )}
+        <GameProgressIndicator
+          progress={{ type: "rounds", current: currentRound + 1, total: roundsCount }}
+          hidden={hideHeader}
+        />
         {status === "playing" && grid && (
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-[3rem] shadow-xl border border-slate-50">
             {grid.map((item: any) => (

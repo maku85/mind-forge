@@ -6,17 +6,57 @@ export type PatternMatchStatus = "idle" | "playing" | "finished";
 
 export interface PatternElement {
   id: string;
-  type: string; // circle, square, triangle, hexagon
-  color: string;
+  icon: string;   // lucide icon name, or "placeholder"
+  color: string;  // tailwind text-color class
 }
 
 export interface PatternMatchOptions {
   roundsCount?: number;
-  difficulty?: 'easy' | 'medium' | 'hard';
+  difficulty?: "easy" | "medium" | "hard";
+}
+
+const ICONS = [
+  "Star", "Heart", "Zap", "Flame", "Leaf", "Gem",
+  "Crown", "Shield", "Bell", "Moon", "Sun", "Droplet",
+  "Snowflake", "Compass", "Diamond", "Award",
+];
+
+const COLORS = [
+  "text-blue-500",
+  "text-red-500",
+  "text-emerald-500",
+  "text-amber-500",
+  "text-purple-500",
+  "text-pink-500",
+];
+
+type PatternDef = { period: number; indices: number[] };
+
+const PATTERNS: Record<string, PatternDef> = {
+  AB:   { period: 2, indices: [0, 1] },
+  ABB:  { period: 3, indices: [0, 1, 1] },
+  ABC:  { period: 3, indices: [0, 1, 2] },
+  ABBA: { period: 4, indices: [0, 1, 1, 0] },
+  AABB: { period: 4, indices: [0, 0, 1, 1] },
+  ABBC: { period: 4, indices: [0, 1, 1, 2] },
+};
+
+const DIFFICULTY_PATTERNS: Record<string, string[]> = {
+  easy:   ["AB", "ABB"],
+  medium: ["ABB", "ABC"],
+  hard:   ["ABC", "ABBA", "AABB", "ABBC"],
+};
+
+function pick<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickN<T>(arr: T[], n: number): T[] {
+  return [...arr].sort(() => Math.random() - 0.5).slice(0, n);
 }
 
 export function usePatternMatchGame(options: PatternMatchOptions = {}) {
-  const { roundsCount = 6, difficulty = 'easy' } = options;
+  const { roundsCount = 6, difficulty = "easy" } = options;
 
   const [status, setStatus] = useState<PatternMatchStatus>("idle");
   const [currentRound, setCurrentRound] = useState(0);
@@ -27,55 +67,49 @@ export function usePatternMatchGame(options: PatternMatchOptions = {}) {
   const [feedback, setFeedback] = useState<{ show: boolean; correct: boolean } | null>(null);
 
   const generateRound = useCallback(() => {
-    const shapes = ["circle", "square", "triangle", "hexagon"];
-    const colors = ["bg-blue-500", "bg-red-500", "bg-emerald-500", "bg-amber-500", "bg-purple-500"];
-    
-    // Determine pattern type based on difficulty
-    const types = ["AB", "ABB", "ABC"];
-    const patternType = types[Math.floor(Math.random() * (difficulty === 'easy' ? 2 : 3))];
-    
-    const elements: PatternElement[] = [];
-    const baseElements: PatternElement[] = [];
-    
-    // Create base units
-    const numBase = patternType === "ABC" ? 3 : 2;
-    for (let i = 0; i < numBase; i++) {
-      baseElements.push({
-        id: `base-${i}`,
-        type: shapes[Math.floor(Math.random() * shapes.length)],
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-
-    // Build the full sequence (e.g., 4 or 6 elements)
     const seqLength = 6;
-    for (let i = 0; i < seqLength; i++) {
-        const baseIdx = patternType === "ABB" 
-            ? (i % 3 === 0 ? 0 : 1) 
-            : (i % numBase);
-        elements.push({ ...baseElements[baseIdx], id: `seq-${i}` });
-    }
+    const patternName = pick(DIFFICULTY_PATTERNS[difficulty]);
+    const pattern = PATTERNS[patternName];
 
-    // Set the target (last element) and replace it in the sequence with a placeholder
-    const target = { ...elements[seqLength - 1] };
-    elements[seqLength - 1] = { ...target, type: "placeholder" };
-    setSequence(elements);
+    const numBase = Math.max(...pattern.indices) + 1;
+    const selectedIcons = pickN(ICONS, numBase);
+    const selectedColors = pickN(COLORS, numBase);
 
-    // Generate options including the correct one
-    const wrong1 = {
-        id: "opt-1",
-        type: shapes[Math.floor(Math.random() * shapes.length)],
-        color: colors[Math.floor(Math.random() * colors.length)]
+    const baseElements = selectedIcons.map((icon, i) => ({
+      icon,
+      color: selectedColors[i],
+    }));
+
+    // Build full sequence from pattern
+    const seq: PatternElement[] = Array.from({ length: seqLength }, (_, i) => {
+      const baseIdx = pattern.indices[i % pattern.period];
+      return { ...baseElements[baseIdx], id: `seq-${i}` };
+    });
+
+    // Last element becomes the placeholder (target)
+    const target = { ...seq[seqLength - 1] };
+    seq[seqLength - 1] = { icon: "placeholder", color: "", id: `seq-${seqLength - 1}` };
+    setSequence(seq);
+
+    // Plausible distractors: same icon/wrong color, wrong icon/same color
+    const otherIcons = ICONS.filter((ic) => ic !== target.icon);
+    const otherColors = COLORS.filter((c) => c !== target.color);
+
+    const distractor1: PatternElement = {
+      id: "opt-1",
+      icon: target.icon,
+      color: pick(otherColors),
     };
-    const wrong2 = {
-        id: "opt-2",
-        type: shapes[Math.floor(Math.random() * shapes.length)],
-        color: colors[Math.floor(Math.random() * colors.length)]
+    const distractor2: PatternElement = {
+      id: "opt-2",
+      icon: pick(otherIcons),
+      color: target.color,
     };
-    
-    // Ensure variety in options
-    const finalOptions = [{ ...target, id: "correct" }, wrong1, wrong2].sort(() => Math.random() - 0.5);
-    setOptionsList(finalOptions);
+
+    const opts = [{ ...target, id: "correct" }, distractor1, distractor2]
+      .sort(() => Math.random() - 0.5);
+
+    setOptionsList(opts);
     setRoundStartTime(Date.now());
   }, [difficulty]);
 
@@ -93,12 +127,12 @@ export function usePatternMatchGame(options: PatternMatchOptions = {}) {
     const isCorrect = element.id === "correct";
 
     setFeedback({ show: true, correct: isCorrect });
-    setResults(prev => [...prev, { rt, correct: isCorrect }]);
+    setResults((prev) => [...prev, { rt, correct: isCorrect }]);
 
     setTimeout(() => {
       setFeedback(null);
       if (currentRound + 1 < roundsCount) {
-        setCurrentRound((prev: number) => prev + 1);
+        setCurrentRound((prev) => prev + 1);
         generateRound();
       } else {
         setStatus("finished");
@@ -107,20 +141,21 @@ export function usePatternMatchGame(options: PatternMatchOptions = {}) {
   }, [status, feedback, roundStartTime, currentRound, roundsCount, generateRound]);
 
   const getFinalMetrics = useCallback(() => {
-    const correctCount = results.filter(r => r.correct).length;
+    const correctCount = results.filter((r) => r.correct).length;
     const accuracy = (correctCount / roundsCount) * 100;
-    const avgRt = results.length > 0 ? results.reduce((acc, r) => acc + r.rt, 0) / results.length : 0;
-    
-    // Scoring logic
-    const speedScore = Math.max(0, 100 - (avgRt / 50)); // -1 point every 50ms
-    const finalScore = Math.round((accuracy * 0.8) + (speedScore * 0.2));
+    const avgRt = results.length > 0
+      ? results.reduce((acc, r) => acc + r.rt, 0) / results.length
+      : 0;
+
+    const speedScore = Math.max(0, 100 - avgRt / 50);
+    const finalScore = Math.round(accuracy * 0.8 + speedScore * 0.2);
 
     return {
       total: Math.max(0, Math.min(100, finalScore)),
       accuracy,
       averageResponseTime: Math.round(avgRt),
       correctCount,
-      totalCount: roundsCount
+      totalCount: roundsCount,
     };
   }, [results, roundsCount]);
 
@@ -133,6 +168,6 @@ export function usePatternMatchGame(options: PatternMatchOptions = {}) {
     startGame,
     handleOptionSelect,
     getFinalMetrics,
-    roundsCount
+    roundsCount,
   };
 }
