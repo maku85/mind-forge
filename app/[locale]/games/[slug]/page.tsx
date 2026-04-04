@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ViewTransition } from "react";
 import { Link } from "@/i18n/navigation";
 
 import { gamesRegistry, getGameById } from "@/games/registry";
@@ -31,6 +32,7 @@ export default async function GamePage({
   const GameComponent = game.component;
 
   return (
+    <ViewTransition enter="fade-in" exit="fade-out" default="none">
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <div className="w-full bg-white/50 backdrop-blur-xl py-4 px-8 flex justify-between items-center z-10 border-b border-slate-100">
         <Link
@@ -43,5 +45,6 @@ export default async function GamePage({
 
       <GameComponent name={t("name")} />
     </div>
+    </ViewTransition>
   );
 }

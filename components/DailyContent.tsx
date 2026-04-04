@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useTransition, ViewTransition } from "react";
 import { getGameById } from "@/games";
 import { getCognitiveProfile } from "@/lib/storage";
 import { useDailyProgress } from "@/lib/useDailyProgress";
@@ -27,6 +27,7 @@ export default function DailyContent() {
   const [sessionRecallTargets, setSessionRecallTargets] = useState<string[]>([]);
   
   const { history, recordSession, generateFeedback } = useDailyProgress();
+  const [, startTransitionStep] = useTransition();
   const cognitiveProfile = useMemo(() => getCognitiveProfile(), []);
   const { sequence: rawRoutine, motivationalMessage, sessionTarget, estimatedTotalScore } = useDailyRoutineAdvanced(history, cognitiveProfile);
 
@@ -60,12 +61,14 @@ export default function DailyContent() {
     if (step === "transition") {
       const timer = setTimeout(() => {
         if (gameIndex + 1 < routine.length) {
-          setGameIndex(prev => prev + 1);
-          setStep("playing");
+          startTransitionStep(() => {
+            setGameIndex(prev => prev + 1);
+            setStep("playing");
+          });
         } else {
           // Finalize session
           recordSession(scores, metrics);
-          
+
           (async () => {
             try {
               const { computeCognitiveProfile } = await import("@/lib/computeCognitiveProfile");
@@ -78,7 +81,7 @@ export default function DailyContent() {
             }
           })();
 
-          setStep("results");
+          startTransitionStep(() => setStep("results"));
         }
       }, 2500); 
       return () => clearTimeout(timer);
@@ -89,11 +92,11 @@ export default function DailyContent() {
   useEffect(() => {
     if (step === "memorize") {
       const timer = setTimeout(() => {
-        setStep("playing");
+        startTransitionStep(() => setStep("playing"));
       }, 12000); // 12 seconds for memorization
       return () => clearTimeout(timer);
     }
-  }, [step]);
+  }, [step, startTransitionStep]);
 
   const feedbackMessage = useMemo(() => {
     if (step === "results") {
@@ -105,20 +108,24 @@ export default function DailyContent() {
   if (routine.length === 0) return <div className="p-10 text-center text-slate-500">{t('loading')}</div>;
 
   const handleGameFinish = (score: number, gameMetrics?: any) => {
-    if (currentGame) {
-      setScores(prev => ({ ...prev, [currentGame.id]: score }));
-      if (gameMetrics) {
-        setMetrics(prev => ({ ...prev, [currentGame.id]: gameMetrics }));
+    startTransitionStep(() => {
+      if (currentGame) {
+        setScores(prev => ({ ...prev, [currentGame.id]: score }));
+        if (gameMetrics) {
+          setMetrics(prev => ({ ...prev, [currentGame.id]: gameMetrics }));
+        }
       }
-    }
-    setStep("transition");
+      setStep("transition");
+    });
   };
 
   const startSession = () => {
-    setScores({});
-    setMetrics({});
-    setGameIndex(0);
-    setStep("memorize"); // Start with memorization phase
+    startTransitionStep(() => {
+      setScores({});
+      setMetrics({});
+      setGameIndex(0);
+      setStep("memorize");
+    });
   };
 
   // --- RENDERING LOGIC ---
@@ -126,6 +133,7 @@ export default function DailyContent() {
   // 1. INTRO SCREEN
   if (step === "intro") {
     return (
+      <ViewTransition enter="fade-in" exit="fade-out" default="none">
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="bg-white rounded-[3rem] p-10 max-w-lg w-full shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-500">
           <div className="w-20 h-20 bg-blue-600 text-white rounded-[2rem] flex items-center justify-center mb-8 mx-auto shadow-lg shadow-blue-200">
@@ -176,12 +184,14 @@ export default function DailyContent() {
           </div>
         </div>
       </div>
+      </ViewTransition>
     );
   }
 
   // 2. MEMORIZE SCREEN
   if (step === "memorize") {
     return (
+      <ViewTransition enter="fade-in" exit="fade-out" default="none">
       <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-8 text-white text-center">
         <div className="w-full max-w-md animate-in fade-in zoom-in duration-700">
           <p className="text-blue-400 font-black uppercase tracking-[0.4em] text-[10px] mb-8">{tt('memorizeTitle')}</p>
@@ -205,6 +215,7 @@ export default function DailyContent() {
           </div>
         </div>
       </div>
+      </ViewTransition>
     );
   }
 
@@ -212,9 +223,10 @@ export default function DailyContent() {
   if (step === "transition") {
     const nextGame = routine[gameIndex + 1];
     return (
+      <ViewTransition enter="fade-in" exit="fade-out" default="none">
       <div className="min-h-screen bg-blue-600 flex flex-col items-center justify-center text-white p-8 text-center">
         <div className="w-20 h-20 border-4 border-white/20 border-t-white rounded-full animate-spin mb-8"></div>
-        <h2 className="text-3xl font-black mb-4 animate-bounce">{tt('greatJob')}</h2>
+        <h2 className="text-3xl font-black mb-4 animate-in zoom-in duration-500">{tt('greatJob')}</h2>
         {nextGame ? (
           <>
             <p className="text-blue-100 text-lg mb-2">{tt('nextGame')}:</p>
@@ -226,6 +238,7 @@ export default function DailyContent() {
           <p className="text-blue-100 text-xl font-medium">{tt('calculating')}</p>
         )}
       </div>
+      </ViewTransition>
     );
   }
 
@@ -236,6 +249,7 @@ export default function DailyContent() {
     const metTarget = avgScore >= estimatedTotalScore;
 
     return (
+      <ViewTransition enter="fade-in" exit="fade-out" default="none">
       <div className="min-h-screen bg-slate-50 flex flex-col items-center py-10 px-6">
         <div className="max-w-3xl w-full">
           <div className="bg-white rounded-[3rem] shadow-2xl overflow-hidden mb-10 border border-slate-100">
@@ -313,14 +327,16 @@ export default function DailyContent() {
           </Link>
         </div>
       </div>
+      </ViewTransition>
     );
   }
 
   // 4. PLAYING STEP
   if (!gameConfig || !currentGame) return null;
   const GameComponent = gameConfig.component;
-  
+
   return (
+    <ViewTransition enter="fade-in" exit="fade-out" default="none">
     <div className="min-h-screen bg-slate-50 flex flex-col items-center">
       <div className="w-full bg-slate-900 py-3 px-6 text-white flex justify-between items-center z-10 shadow-md">
         <Link href="/" className="text-slate-400 hover:text-white transition-colors text-xs font-bold uppercase tracking-wider">
@@ -334,14 +350,15 @@ export default function DailyContent() {
       </div>
 
       <div className="flex-1 w-full flex relative">
-        <GameComponent 
-          key={currentGame.id} 
-          name={tg(`${currentGame.id}.name` as any)} 
-          hideHeader={true} 
-          onGameFinish={handleGameFinish} 
+        <GameComponent
+          key={currentGame.id}
+          name={tg(`${currentGame.id}.name` as any)}
+          hideHeader={true}
+          onGameFinish={handleGameFinish}
           options={currentGame.options}
         />
       </div>
     </div>
+    </ViewTransition>
   );
 }
