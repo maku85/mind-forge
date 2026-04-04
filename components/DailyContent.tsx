@@ -48,12 +48,12 @@ export default function DailyContent() {
   const gameConfig = currentGame ? getGameById(currentGame.id) : null;
 
   // Generate targets on mount - Use localized word pool
-  const wordPool = t('delayed-recall.words').split(',');
-  
+  const wordPool = useMemo(() => t('delayed-recall.words').split(','), [t]);
+
   useEffect(() => {
     const picked = [...wordPool].sort(() => Math.random() - 0.5).slice(0, 5);
     setSessionRecallTargets(picked);
-  }, [wordPool.length]);
+  }, [wordPool]);
 
   // Transition and completion logic
   useEffect(() => {

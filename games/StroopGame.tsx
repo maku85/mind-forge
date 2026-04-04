@@ -40,13 +40,11 @@ export default function StroopGame({
   useEffect(() => {
     if (status === "finished") {
       const final = getFinalMetrics();
-      setTimeout(() => {
-        setMetrics(final);
-        finalizeScore(final.total);
-        if (onGameFinish) {
-          onGameFinish(final.total, final);
-        }
-      }, 0);
+      setMetrics(final);
+      finalizeScore(final.total);
+      if (onGameFinish) {
+        onGameFinish(final.total, final);
+      }
     }
   }, [status, getFinalMetrics, finalizeScore, onGameFinish]);
 

@@ -51,15 +51,12 @@ export default function GoNoGoGame({
         maxTargetReactionTimeMs: 800,
       });
 
-      // Update results asynchronously to avoid cascading render warnings
-      setTimeout(() => {
-        setBreakdown(result);
-        finalizeScore(result.total);
+      setBreakdown(result);
+      finalizeScore(result.total);
 
-        if (onGameFinish) {
-          onGameFinish(result.total, result);
-        }
-      }, 0);
+      if (onGameFinish) {
+        onGameFinish(result.total, result);
+      }
     }
   }, [status, metrics, finalizeScore, onGameFinish]);
 

@@ -12,10 +12,7 @@ export function useDailyProgress() {
 
   // Load history on mount
   useEffect(() => {
-    const data = getDailyHistory();
-    // Update state asynchronously to avoid lint errors about cascading renders 
-    // and ensure clean hydration
-    setTimeout(() => setHistory(data), 0);
+    setHistory(getDailyHistory());
   }, []);
 
   const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, any> = {}) => { // eslint-disable-line @typescript-eslint/no-explicit-any

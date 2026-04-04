@@ -11,12 +11,8 @@ export function useScoring(gameId: string) {
   // Carica il record migliore (best score) dal device al primo mount
   useEffect(() => {
     const data = getScore(gameId);
-    // Use an asynchronous task to avoid cascading render warnings 
-    // and hydration issues in Next.js
-    setTimeout(() => {
-      setBestScore(data.best);
-      setHistory(data.history || []);
-    }, 0);
+    setBestScore(data.best);
+    setHistory(data.history || []);
   }, [gameId]);
 
   const updateScore = useCallback((newScore: number) => {

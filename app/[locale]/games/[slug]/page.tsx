@@ -19,18 +19,14 @@ export default async function GamePage({
 }: {
   params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const game = getGameById(slug);
   if (!game) notFound();
 
-  const t = await getTranslations({
-    locale: (await params).locale,
-    namespace: ("Games." + slug) as any,
-  });
-  const tc = await getTranslations({
-    locale: (await params).locale,
-    namespace: "Common",
-  });
+  const [t, tc] = await Promise.all([
+    getTranslations({ locale, namespace: ("Games." + slug) as any }),
+    getTranslations({ locale, namespace: "Common" }),
+  ]);
 
   const GameComponent = game.component;
 
