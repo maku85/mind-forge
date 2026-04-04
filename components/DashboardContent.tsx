@@ -16,7 +16,7 @@ export default function DashboardContent() {
       <Header />
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="flex items-center gap-6 mb-12">
-          <Link href="/" className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 hover:bg-slate-900 hover:text-white transition-all active:scale-90">
+          <Link href="/" className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 hover:bg-slate-900 hover:text-white transition-[transform,colors] active:scale-90">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
@@ -31,7 +31,7 @@ export default function DashboardContent() {
             <h3 className="text-xl font-black text-slate-900 mb-8 tracking-tight">{t('activityHistory')}</h3>
             <div className="space-y-4">
                {history.slice().reverse().map((session, i) => (
-                 <div key={i} className="flex items-center justify-between p-6 rounded-[2rem] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100 group">
+                 <div key={i} className="flex items-center justify-between p-6 rounded-[2rem] hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group">
                     <div className="flex flex-col">
                        <span className="font-black text-slate-800 text-lg">
                           {new Date(session.date).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}

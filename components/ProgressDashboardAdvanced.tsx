@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { DailySession } from "@/lib/storage";
 import { useProgressAnalysis, CategoryTrend } from "@/lib/useProgressAnalysis";
@@ -26,13 +27,13 @@ export default function ProgressDashboardAdvanced({ history }: DashboardProps) {
   const chartWidth = 400;
   const maxScore = 100;
   
-  const getPoints = () => {
+  const chartPoints = useMemo(() => {
     if (recentTrends.length < 2) return "";
     const spacing = chartWidth / (recentTrends.length - 1);
-    return recentTrends.map((s, i) => 
+    return recentTrends.map((s, i) =>
       `${i * spacing},${chartHeight - (s.score / maxScore) * chartHeight}`
     ).join(" ");
-  };
+  }, [recentTrends]);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
@@ -77,7 +78,7 @@ export default function ProgressDashboardAdvanced({ history }: DashboardProps) {
                </defs>
                {/* Area under curve */}
                <polygon 
-                 points={`${getPoints()} ${chartWidth},${chartHeight} 0,${chartHeight}`}
+                 points={`${chartPoints} ${chartWidth},${chartHeight} 0,${chartHeight}`}
                  fill="url(#chartGradient)"
                />
                {/* Line */}
@@ -87,7 +88,7 @@ export default function ProgressDashboardAdvanced({ history }: DashboardProps) {
                  strokeWidth="4"
                  strokeLinecap="round"
                  strokeLinejoin="round"
-                 points={getPoints()}
+                 points={chartPoints}
                />
             </svg>
             <div className="flex justify-between mt-4 px-1">

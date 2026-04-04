@@ -69,11 +69,16 @@ export type CognitiveProfile = {
 const DAILY_HISTORY_KEY = 'mindforge_daily_history';
 const COGNITIVE_PROFILE_KEY = 'mindforge_cognitive_profile';
 
+let _dailyHistoryCache: DailySession[] | null = null;
+let _cognitiveProfileCache: CognitiveProfile | null | undefined = undefined;
+
 export function getDailyHistory(): DailySession[] {
+  if (_dailyHistoryCache !== null) return _dailyHistoryCache;
   try {
     if (typeof window === 'undefined') return [];
     const data = window.localStorage.getItem(DAILY_HISTORY_KEY);
-    return data ? JSON.parse(data) as DailySession[] : [];
+    _dailyHistoryCache = data ? JSON.parse(data) as DailySession[] : [];
+    return _dailyHistoryCache;
   } catch (error) {
     console.error("Failed to read daily history:", error);
     return [];
@@ -87,16 +92,19 @@ export function saveDailySession(session: DailySession) {
     // Keep only last 14 days for better analysis
     const newHistory = [session, ...history].slice(0, 14);
     window.localStorage.setItem(DAILY_HISTORY_KEY, JSON.stringify(newHistory));
+    _dailyHistoryCache = newHistory;
   } catch (error) {
     console.error("Failed to save daily session:", error);
   }
 }
 
 export function getCognitiveProfile(): CognitiveProfile | null {
+  if (_cognitiveProfileCache !== undefined) return _cognitiveProfileCache;
   try {
     if (typeof window === 'undefined') return null;
     const data = window.localStorage.getItem(COGNITIVE_PROFILE_KEY);
-    return data ? JSON.parse(data) as CognitiveProfile : null;
+    _cognitiveProfileCache = data ? JSON.parse(data) as CognitiveProfile : null;
+    return _cognitiveProfileCache;
   } catch {
     return null;
   }
@@ -106,6 +114,7 @@ export function saveCognitiveProfile(profile: CognitiveProfile) {
   try {
     if (typeof window === 'undefined') return;
     window.localStorage.setItem(COGNITIVE_PROFILE_KEY, JSON.stringify(profile));
+    _cognitiveProfileCache = profile;
   } catch (error) {
     console.error("Failed to save cognitive profile:", error);
   }

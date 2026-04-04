@@ -68,7 +68,7 @@ export default function ProfileContent() {
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skills.map((skill) => (
-            <div key={skill.label} className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-500 group">
+            <div key={skill.label} className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-500 group">
               <div className="flex justify-between items-start mb-6">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 ${skill.color} rounded-2xl flex items-center justify-center text-xl shadow-inner`}>

@@ -1,14 +1,16 @@
-import { ElementType } from "react";
-import MemorySequence from "./MemorySequence";
-import GoNoGoGame from "./GoNoGo";
-import VisualSearch from "./VisualSearch";
-import PatternMatch from "./PatternMatch";
-import TaskSwitch from "./TaskSwitch";
-import NBackGame from "./NBackGame";
-import StroopGame from "./StroopGame";
-import RapidCategorizationGame from "./RapidCategorizationGame";
-import SustainedAttentionGame from "./SustainedAttentionGame";
-import DelayedRecallGame from "./DelayedRecallGame";
+import { ComponentType } from "react";
+import dynamic from "next/dynamic";
+
+const MemorySequence = dynamic(() => import("./MemorySequence"));
+const GoNoGoGame = dynamic(() => import("./GoNoGo"));
+const VisualSearch = dynamic(() => import("./VisualSearch"));
+const PatternMatch = dynamic(() => import("./PatternMatch"));
+const TaskSwitch = dynamic(() => import("./TaskSwitch"));
+const NBackGame = dynamic(() => import("./NBackGame"));
+const StroopGame = dynamic(() => import("./StroopGame"));
+const RapidCategorizationGame = dynamic(() => import("./RapidCategorizationGame"));
+const SustainedAttentionGame = dynamic(() => import("./SustainedAttentionGame"));
+const DelayedRecallGame = dynamic(() => import("./DelayedRecallGame"));
 
 export type GameProps = {
   name: string;
@@ -23,7 +25,7 @@ export type GameConfig = {
   description: string;
   category: string;
   color: string;
-  component: ElementType<GameProps>;
+  component: ComponentType<GameProps>;
   benefits: {
     trains: string;
     usefulFor: string;
