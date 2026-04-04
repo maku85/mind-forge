@@ -1,11 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import type { GameProps } from "./index";
 import { useVisualSearchGame } from "@/lib/games/useVisualSearchGame";
 import { useScoring } from "@/lib/scoring";
-import { Link } from "@/i18n/navigation";
-import type { GameProps } from "./index";
-import { useEffect, useState } from "react";
 
 export default function VisualSearch({
   name,
@@ -125,16 +125,15 @@ export default function VisualSearch({
   }
 
   return (
-    <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300">
-      {!hideHeader && (
-        <div className="flex justify-end items-center mb-10 px-2">
-          <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
-            {tc("round")}: {currentRound + 1} / {roundsCount}
-          </div>
-        </div>
-      )}
-
+    <div className="flex-1 flex flex-col justify-center pt-4 px-4 animate-in fade-in duration-300">
       <div className="flex-1 flex flex-col items-center justify-center p-4">
+        {!hideHeader && (
+          <div className="flex justify-end items-center mb-10 px-2">
+            <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
+              {tc("round")}: {currentRound + 1} / {roundsCount}
+            </div>
+          </div>
+        )}
         {status === "playing" && grid && (
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-[3rem] shadow-xl border border-slate-50">
             {grid.map((item: any) => (

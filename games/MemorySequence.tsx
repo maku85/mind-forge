@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useMemorySequence } from "@/lib/games/useMemorySequence";
-import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
+
+import type { GameProps } from "./index";
+import { useMemorySequence } from "@/lib/games/useMemorySequence";
 import { useScoring } from "@/lib/scoring";
 
 const GRID_COLORS = [
@@ -25,7 +26,7 @@ export default function MemorySequence({
   onGameFinish,
   hideHeader,
   options,
-}: import("./index").GameProps) {
+}: GameProps) {
   const t = useTranslations("Games.memory-sequence");
   const tc = useTranslations("Common");
 
@@ -98,7 +99,7 @@ export default function MemorySequence({
   }
 
   return (
-    <div className="bg-slate-50 flex-1 flex flex-col justify-center items-center pt-4 px-4">
+    <div className="flex-1 flex flex-col justify-center items-center pt-4 px-4">
       {!hideHeader && (
         <div className="w-full max-w-lg mb-4 flex justify-end px-4">
           <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">

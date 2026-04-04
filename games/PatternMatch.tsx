@@ -1,14 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import type { GameProps } from "./index";
 import {
-  usePatternMatchGame,
   PatternElement,
+  usePatternMatchGame,
 } from "@/lib/games/usePatternMatchGame";
 import { useScoring } from "@/lib/scoring";
-import { Link } from "@/i18n/navigation";
-import type { GameProps } from "./index";
-import { useEffect, useState } from "react";
 
 export default function PatternMatch({
   name,
@@ -155,16 +155,15 @@ export default function PatternMatch({
 
   return (
     <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300">
-      {!hideHeader && (
-        <div className="flex justify-end items-center mb-10 px-2">
-          <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
-            {tc("round")}: {currentRound + 1} / {roundsCount}
-          </div>
-        </div>
-      )}
-
-      {/* Sequence Display */}
       <div className="flex-1 flex flex-col items-center justify-center">
+        {!hideHeader && (
+          <div className="flex justify-end items-center mb-10 px-2">
+            <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
+              {tc("round")}: {currentRound + 1} / {roundsCount}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-center gap-6 bg-white p-12 rounded-[3.5rem] shadow-xl border border-slate-50 mb-16 px-16 relative">
           <div className="absolute top-0 right-0 p-8 opacity-5">
             <svg

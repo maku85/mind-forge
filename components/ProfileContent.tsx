@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
+import { Brain, Eye, ShieldOff, Shuffle, Zap } from "lucide-react";
 import { getCognitiveProfile, getDailyHistory, CognitiveProfile } from "@/lib/storage";
 import { computeCognitiveProfile, getRating } from "@/lib/computeCognitiveProfile";
 
@@ -44,11 +45,11 @@ export default function ProfileContent() {
   }
 
   const skills = [
-    { label: ct('memory'), value: profile.memory, color: "bg-purple-500", icon: "🧠" },
-    { label: ct('attention'), value: profile.attention, color: "bg-cyan-500", icon: "👁️" },
-    { label: ct('inhibition'), value: profile.inhibition, color: "bg-red-500", icon: "🛑" },
-    { label: ct('flexibility'), value: profile.flexibility, color: "bg-amber-500", icon: "🔀" },
-    { label: ct('speed'), value: profile.processingSpeed, color: "bg-blue-500", icon: "⚡" },
+    { label: ct('memory'), value: profile.memory, color: "bg-purple-500", icon: Brain },
+    { label: ct('attention'), value: profile.attention, color: "bg-cyan-500", icon: Eye },
+    { label: ct('inhibition'), value: profile.inhibition, color: "bg-red-500", icon: ShieldOff },
+    { label: ct('flexibility'), value: profile.flexibility, color: "bg-amber-500", icon: Shuffle },
+    { label: ct('speed'), value: profile.processingSpeed, color: "bg-blue-500", icon: Zap },
   ];
 
   return (
@@ -71,8 +72,8 @@ export default function ProfileContent() {
             <div key={skill.label} className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-500 group">
               <div className="flex justify-between items-start mb-6">
                 <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 ${skill.color} rounded-2xl flex items-center justify-center text-xl shadow-inner`}>
-                    {skill.icon}
+                  <div className={`w-12 h-12 ${skill.color} rounded-2xl flex items-center justify-center shadow-inner`}>
+                    <skill.icon className="w-6 h-6 text-white" strokeWidth={2} />
                   </div>
                   <div>
                     <h3 className="font-black text-slate-800 text-lg">{skill.label}</h3>

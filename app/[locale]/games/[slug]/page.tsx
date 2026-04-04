@@ -43,7 +43,7 @@ export default async function GamePage({
         </Link>
       </div>
 
-      <GameComponent name={t("name")} />
+      <GameComponent id={game.id} name={t("name")} color={game.color} />
     </div>
     </ViewTransition>
   );

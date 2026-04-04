@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useDailyProgress } from "@/lib/useDailyProgress";
 import ProgressDashboardAdvanced from "@/components/ProgressDashboardAdvanced";
 import { Link } from "@/i18n/navigation";
+import { ArrowLeft } from "lucide-react";
 
 export default function DashboardContent() {
   const { history } = useDailyProgress();
@@ -17,9 +18,7 @@ export default function DashboardContent() {
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="flex items-center gap-6 mb-12">
           <Link href="/" className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 hover:bg-slate-900 hover:text-white transition-[transform,colors] active:scale-90">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
+            <ArrowLeft className="w-6 h-6" strokeWidth={2.5} />
           </Link>
           <h1 className="text-4xl font-black text-slate-900 tracking-tight">{t('analysisTitle')}</h1>
         </div>

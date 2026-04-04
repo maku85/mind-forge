@@ -1,11 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import type { GameProps } from "./index";
 import { useTaskSwitchGame } from "@/lib/games/useTaskSwitchGame";
 import { useScoring } from "@/lib/scoring";
-import { Link } from "@/i18n/navigation";
-import type { GameProps } from "./index";
-import { useEffect, useState } from "react";
 
 export default function TaskSwitch({
   name,
@@ -131,19 +131,19 @@ export default function TaskSwitch({
 
   return (
     <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300">
-      {!hideHeader && (
-        <div className="flex justify-end items-center mb-10 px-2">
-          <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
-            {tc("round")}: {currentRound + 1} / {roundsCount}
-          </div>
-        </div>
-      )}
-
       <div className="flex-1 flex flex-col items-center justify-center p-4">
+        {!hideHeader && (
+          <div className="flex justify-end items-center mb-10 px-2">
+            <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
+              {tc("round")}: {currentRound + 1} / {roundsCount}
+            </div>
+          </div>
+        )}
+
         {status === "playing" && currentStimulus && (
-          <div className="w-full max-w-md flex flex-col items-center">
+          <div className="rounded-3xl bg-white shadow-xl border border-slate-100 w-full max-w-md flex flex-col items-center">
             {/* Rule Indicator */}
-            <div className="mb-12 px-10 py-4 rounded-3xl bg-white shadow-xl border border-slate-100 flex flex-col items-center animate-in slide-in-from-top-4 duration-500">
+            <div className="mb-12 px-10 py-4 flex flex-col items-center animate-in slide-in-from-top-4 duration-500">
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-1">
                 {t("rule")}
               </span>
@@ -155,7 +155,7 @@ export default function TaskSwitch({
             </div>
 
             {/* Stimulus */}
-            <div className="bg-white w-64 h-64 rounded-[3.5rem] shadow-2xl border border-slate-50 flex items-center justify-center mb-16 relative overflow-hidden group">
+            <div className="w-64 h-64 flex items-center justify-center mb-16 relative overflow-hidden group">
               <div
                 className={`
                  w-32 h-32 transition-all duration-300 transform scale-110 shadow-2xl
@@ -167,12 +167,12 @@ export default function TaskSwitch({
             </div>
 
             {/* Buttons */}
-            <div className="w-full grid grid-cols-2 gap-8">
+            <div className="w-full grid grid-cols-2 gap-8 px-4 pb-8">
               {choices.map((choice: any) => (
                 <button
                   key={choice.id}
                   onClick={() => handleChoice(choice)}
-                  className="h-28 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-xl hover:border-slate-300 transition-all active:scale-95 flex flex-col items-center justify-center group"
+                  className="h-28 hover:border-slate-300 transition-all active:scale-95 flex flex-col items-center justify-center group"
                 >
                   <div
                     className={`w-10 h-10 mb-2 group-hover:scale-110 transition-transform ${choice.color === "blue" ? "bg-blue-500" : "bg-purple-500"} ${choice.shape === "circle" ? "rounded-full" : "rounded-none"}`}

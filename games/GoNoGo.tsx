@@ -1,14 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import GameMenu from "@/components/GameMenu";
+import type { GameProps } from "@/games";
 import { useGoNoGoGame } from "@/lib/games/useGoNoGo";
 import { useScoring, calculateCompositeAccuracyScore } from "@/lib/scoring";
-import { Link } from "@/i18n/navigation";
-import { useEffect, useState } from "react";
-import type { GameProps } from "./index";
 
 export default function GoNoGoGame({
+  id,
   name,
+  color,
   onGameFinish,
   hideHeader,
   options,
@@ -67,49 +70,16 @@ export default function GoNoGoGame({
   };
 
   if (status === "idle") {
-    return (
-      <div className="flex-1 flex flex-col bg-slate-50 animate-in fade-in duration-500 text-center">
-        <div className="flex-1 flex flex-col items-center justify-center p-10">
-          <div className="w-24 h-24 bg-red-100 text-red-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-red-50 relative">
-            <div className="absolute inset-0 bg-emerald-100 rounded-[2rem] scale-75 translate-x-4 translate-y-4 -z-10" />
-            <svg
-              className="w-12 h-12"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-          <h1 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">
-            {name}
-          </h1>
-          <p className="text-slate-500 max-w-sm mb-10 leading-relaxed font-medium">
-            {t("instruction")}
-          </p>
-          <button
-            onClick={onStart}
-            className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
-          >
-            {tc("startGame")}
-          </button>
-        </div>
-      </div>
-    );
+    return <GameMenu id={id} name={name} color={color} onStart={onStart} />;
   }
 
   return (
     <div
-      className={`flex-1 w-full flex flex-col items-center justify-center py-6 px-4 touch-manipulation transition-colors duration-200 ${feedback === "error" ? "bg-red-50" : feedback === "correct" ? "bg-emerald-50" : "bg-slate-50"}`}
+      className={`flex-1 flex flex-col items-center justify-center pt-4 px-4 touch-manipulation transition-colors duration-200 ${feedback === "error" ? "bg-red-50" : feedback === "correct" ? "bg-emerald-50" : "bg-slate-50"}`}
       onPointerDown={() => handleInput()}
     >
       {!hideHeader && (
-        <div className="w-full max-w-lg mb-8 flex justify-end px-4 z-10">
+        <div className="flex justify-end items-center mb-10 px-2">
           <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
             {tc("score")}:{" "}
             {status === "playing"

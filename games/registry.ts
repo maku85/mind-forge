@@ -13,7 +13,9 @@ const SustainedAttentionGame = dynamic(() => import("./SustainedAttentionGame"))
 const DelayedRecallGame = dynamic(() => import("./DelayedRecallGame"));
 
 export type GameProps = {
+  id: string;
   name: string;
+  color: string;
   onGameFinish?: (score: number, metrics?: Record<string, any>) => void;
   hideHeader?: boolean;
   options?: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
