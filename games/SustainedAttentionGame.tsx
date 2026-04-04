@@ -57,6 +57,8 @@ export default function SustainedAttentionGame({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

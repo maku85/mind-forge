@@ -28,17 +28,21 @@
     "memory-sequence": {
       "name": "Memory Sequence",
       "description": "Repeat the sequence of lights in this Simon-style game.",
-      "instruction": "Watch the sequence of colors and repeat it correctly. Train your short-term visual memory.",
+      "instruction": "Watch the sequence of colors light up, then repeat it in the exact same order. Each correct round adds one more element to remember.",
       "trains": "Visual working memory and planning ability.",
+      "science": "Working memory holds and manipulates information for a few seconds while you act on it. Its visuospatial subsystem — identified by Baddeley & Hitch — processes visual sequences. Studies show that sequence training increases working memory span and strengthens connectivity between the prefrontal cortex and the hippocampus, the two regions most involved in active memorization.",
+      "curiosity": "The Simon game (1978), inspiration for this exercise, was invented by Ralph Baer and Howard Morrison. It became a global phenomenon not just as a toy, but as a tool used in research on working memory capacity. The human average is 7±2 items — a limit first described by psychologist George Miller in 1956.",
       "watch": "Watch Carefully",
       "repeat": "Repeat the Sequence",
       "error": "Error!"
     },
     "go-no-go": {
       "name": "Attention Control",
-      "description": "Train impulse control and reflexes by ignoring false targets.",
-      "instruction": "Test your impulse control. PRESS on green, IGNORE on red.",
-      "trains": "Inhibition system and focused concentration.",
+      "description": "Tap when you see the correct stimulus. Hold back when the forbidden one appears.",
+      "instruction": "Tap as quickly as possible when the green stimulus appears. Do not tap when the red one appears. Balance speed and accuracy: both commission errors (tapping when you shouldn't) and omission errors (missing a go) count against your score.",
+      "trains": "Trains inhibitory control and attention: the ability to stop an automatic response at the right moment.",
+      "science": "Inhibitory control — the ability to suppress an automatic response — is mediated by the right inferior frontal gyrus and the subthalamic nucleus. When a \"No-Go\" signal appears, the brain must activate the hyperdirect basal ganglia pathway in under 200ms to block the motor response already initiated. This mechanism is the same one compromised in ADHD and impulse control disorders.",
+      "curiosity": "Longitudinal studies show that children with better inhibitory control at age 4 have on average higher incomes, better physical health and fewer legal problems at age 32 — independent of IQ and family background. The classic test for children is the \"Marshmallow Test\" by Walter Mischel.",
       "wait": "Waiting...",
       "reflexes": "Reflexes",
       "inhibition": "Inhibition",
@@ -54,8 +58,10 @@
     "visual-search": {
       "name": "Selective Attention",
       "description": "Find the different element as fast as possible.",
-      "instruction": "Find the target among the distractors as fast as possible. Train your selective attention.",
+      "instruction": "Find the target element among the distractors as fast as possible. The target differs from the others by one or more features. Tap it to proceed to the next round.",
       "trains": "Selective attention, visual scanning.",
+      "science": "Visual search activates the dorsal attention network — a circuit connecting the intraparietal sulcus and the frontal eye fields — which manages voluntary attention orientation. Feature Search (find the red among the blue) is processed in parallel across the entire visual field. Conjunction Search (find the red circle among red squares and blue circles) requires serial, slower scanning. This game trains both modalities.",
+      "curiosity": "Expert radiologists reading an X-ray scan the entire image in less than 200ms before fixating on critical areas — a process guided by the same top-down attention mechanisms trained by this game. Studies show that regular visual search training reduces reaction times by 15-20% in as few as 8 sessions.",
       "find": "Find the target!",
       "target": "Target",
       "distractor": "Distractor",
@@ -64,34 +70,43 @@
     "pattern-match": {
       "name": "Logical Reasoning",
       "description": "Complete the sequence by identifying the logical pattern.",
-      "instruction": "Memorize the pattern and reproduce it. Improves spatial memory.",
+      "instruction": "Observe the sequence of symbols and identify the hidden rule. Choose the element that correctly completes the missing spot. Pay attention to both shape and color — only one of the three options is correct.",
       "trains": "Logical reasoning, pattern recognition.",
+      "science": "Pattern recognition activates the lateral prefrontal cortex and the inferior temporal cortex, the areas responsible for abstract reasoning and visual concept categorization. Identifying a rule in a sequence requires inductive reasoning: starting from specific instances to extract a general principle. This is the same cognitive process measured by fluid intelligence tests like the Raven's Progressive Matrices.",
+      "curiosity": "The Raven's Progressive Matrices — the most widely used fluid intelligence test in the world — is based entirely on visual pattern completion, the same task you're training here. Studies show that practicing abstract visual reasoning improves performance on general intelligence tests by an average of 8 IQ points after 20 sessions.",
       "complete": "Complete the Pattern"
     },
     "task-switch": {
       "name": "Cognitive Flexibility",
       "description": "Adapt quickly to rule changes between color and shape.",
-      "instruction": "Adapt to changing rules. Improves cognitive flexibility.",
+      "instruction": "Classify the stimulus according to the active rule: if the rule is COLOR, choose the option with the same color; if it is SHAPE, choose the option with the same shape. The rule changes without warning — stay alert.",
       "trains": "Cognitive flexibility, mental switching.",
+      "science": "Task switching is controlled by the prefrontal cortex and the anterior cingulate cortex, which manage task sets — mental configurations that prioritize relevant information. The switching cost (slowdown on trial after a switch) reflects the time needed to inhibit the old rule and activate the new one. Regular training reduces this cost, improving mental agility in real-world multitasking.",
+      "curiosity": "Research by Monsell (2003) shows that the switching cost is reduced but never eliminated, even in experts — demonstrating that cognitive flexibility is not unlimited. However, training for just 4 weeks can reduce the cost by up to 40%, with transfers to daily activities like driving, studying, and managing multiple projects.",
       "rule": "Current Rule",
       "color": "COLOR",
       "shape": "SHAPE",
       "blue": "BLUE",
-      "purple": "PURPLE"
+      "purple": "PURPLE",
+      "switching": "Switching Speed"
     },
     "n-back": {
       "name": "Working Memory",
       "description": "Recognize if the current stimulus matches the one N steps back.",
-      "instruction": "Does the current stimulus match the one {n} steps back? Train your working memory and mental updating.",
+      "instruction": "A stimulus appears every few seconds. Decide whether it matches the one shown {n} positions earlier. Respond quickly — the timer advances automatically.",
       "trains": "Working memory, updating.",
+      "science": "The N-back is one of the most studied paradigms in cognitive neuroscience. It activates the dorsolateral prefrontal cortex and the parietal cortex, the core working memory network. Each update cycle (store → compare → discard → store the new) trains the updating executive function, one of the three fundamental processes identified by Miyake et al. alongside inhibition and shifting.",
+      "curiosity": "A 2008 study by Jaeggi et al. in PNAS showed that intensive N-back training for 4 weeks improved fluid intelligence scores — a controversial and exciting result because it was the first evidence that a core cognitive ability could be enhanced. The scientific debate continues, but many subsequent studies confirm benefits in attention and working memory capacity.",
       "match": "Match",
       "noMatch": "No Match"
     },
     "stroop": {
       "name": "Cognitive Control",
       "description": "Select the ink color ignoring the meaning of the word.",
-      "instruction": "Identify the COLOR of the text, ignoring the word itself. Trains inhibition.",
+      "instruction": "Identify the COLOR in which the word is written, ignoring what the word says. The meaning of the word automatically activates in the brain — your job is to suppress it.",
       "trains": "Inhibition, executive control.",
+      "science": "The Stroop Effect occurs because reading is a more automated process than color naming: the brain processes word meaning before ink color. Resolving the conflict requires the anterior cingulate cortex to detect the conflict and the dorsolateral prefrontal cortex to inhibit the automatic response. Reaction time on incongruent trials (e.g., RED written in blue) is 100-200ms longer than on congruent trials.",
+      "curiosity": "John Ridley Stroop published this test in 1935 as part of his doctoral dissertation. It is now one of the most cited papers in psychology (over 10,000 citations). The same cognitive control mechanism tested here is what allows us to stay polite when we're angry, to read a book in a noisy environment, and to resist impulsive food choices.",
       "red": "RED",
       "blue": "BLUE",
       "green": "GREEN",
@@ -100,8 +115,10 @@
     "rapid-categorization": {
       "name": "Cognitive Speed",
       "description": "Rapidly classify numerical stimuli as even or odd.",
-      "instruction": "Classify stimuli as fast as possible. Boosts processing speed.",
+      "instruction": "A number appears on screen. Decide as fast as possible whether it is even or odd. Speed is essential — you have a limited time window to respond.",
       "trains": "Processing speed, decision speed.",
+      "science": "Processing speed reflects the efficiency of neural transmission across cognitive networks. It is measured by simple reaction time and categorization tasks like this one. The underlying factor is the speed of axon myelination: thicker myelin sheaths speed up electrical transmission. Processing speed peaks around age 25 and gradually declines, but training keeps reaction times significantly lower than non-trained individuals of the same age.",
+      "curiosity": "Odd/even categorization activates a specific region of the left parietal cortex (SIPS — superior intraparietal sulcus). Interestingly, numbers are spatially arranged on a mental \"number line\" in the brain: small numbers are associated with the left and large ones with the right. This explains why pressing a left key for small numbers is faster than pressing a right key — the SNARC Effect discovered in 1993.",
       "even": "Even",
       "odd": "Odd",
       "classify": "Classify"
@@ -109,15 +126,22 @@
     "sustained-attention": {
       "name": "Sustained Attention",
       "description": "Maintain focus over time reacting only to specific targets.",
-      "instruction": "Stay focused for a long duration and respond only to targets. Improves long-term focus.",
-      "trains": "Sustained attention, vigilance, mental endurance."
+      "instruction": "Numbers appear in rapid succession. Tap only when you see the target number (1). Ignore all others. Stay focused for the entire session without letting your guard down.",
+      "trains": "Sustained attention, vigilance, mental endurance.",
+      "science": "Sustained attention — also called vigilance — is managed by the thalamus and the right prefrontal cortex, which maintain a constant state of alertness over time. This capacity naturally declines after 15-20 minutes (vigilance decrement), a phenomenon linked to depletion of norepinephrine in the locus coeruleus. Regular training delays this threshold and improves the ability to detect rare signals in repetitive environments.",
+      "curiosity": "During World War II, radar operators had to monitor screens for hours in search of enemy aircraft — a task requiring extreme vigilance. Studies on these operators (Mackworth, 1948) gave birth to the scientific field of attention research. Today the same protocols are used to train air traffic controllers, surgeons during long procedures, and professional drivers.",
+      "vigilance": "Vigilance & Attention",
+      "hitRate": "Hit Rate",
+      "falseAlarms": "False Alarms"
     },
     "delayed-recall": {
       "confirm": "Confirm",
       "name": "Delayed Recall",
       "description": "Recall items presented at the start of the session.",
-      "instruction": "Recall the words you memorized at the start of the session.",
+      "instruction": "At the beginning of each session you memorized a list of words. Now, without hints, try to recall as many as possible. Each correctly identified word counts toward your score.",
       "trains": "Long-term consolidation, interference resistance.",
+      "science": "Delayed recall measures the transfer from short-term memory to long-term memory — a process called memory consolidation, managed by the hippocampus. The delay between encoding and recall (typically 20-40 minutes in a session) activates the same synaptic mechanisms that strengthen memories during sleep. Recalling words under interference (having done other cognitive activities in the meantime) trains resistance to retroactive interference.",
+      "curiosity": "The \"spacing effect\" — discovered by Hermann Ebbinghaus in 1885 — shows that spaced retrieval is far more effective than repetition for long-term memorization. Recalling words at the end of a session, rather than just re-reading them, activates the testing effect: the very act of retrieval strengthens the memory trace more than any re-study.",
       "prompt": "Recall the words you memorized at the start of the session."
     }
   },
@@ -189,7 +213,9 @@
     "next": "Next",
     "finish": "Finish",
     "quit": "Quit",
-    "level": "Level"
+    "level": "Level",
+    "science": "The Science",
+    "curiosity": "Did You Know?"
   },
   "GameTransitions": {
     "greatJob": "Great Job!",

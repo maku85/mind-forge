@@ -82,6 +82,8 @@ export default function MemorySequence({
           </div>
         }
         onStart={onStart}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

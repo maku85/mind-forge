@@ -68,6 +68,8 @@ export default function TaskSwitch({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

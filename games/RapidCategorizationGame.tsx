@@ -64,6 +64,8 @@ export default function RapidCategorizationGame({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

@@ -93,6 +93,8 @@ export default function PatternMatch({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

@@ -65,6 +65,8 @@ export default function NBackGame({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

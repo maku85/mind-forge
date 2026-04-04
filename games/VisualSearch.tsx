@@ -62,6 +62,8 @@ export default function VisualSearch({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

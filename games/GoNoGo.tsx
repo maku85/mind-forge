@@ -82,6 +82,8 @@ export default function GoNoGoGame({
           </div>
         }
         onStart={onStart}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }

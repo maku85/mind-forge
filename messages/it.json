@@ -28,8 +28,10 @@
     "memory-sequence": {
       "name": "Memory Sequence",
       "description": "Ripeti la sequenza luminosa in questo gioco stile Simon.",
-      "instruction": "Osserva la sequenza di colori e ripetila correttamente. Allena la tua memoria visiva a breve termine.",
+      "instruction": "Osserva la sequenza di colori che si illuminano, poi ripetila nell'ordine esatto. Ogni round corretto aggiunge un elemento in più da ricordare.",
       "trains": "Memoria di lavoro visiva e capacità di pianificazione.",
+      "science": "La memoria di lavoro mantiene e manipola informazioni per pochi secondi mentre agiamo su di esse. Il suo sottosistema visuospaziale — identificato da Baddeley e Hitch — elabora le sequenze visive. Gli studi mostrano che l'allenamento con sequenze aumenta la capacità della memoria di lavoro e rafforza la connettività tra la corteccia prefrontale e l'ippocampo, le due regioni più coinvolte nella memorizzazione attiva.",
+      "curiosity": "Il gioco Simon (1978), ispirazione di questo esercizio, fu inventato da Ralph Baer e Howard Morrison. Divenne un fenomeno globale non solo come giocattolo, ma come strumento usato in ricerca sulla capacità della memoria di lavoro. La media umana è di 7±2 elementi — un limite descritto per la prima volta dallo psicologo George Miller nel 1956.",
       "watch": "Osserva con Attenzione",
       "repeat": "Ripeti la Sequenza",
       "error": "Errore!"
@@ -37,8 +39,10 @@
     "go-no-go": {
       "name": "Controllo Attenzione",
       "description": "Allena il controllo degli impulsi e i riflessi ignorando i falsi target.",
-      "instruction": "Metti alla prova il controllo dei tuoi impulsi. PREMI sul verde, IGNORA il rosso.",
+      "instruction": "Tocca lo schermo il più velocemente possibile quando appare lo stimolo verde. Non toccare quando appare quello rosso. Bilancia velocità e precisione: sia gli errori di commissione (toccare quando non si dovrebbe) che di omissione (mancate risposte) penalizzano il punteggio.",
       "trains": "Sistema di inibizione e concentrazione focalizzata.",
+      "science": "Il controllo inibitorio — la capacità di sopprimere una risposta automatica — è mediato dal giro frontale inferiore destro e dal nucleo subtalamico. Quando appare un segnale \"No-Go\", il cervello deve attivare la via iperdiretta dei gangli della base entro 200ms per bloccare la risposta motoria già avviata. Questo meccanismo è lo stesso compromesso nel ADHD e nei disturbi del controllo degli impulsi.",
+      "curiosity": "Studi longitudinali mostrano che i bambini con miglior controllo inibitorio a 4 anni hanno in media redditi più alti, migliore salute fisica e meno problemi legali a 32 anni — indipendentemente da QI e contesto familiare. Il test classico per i bambini è il \"Marshmallow Test\" di Walter Mischel.",
       "wait": "In attesa...",
       "reflexes": "Riflessi",
       "inhibition": "Inibizione",
@@ -54,8 +58,10 @@
     "visual-search": {
       "name": "Attenzione Selettiva",
       "description": "Trova l'elemento diverso il più velocemente possibile.",
-      "instruction": "Trova il target tra i distrattori il più velocemente possibile. Allena la tua attenzione selettiva.",
+      "instruction": "Trova l'elemento target tra i distrattori il più velocemente possibile. Il target si differenzia dagli altri per una o più caratteristiche. Toccalo per passare al round successivo.",
       "trains": "Attenzione selettiva, scanning visivo.",
+      "science": "La ricerca visiva attiva la rete dell'attenzione dorsale — un circuito che collega il solco intraparietale e i campi oculari frontali — che gestisce l'orientamento volontario dell'attenzione. La Feature Search (trova il rosso tra i blu) è elaborata in parallelo sull'intero campo visivo. La Conjunction Search (trova il cerchio rosso tra quadrati rossi e cerchi blu) richiede una scansione seriale, più lenta. Questo gioco allena entrambe le modalità.",
+      "curiosity": "I radiologi esperti che leggono una lastra analizzano l'intera immagine in meno di 200ms prima di fissarsi sulle aree critiche — un processo guidato dagli stessi meccanismi di attenzione top-down allenati da questo gioco. Gli studi mostrano che l'allenamento regolare alla ricerca visiva riduce i tempi di reazione del 15-20% in sole 8 sessioni.",
       "find": "Trova il target!",
       "target": "Target",
       "distractor": "Distrattore",
@@ -64,34 +70,43 @@
     "pattern-match": {
       "name": "Ragionamento Logico",
       "description": "Completa la sequenza individuando lo schema logico.",
-      "instruction": "Memorizza lo schema e riproducilo. Migliora la memoria spaziale.",
+      "instruction": "Osserva la sequenza di simboli e identifica la regola nascosta. Scegli l'elemento che completa correttamente lo spazio mancante. Fai attenzione sia alla forma che al colore — solo una delle tre opzioni è corretta.",
       "trains": "Ragionamento logico, riconoscimento di pattern.",
+      "science": "Il riconoscimento di pattern attiva la corteccia prefrontale laterale e la corteccia temporale inferiore, le aree responsabili del ragionamento astratto e della categorizzazione dei concetti visivi. Identificare una regola in una sequenza richiede ragionamento induttivo: partire da istanze specifiche per estrarre un principio generale. È lo stesso processo cognitivo misurato dai test di intelligenza fluida come le Matrici Progressive di Raven.",
+      "curiosity": "Le Matrici Progressive di Raven — il test di intelligenza fluida più usato al mondo — è interamente basato sul completamento di pattern visivi, lo stesso compito che stai allenando qui. Gli studi mostrano che praticare il ragionamento visivo astratto migliora i punteggi ai test di intelligenza generale in media di 8 punti QI dopo 20 sessioni.",
       "complete": "Completa lo schema"
     },
     "task-switch": {
       "name": "Flessibilità Cognitiva",
       "description": "Adattati rapidamente al cambio di regole tra colore e forma.",
-      "instruction": "Adattati alle regole che cambiano. Migliora la flessibilità cognitiva.",
+      "instruction": "Classifica lo stimolo in base alla regola attiva: se la regola è COLORE, scegli l'opzione con lo stesso colore; se è FORMA, scegli quella con la stessa forma. La regola cambia senza preavviso — rimani vigile.",
       "trains": "Flessibilità cognitiva, switching mentale.",
+      "science": "Il task switching è controllato dalla corteccia prefrontale e dalla corteccia cingolata anteriore, che gestiscono i task set — configurazioni mentali che prioritizzano le informazioni rilevanti. Il costo di switching (rallentamento sul trial dopo uno switch) riflette il tempo necessario per inibire la vecchia regola e attivare quella nuova. L'allenamento regolare riduce questo costo, migliorando l'agilità mentale nel multitasking reale.",
+      "curiosity": "La ricerca di Monsell (2003) dimostra che il costo di switching si riduce ma non si elimina mai, nemmeno negli esperti — dimostrando che la flessibilità cognitiva non è illimitata. Tuttavia, allenarsi per sole 4 settimane può ridurre il costo fino al 40%, con trasferimenti alle attività quotidiane come guidare, studiare e gestire più progetti.",
       "rule": "Regola Corrente",
       "color": "COLORE",
       "shape": "FORMA",
       "blue": "BLU",
-      "purple": "VIOLA"
+      "purple": "VIOLA",
+      "switching": "Velocità di Switch"
     },
     "n-back": {
       "name": "Memoria di Lavoro",
       "description": "Riconosci se lo stimolo corrente è uguale a quello di N passi prima.",
-      "instruction": "Lo stimolo attuale corrisponde a quello di {n} passi fa? Allena la memoria di lavoro e l'aggiornamento mentale.",
+      "instruction": "Ogni pochi secondi appare uno stimolo. Decidi se corrisponde a quello mostrato {n} posizioni prima. Rispondi velocemente — il timer avanza automaticamente.",
       "trains": "Memoria di lavoro, aggiornamento mentale.",
+      "science": "L'N-back è uno dei paradigmi più studiati nelle neuroscienze cognitive. Attiva la corteccia prefrontale dorsolaterale e la corteccia parietale, il circuito centrale della memoria di lavoro. Ogni ciclo di aggiornamento (memorizza → confronta → scarta → memorizza il nuovo) allena la funzione esecutiva di updating, uno dei tre processi fondamentali identificati da Miyake et al. insieme a inibizione e shifting.",
+      "curiosity": "Uno studio del 2008 di Jaeggi et al. pubblicato su PNAS ha mostrato che l'allenamento intensivo con N-back per 4 settimane migliorava i punteggi di intelligenza fluida — un risultato controverso ed entusiasmante perché era la prima evidenza che una capacità cognitiva di base potesse essere potenziata. Il dibattito scientifico continua, ma molti studi successivi confermano benefici nell'attenzione e nella capacità di memoria di lavoro.",
       "match": "Corrisponde",
       "noMatch": "Non Corrisponde"
     },
     "stroop": {
       "name": "Stroop Task",
       "description": "Identifica il colore del testo, ignorando la parola stessa.",
-      "instruction": "Identifica il COLORE del testo, ignorando la parola scritta. Allena l'inibizione.",
+      "instruction": "Identifica il COLORE in cui è scritto il testo, ignorando cosa dice la parola. Il significato della parola si attiva automaticamente nel cervello — il tuo compito è sopprimerlo.",
       "trains": "Inibizione cognitiva, controllo dell'interferenza.",
+      "science": "L'Effetto Stroop avviene perché leggere è un processo più automatizzato rispetto alla denominazione del colore: il cervello elabora il significato della parola prima del colore dell'inchiostro. Risolvere il conflitto richiede alla corteccia cingolata anteriore di rilevare il conflitto e alla corteccia prefrontale dorsolaterale di inibire la risposta automatica. Il tempo di reazione sui trial incongruenti (es. ROSSO scritto in blu) è 100-200ms più lungo rispetto ai trial congruenti.",
+      "curiosity": "John Ridley Stroop pubblicò questo test nel 1935 come parte della sua tesi di dottorato. Oggi è uno dei paper più citati in psicologia (oltre 10.000 citazioni). Lo stesso meccanismo di controllo cognitivo testato qui è quello che ci permette di restare educati quando siamo arrabbiati, di leggere un libro in un ambiente rumoroso e di resistere agli impulsi alimentari.",
       "red": "ROSSO",
       "blue": "BLU",
       "green": "VERDE",
@@ -100,8 +115,10 @@
     "rapid-categorization": {
       "name": "Velocità Cognitiva",
       "description": "Classifica rapidamente gli stimoli numerici come pari o dispari.",
-      "instruction": "Classifica gli stimoli il più velocemente possibile. Aumenta la velocità di elaborazione.",
+      "instruction": "Appare un numero sullo schermo. Decidi il più velocemente possibile se è pari o dispari. La velocità è essenziale — hai una finestra di tempo limitata per rispondere.",
       "trains": "Velocità di elaborazione, velocità decisionale.",
+      "science": "La velocità di elaborazione riflette l'efficienza della trasmissione neurale attraverso le reti cognitive. Il fattore sottostante è la velocità di mielinizzazione degli assoni: guaine mieliniche più spesse accelerano la trasmissione elettrica. La velocità di elaborazione raggiunge il picco intorno ai 25 anni e declina gradualmente, ma l'allenamento mantiene i tempi di reazione significativamente inferiori rispetto ai non allenati della stessa età.",
+      "curiosity": "La categorizzazione pari/dispari attiva una regione specifica della corteccia parietale sinistra (SIPS — solco intraparietale superiore). Curiosamente, i numeri sono disposti spazialmente su una \"retta numerica mentale\" nel cervello: i numeri piccoli sono associati a sinistra e quelli grandi a destra. Questo spiega perché premere un tasto sinistro per i numeri piccoli è più veloce che premere uno destro — l'Effetto SNARC scoperto nel 1993.",
       "even": "PARI",
       "odd": "DISPARI",
       "classify": "Classifica"
@@ -109,8 +126,10 @@
     "sustained-attention": {
       "name": "Attenzione Sostenuta",
       "description": "Mantieni la concentrazione nel tempo reagendo solo ai target specifici.",
-      "instruction": "Rimani focalizzato per una lunga durata e rispondi solo ai target. Migliora il focus a lungo termine.",
+      "instruction": "I numeri appaiono in rapida successione. Tocca solo quando vedi il numero target (1). Ignora tutti gli altri. Mantieni la concentrazione per l'intera sessione senza abbassare la guardia.",
       "trains": "Attenzione sostenuta, vigilanza, resistenza mentale.",
+      "science": "L'attenzione sostenuta — detta anche vigilanza — è gestita dal talamo e dalla corteccia prefrontale destra, che mantengono uno stato costante di allerta nel tempo. Questa capacità declina naturalmente dopo 15-20 minuti (vigilance decrement), un fenomeno legato all'esaurimento della norepinefrina nel locus coeruleus. L'allenamento regolare ritarda questa soglia e migliora la capacità di rilevare segnali rari in ambienti ripetitivi.",
+      "curiosity": "Durante la Seconda Guerra Mondiale, gli operatori radar dovevano monitorare schermi per ore alla ricerca di aerei nemici — un compito che richiedeva vigilanza estrema. Gli studi su questi operatori (Mackworth, 1948) diedero vita al campo scientifico della ricerca sull'attenzione. Oggi gli stessi protocolli vengono usati per addestrare controllori del traffico aereo, chirurghi durante procedure lunghe e autisti professionisti.",
       "vigilance": "Vigilanza e Attenzione",
       "hitRate": "Hit Rate",
       "falseAlarms": "Falsi Allarmi"
@@ -118,8 +137,10 @@
     "delayed-recall": {
       "name": "Recupero Ritardato",
       "description": "Richiama gli oggetti presentati all'inizio della sessione.",
-      "instruction": "Richiama le parole che hai memorizzato all'inizio della sessione.",
+      "instruction": "All'inizio di ogni sessione hai memorizzato una lista di parole. Ora, senza indizi, prova a ricordarne il maggior numero possibile. Ogni parola identificata correttamente conta per il tuo punteggio.",
       "trains": "Consolidamento a lungo termine, resistenza all'interferenza.",
+      "science": "Il recall ritardato misura il trasferimento dalla memoria a breve termine a quella a lungo termine — un processo chiamato consolidamento della memoria, gestito dall'ippocampo. Il ritardo tra codifica e recupero (tipicamente 20-40 minuti in una sessione) attiva gli stessi meccanismi sinaptici che rafforzano i ricordi durante il sonno. Richiamare parole sotto interferenza (dopo aver svolto altre attività cognitive nel frattempo) allena la resistenza all'interferenza retroattiva.",
+      "curiosity": "L'\"effetto di spaziatura\" — scoperto da Hermann Ebbinghaus nel 1885 — mostra che il recupero distribuito nel tempo è molto più efficace della ripetizione per la memorizzazione a lungo termine. Richiamare le parole alla fine di una sessione, invece di rileggerle, attiva il testing effect: l'atto stesso del recupero rafforza la traccia mnemonica più di qualsiasi ri-studio.",
       "consolidation": "Consolidamento Memoria",
       "hits": "Target Corretti",
       "intruders": "Intrusi (Errori)",
@@ -211,6 +232,8 @@
     "next": "Avanti",
     "finish": "Finisci",
     "quit": "Esci",
-    "level": "Livello"
+    "level": "Livello",
+    "science": "La Scienza",
+    "curiosity": "Lo Sapevi?"
   }
 }

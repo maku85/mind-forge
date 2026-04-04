@@ -63,6 +63,8 @@ export default function StroopGame({
           </div>
         }
         onStart={startGame}
+        science={t("science")}
+        curiosity={t("curiosity")}
       />
     );
   }
