@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useStroopGame } from "@/lib/games/useStroopGame";
 import { useScoring } from "@/lib/scoring";
-import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
-import type { GameProps } from "./index";
+import type { GameProps } from "@/games";
 
 export default function StroopGame({
   name,
@@ -125,15 +124,15 @@ export default function StroopGame({
 
   return (
     <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300">
-      {!hideHeader && (
-        <div className="flex justify-end items-center mb-10 px-2">
-          <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
-            {tc("round")}: {currentRound + 1} / {totalRounds}
-          </div>
-        </div>
-      )}
-
       <div className="flex-1 flex flex-col items-center justify-center p-4">
+        {!hideHeader && (
+          <div className="flex justify-end items-center mb-10 px-2">
+            <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
+              {tc("round")}: {currentRound + 1} / {totalRounds}
+            </div>
+          </div>
+        )}
+
         {/* Stimulus Word */}
         <div className="bg-white w-full max-w-md aspect-video rounded-[3.5rem] shadow-2xl border border-slate-50 flex items-center justify-center mb-16 relative overflow-hidden group transition-all duration-500">
           {currentStimulus && (

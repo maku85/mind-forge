@@ -22,17 +22,17 @@ export type StroopOptions = {
 };
 
 const COLOR_MAP = [
-  { name: "ROSSO", class: "text-red-500", bgClass: "bg-red-500" },
-  { name: "BLU", class: "text-blue-500", bgClass: "bg-blue-500" },
-  { name: "VERDE", class: "text-emerald-500", bgClass: "bg-emerald-500" },
-  { name: "GIALLO", class: "text-amber-500", bgClass: "bg-amber-500" },
+  { name: "RED", class: "text-red-500", bgClass: "bg-red-500" },
+  { name: "BLUE", class: "text-blue-500", bgClass: "bg-blue-500" },
+  { name: "GREEN", class: "text-emerald-500", bgClass: "bg-emerald-500" },
+  { name: "YELLOW", class: "text-amber-500", bgClass: "bg-amber-500" },
 ];
 
 export function useStroopGame(options: StroopOptions = {}) {
-  const { 
-    roundsCount = 10, 
-    incongruenceRatio = 0.7, 
-    timeLimit = 3000 
+  const {
+    roundsCount = 10,
+    incongruenceRatio = 0.7,
+    timeLimit = 3000
   } = options;
 
   const [status, setStatus] = useState<"idle" | "playing" | "finished">("idle");
@@ -40,39 +40,39 @@ export function useStroopGame(options: StroopOptions = {}) {
   const [stimuli, setStimuli] = useState<StroopStimulus[]>([]);
   const [feedback, setFeedback] = useState<StroopFeedback>({ show: false });
   const [responses, setResponses] = useState<{ correct: boolean; responseTime: number; isCongruent: boolean }[]>([]);
-  
+
   const startTimeRef = useRef<number>(0);
 
   const startGame = useCallback(() => {
     const newStimuli: StroopStimulus[] = [];
     for (let i = 0; i < roundsCount; i++) {
-        const isCongruent = Math.random() > incongruenceRatio;
-        const mainColorIdx = Math.floor(Math.random() * COLOR_MAP.length);
-        
-        if (isCongruent) {
-            newStimuli.push({
-                id: `round-${i}`,
-                word: COLOR_MAP[mainColorIdx].name,
-                colorClass: COLOR_MAP[mainColorIdx].class,
-                colorName: COLOR_MAP[mainColorIdx].name,
-                isCongruent: true
-            });
-        } else {
-            let inkColorIdx;
-            do {
-                inkColorIdx = Math.floor(Math.random() * COLOR_MAP.length);
-            } while (inkColorIdx === mainColorIdx);
+      const isCongruent = Math.random() > incongruenceRatio;
+      const mainColorIdx = Math.floor(Math.random() * COLOR_MAP.length);
 
-            newStimuli.push({
-                id: `round-${i}`,
-                word: COLOR_MAP[mainColorIdx].name,
-                colorClass: COLOR_MAP[inkColorIdx].class,
-                colorName: COLOR_MAP[inkColorIdx].name,
-                isCongruent: false
-            });
-        }
+      if (isCongruent) {
+        newStimuli.push({
+          id: `round-${i}`,
+          word: COLOR_MAP[mainColorIdx].name,
+          colorClass: COLOR_MAP[mainColorIdx].class,
+          colorName: COLOR_MAP[mainColorIdx].name,
+          isCongruent: true
+        });
+      } else {
+        let inkColorIdx;
+        do {
+          inkColorIdx = Math.floor(Math.random() * COLOR_MAP.length);
+        } while (inkColorIdx === mainColorIdx);
+
+        newStimuli.push({
+          id: `round-${i}`,
+          word: COLOR_MAP[mainColorIdx].name,
+          colorClass: COLOR_MAP[inkColorIdx].class,
+          colorName: COLOR_MAP[inkColorIdx].name,
+          isCongruent: false
+        });
+      }
     }
-    
+
     setStimuli(newStimuli);
     setResponses([]);
     setCurrentRound(0);
@@ -89,20 +89,20 @@ export function useStroopGame(options: StroopOptions = {}) {
     const correct = selectedColorName === currentStim.colorName;
 
     setFeedback({ show: true, correct });
-    setResponses(prev => [...prev, { 
-        correct, 
-        responseTime, 
-        isCongruent: currentStim.isCongruent 
+    setResponses(prev => [...prev, {
+      correct,
+      responseTime,
+      isCongruent: currentStim.isCongruent
     }]);
 
     setTimeout(() => {
-        setFeedback({ show: false });
-        if (currentRound + 1 < roundsCount) {
-            setCurrentRound(prev => prev + 1);
-            startTimeRef.current = Date.now();
-        } else {
-            setStatus("finished");
-        }
+      setFeedback({ show: false });
+      if (currentRound + 1 < roundsCount) {
+        setCurrentRound(prev => prev + 1);
+        startTimeRef.current = Date.now();
+      } else {
+        setStatus("finished");
+      }
     }, 600);
   }, [status, currentRound, stimuli, roundsCount]);
 
@@ -111,14 +111,14 @@ export function useStroopGame(options: StroopOptions = {}) {
     const correctCount = responses.filter(r => r.correct).length;
     const incongruentResponses = responses.filter(r => !r.isCongruent);
     const incongruentCorrect = incongruentResponses.filter(r => r.correct).length;
-    
-    const accuracy = total > 0 ? (correctCount / total) * 100 : 0;
-    const incongruentAccuracy = incongruentResponses.length > 0 
-        ? (incongruentCorrect / incongruentResponses.length) * 100 
-        : accuracy;
 
-    const avgResponseTime = total > 0 
-      ? responses.reduce((acc, r) => acc + r.responseTime, 0) / total 
+    const accuracy = total > 0 ? (correctCount / total) * 100 : 0;
+    const incongruentAccuracy = incongruentResponses.length > 0
+      ? (incongruentCorrect / incongruentResponses.length) * 100
+      : accuracy;
+
+    const avgResponseTime = total > 0
+      ? responses.reduce((acc, r) => acc + r.responseTime, 0) / total
       : 0;
 
     // Weighted score: favor accuracy on incongruent stimuli

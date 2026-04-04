@@ -90,8 +90,12 @@
     "stroop": {
       "name": "Stroop Task",
       "description": "Identifica il colore del testo, ignorando la parola stessa.",
-      "instruction": "Identifica il colore del testo, ignorando la parola stessa. Allena l'inibizione.",
-      "trains": "Inibizione cognitiva, controllo dell'interferenza."
+      "instruction": "Identifica il COLORE del testo, ignorando la parola scritta. Allena l'inibizione.",
+      "trains": "Inibizione cognitiva, controllo dell'interferenza.",
+      "red": "ROSSO",
+      "blue": "BLU",
+      "green": "VERDE",
+      "yellow": "GIALLO"
     },
     "rapid-categorization": {
       "name": "Velocità Cognitiva",

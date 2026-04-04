@@ -101,7 +101,10 @@
       "name": "Cognitive Speed",
       "description": "Rapidly classify numerical stimuli as even or odd.",
       "instruction": "Classify stimuli as fast as possible. Boosts processing speed.",
-      "trains": "Processing speed, decision speed."
+      "trains": "Processing speed, decision speed.",
+      "even": "Even",
+      "odd": "Odd",
+      "classify": "Classify"
     },
     "sustained-attention": {
       "name": "Sustained Attention",

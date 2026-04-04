@@ -49,29 +49,30 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
     const targetShape = shapes[Math.floor(Math.random() * shapes.length)];
     const targetColor = colors[Math.floor(Math.random() * colors.length)];
     const target: TaskStimulus = {
-        id: "target",
-        shape: targetShape,
-        color: targetColor.bg,
-        colorName: targetColor.name
+      id: "target",
+      shape: targetShape,
+      color: targetColor.bg,
+      colorName: targetColor.name
     };
     setCurrentStimulus(target);
 
     // 3. Generate choices (two options)
     // One matches the target in color, the other in shape
     const matchColor: TaskStimulus = {
-        id: "choice-color",
-        shape: shapes.find(s => s !== targetShape) || shapes[0],
-        color: targetColor.bg,
-        colorName: targetColor.name
+      id: "choice-color",
+      shape: shapes.find(s => s !== targetShape) || shapes[0],
+      color: targetColor.bg,
+      colorName: targetColor.name
     };
 
     const matchShape: TaskStimulus = {
-        id: "choice-shape",
-        shape: targetShape,
-        color: colors.find(c => c.bg !== targetColor.bg)?.bg || colors[0].bg,
-        colorName: colors.find(c => c.bg !== targetColor.bg)?.name || colors[0].name
+      id: "choice-shape",
+      shape: targetShape,
+      color: colors.find(c => c.bg !== targetColor.bg)?.bg || colors[0].bg,
+      colorName: colors.find(c => c.bg !== targetColor.bg)?.name || colors[0].name
     };
 
+    console.log({ targetShape })
     const shuffledChoices = [matchColor, matchShape].sort(() => Math.random() - 0.5);
     setChoices(shuffledChoices);
     setRoundStartTime(Date.now());
@@ -89,7 +90,7 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
 
     const rt = Date.now() - roundStartTime;
     const isCorrect = (currentRule === "color" && choice.id === "choice-color") ||
-                      (currentRule === "shape" && choice.id === "choice-shape");
+      (currentRule === "shape" && choice.id === "choice-shape");
 
     setFeedback({ show: true, correct: isCorrect });
     const lastResult = results[results.length - 1];
@@ -112,13 +113,13 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
     const correctCount = results.filter(r => r.correct).length;
     const accuracy = (correctCount / roundsCount) * 100;
     const avgRt = results.length > 0 ? results.reduce((acc, r) => acc + r.rt, 0) / results.length : 0;
-    
+
     // Switch cost (optional but cool)
     const switchRounds = results.filter(r => r.ruleSwitched);
     const avgSwitchRt = switchRounds.length > 0 ? switchRounds.reduce((acc, r) => acc + r.rt, 0) / switchRounds.length : 0;
 
     // Scoring logic
-    const speedScore = Math.max(0, 100 - (avgRt / 30)); 
+    const speedScore = Math.max(0, 100 - (avgRt / 30));
     const finalScore = Math.round((accuracy * 0.7) + (speedScore * 0.3));
 
     return {
