@@ -9,7 +9,7 @@
   },
   "DailyTraining": {
     "title": "La sessione di oggi",
-    "subtitle": "Quattro giochi scelti sulle aree dove hai più margine, poi una breve prova di richiamo.",
+    "subtitle": "Quattro giochi dalle aree in cui i tuoi punteggi recenti sono più bassi, poi una breve prova di memoria.",
     "start": "Inizia la sessione di oggi",
     "loading": "Generazione routine...",
     "motivationReady": "Ogni gioco dura un paio di minuti. Conta più la precisione della velocità.",
@@ -22,14 +22,11 @@
     }
   },
   "Games": {
-    "whyUseful": "Perché è utile?",
     "exploreTitle": "Tutti i giochi",
-    "trainsLabel": "Cosa Allena:",
     "memory-sequence": {
       "name": "Sequenza di memoria",
       "description": "Ripeti la sequenza luminosa in questo gioco stile Simon.",
       "instruction": "Guarda le forme che si illuminano, poi toccale nello stesso ordine. Ogni turno superato aggiunge un passo in più da ricordare.",
-      "trains": "Memoria di lavoro visiva e capacità di pianificazione.",
       "science": "La memoria di lavoro trattiene le informazioni per pochi secondi mentre le usi. Nel modello proposto da Alan Baddeley e Graham Hitch nel 1974, un taccuino visuospaziale tiene traccia di posizioni e sequenze come questa. La versione neuropsicologica di questo compito è il test di Corsi, e la maggior parte degli adulti riproduce sequenze di circa cinque o sei posizioni.",
       "curiosity": "Il gioco elettronico Simon, inventato da Ralph Baer e Howard Morrison, uscì nel 1978. L’idea di un limite di span è più antica: nel 1956 George Miller descrisse il \"numero magico sette, più o meno due\" per il materiale verbale. Lo span spaziale tende a essere un po’ più breve.",
       "watch": "Osserva con attenzione",
@@ -40,38 +37,26 @@
       "name": "Controllo degli impulsi",
       "description": "Allena il controllo degli impulsi e i riflessi ignorando i falsi target.",
       "instruction": "Tocca lo schermo il più velocemente possibile quando appare lo stimolo verde. Non toccare quando appare quello rosso. Bilancia velocità e precisione: sia gli errori di commissione (toccare quando non si dovrebbe) che di omissione (mancate risposte) penalizzano il punteggio.",
-      "trains": "Sistema di inibizione e concentrazione focalizzata.",
       "science": "Il controllo inibitorio, cioè la capacità di fermare una risposta automatica, si appoggia a una rete che comprende il giro frontale inferiore destro e il nucleo subtalamico. Poiché la maggior parte degli stimoli è Go, toccare diventa l’abitudine, e il No-Go, più raro, deve scavalcarla. Gli errori sui No-Go (errori di commissione) sono la misura principale di impulsività in questo compito.",
       "curiosity": "Uno studio che ha seguito 1.000 bambini a Dunedin, in Nuova Zelanda (Moffitt e colleghi, 2011), ha trovato che l’autocontrollo misurato tra i 3 e gli 11 anni prediceva salute, reddito e condanne penali a 32 anni, anche tenendo conto del QI e della famiglia d’origine.",
       "wait": "Preparati",
-      "reflexes": "Riflessi",
+      "reflexes": "Tocchi corretti",
       "inhibition": "Inibizione",
-      "speed": "Velocità",
-      "restart": "Ricomincia",
-      "feedback": {
-        "focus": "Concentrati sul controllo dell'impulso",
-        "excellent": "Controllo eccellente!",
-        "precision": "Grande precisione!",
-        "good": "Ottimo allenamento!"
-      }
+      "speed": "Tempo di reazione"
     },
     "visual-search": {
       "name": "Attenzione Selettiva",
       "description": "Trova l’unico elemento con questo colore e questa forma.",
       "instruction": "In alto vedi il bersaglio: una forma di un certo colore. Nella griglia ogni altro elemento ha il suo colore o la sua forma, ma solo uno li ha entrambi. Toccalo il più velocemente possibile.",
-      "trains": "Attenzione selettiva, scansione visiva seriale.",
       "science": "È una ricerca per congiunzione, il compito con cui Anne Treisman e Garry Gelade costruirono nel 1980 la teoria dell’integrazione delle caratteristiche. Quando il bersaglio differisce per una sola caratteristica (l’unico elemento rosso), salta all’occhio e il numero di elementi conta poco. Quando è definito da una combinazione di caratteristiche, come qui, l’attenzione deve unire colore e forma elemento per elemento, e il tempo di ricerca cresce con il numero di elementi sullo schermo.",
       "curiosity": "Gli addetti ai controlli bagagli negli aeroporti e i radiologi fanno ricerche per congiunzione di mestiere. Gli studi sui loro errori mostrano che i bersagli rari vengono mancati molto più spesso di quelli comuni, anche dagli esperti: quando trovi raramente qualcosa, smetti di cercare prima.",
       "find": "Trova questo:",
-      "target": "Bersaglio",
-      "distractor": "Distrattore",
-      "restart": "Ricomincia sessione"
+      "target": "Bersaglio"
     },
     "rule-finder": {
       "name": "Trova la regola",
       "description": "Abbina le carte secondo una regola nascosta che cambia senza preavviso.",
       "instruction": "Metti ogni carta su una delle quattro carte in basso. Le carte possono corrispondere per colore, forma o numero, ma solo uno di questi è la regola e nessuno ti dice quale. Usa il riscontro giusto/sbagliato per scoprirla. Quando l'hai trovata, la regola cambierà senza avviso.",
-      "trains": "Flessibilità cognitiva: accorgersi che una strategia non funziona più e passare a una nuova.",
       "science": "Questo gioco segue il Wisconsin Card Sorting Test, pubblicato da David Grant ed Esta Berg nel 1948 e ancora oggi tra i test più usati per la flessibilità cognitiva. Conta meno quante risposte giuste dai e più gli errori perseverativi: continuare ad abbinare con una regola già superata. Brenda Milner mostrò nel 1963 che i pazienti con lesioni della corteccia prefrontale dorsolaterale continuano ad applicare la vecchia regola anche quando sanno dire che è sbagliata.",
       "curiosity": "A differenza di Flessibilità Cognitiva, dove la regola è scritta sullo schermo, qui devi dedurla. Questo lo rende più simile alla vita di tutti i giorni, dove nessuno annuncia che le regole sono cambiate.",
       "prompt": "Con quale carta va?",
@@ -83,21 +68,17 @@
       "name": "Flessibilità Cognitiva",
       "description": "Adattati rapidamente al cambio di regole tra colore e forma.",
       "instruction": "La regola attiva è scritta sopra lo stimolo: COLORE o FORMA. Scegli l’opzione che corrisponde allo stimolo secondo quella regola. La regola può cambiare da un turno all’altro, quindi leggila ogni volta.",
-      "trains": "Flessibilità cognitiva, switching mentale.",
       "science": "Ogni regola è un task set: una configurazione di cosa guardare e come rispondere. Quando la regola cambia sei più lento e meno preciso di quando si ripete. Questo costo di cambio riflette il tempo per abbandonare la vecchia configurazione e caricare la nuova, e lo trovi nei risultati.",
       "curiosity": "La rassegna di Stephen Monsell del 2003 ha mostrato che il costo di cambio si riduce quando c’è tempo per prepararsi, ma non sparisce mai del tutto, nemmeno con una lunga preparazione. Una parte del costo sembra dovuta alla vecchia regola che resta attiva, non solo al caricamento della nuova.",
       "rule": "Regola corrente",
       "color": "COLORE",
       "shape": "FORMA",
-      "blue": "BLU",
-      "purple": "VIOLA",
-      "switching": "Velocità di Switch"
+      "switching": "Costo di cambio"
     },
     "n-back": {
       "name": "Memoria di Lavoro",
       "description": "Riconosci se lo stimolo corrente è uguale a quello di N passi prima.",
       "instruction": "Ogni pochi secondi appare uno stimolo. Decidi se corrisponde a quello mostrato {n} posizioni prima. Rispondi velocemente — il timer avanza automaticamente.",
-      "trains": "Memoria di lavoro, aggiornamento mentale.",
       "science": "Il compito n-back chiede di aggiornare di continuo una breve lista in memoria: aggiungere il nuovo elemento, confrontarlo con quello di n passi prima, scartare il più vecchio. Attiva in modo affidabile le regioni frontali e parietali della memoria di lavoro ed è uno dei compiti standard per la funzione di aggiornamento descritta da Akira Miyake e colleghi nel 2000, insieme a inibizione e flessibilità.",
       "curiosity": "Nel 2008 Susanne Jaeggi e colleghi riportarono che l’allenamento con l’n-back migliorava l’intelligenza fluida. Le meta-analisi successive (per esempio Melby-Lervåg e Hulme, 2013) hanno trovato che l’allenamento migliora l’n-back e i compiti simili, ma nessun trasferimento convincente all’intelligenza. Con la pratica migliori in questo gioco; non è una scorciatoia per un QI più alto.",
       "match": "Corrisponde",
@@ -107,7 +88,6 @@
       "name": "Stroop Task",
       "description": "Identifica il colore del testo, ignorando la parola stessa.",
       "instruction": "Identifica il COLORE in cui è scritto il testo, ignorando cosa dice la parola. Il significato della parola si attiva automaticamente nel cervello — il tuo compito è sopprimerlo.",
-      "trains": "Inibizione cognitiva, controllo dell'interferenza.",
       "science": "Leggere è così automatico che il significato di una parola viene elaborato anche quando ti si chiede di ignorarlo. Quando parola e inchiostro non coincidono (ROSSO scritto in blu), nominare il colore richiede più tempo e gli errori aumentano: questa differenza è l’interferenza Stroop, che trovi nei risultati. Rilevare e risolvere il conflitto coinvolge il cingolo anteriore e la corteccia prefrontale laterale.",
       "curiosity": "John Ridley Stroop pubblicò il compito nel 1935, a partire dal suo lavoro di dottorato. La rassegna di Colin MacLeod del 1991 sui primi cinquant’anni contava centinaia di studi che lo usavano, ed è ancora un test standard del controllo dell’interferenza.",
       "red": "ROSSO",
@@ -120,21 +100,17 @@
       "name": "Velocità Cognitiva",
       "description": "Classifica rapidamente gli stimoli numerici come pari o dispari.",
       "instruction": "Appare un numero sullo schermo. Decidi il più velocemente possibile se è pari o dispari. La velocità è essenziale — hai una finestra di tempo limitata per rispondere.",
-      "trains": "Velocità di elaborazione, velocità decisionale.",
       "science": "La velocità di elaborazione è la rapidità con cui recepisci un’informazione semplice e prendi una decisione. Compiti come questo, con una regola facile e poco tempo per rispondere, la misurano perché gli errori sono rari e le differenze emergono nei tempi di reazione. La velocità di elaborazione raggiunge il massimo nella prima età adulta e cala gradualmente con l’età.",
       "curiosity": "Il giudizio pari/dispari è il compito in cui Stanislas Dehaene e colleghi scoprirono nel 1993 l’effetto SNARC: si risponde più in fretta con la mano sinistra per i numeri piccoli e con la destra per quelli grandi, come se i numeri fossero disposti su una linea mentale da sinistra a destra.",
       "even": "PARI",
-      "odd": "DISPARI",
-      "classify": "Classifica"
+      "odd": "DISPARI"
     },
     "sustained-attention": {
       "name": "Attenzione Sostenuta",
       "description": "Mantieni la concentrazione nel tempo reagendo solo ai target specifici.",
       "instruction": "Le lettere compaiono una dopo l’altra. Tocca solo quando vedi la lettera X e lascia passare tutte le altre. I bersagli sono rari, quindi resta concentrato fino alla fine.",
-      "trains": "Attenzione sostenuta, vigilanza, resistenza mentale.",
       "science": "È un compito di prestazione continua: lunghe serie di non-bersagli con qualche bersaglio ogni tanto. Misura quanti bersagli cogli e quante volte rispondi alla lettera sbagliata (falsi allarmi). Nelle sessioni lunghe la prestazione in compiti simili cala col tempo, un effetto chiamato decremento della vigilanza; questo gioco è troppo breve per mostrarlo.",
       "curiosity": "La ricerca sulla vigilanza nacque durante la Seconda guerra mondiale, quando la RAF si chiese perché gli operatori radar mancassero i segnali nemici verso la fine del turno. Il test dell’orologio di Norman Mackworth del 1948 mostrò un calo delle rilevazioni già entro la prima mezz’ora.",
-      "vigilance": "Vigilanza e Attenzione",
       "hitRate": "Bersagli colti",
       "falseAlarms": "Falsi allarmi"
     },
@@ -142,10 +118,8 @@
       "name": "Riconoscimento differito",
       "description": "Riconosci le parole memorizzate all’inizio della sessione.",
       "instruction": "All’inizio della sessione hai memorizzato cinque parole. Ora riconoscile in una lista più lunga. Ogni parola giusta aumenta il punteggio, ogni scelta sbagliata lo riduce.",
-      "trains": "Memoria episodica: trattenere informazioni nuove mentre fai altro.",
       "science": "Tra la memorizzazione delle parole e il momento in cui le rivedi hai giocato ad altri giochi. È questo intervallo pieno a rendere difficile il compito: impedisce di ripassarle a mente e verifica se sono state codificate abbastanza bene da resistere all’interferenza di materiale nuovo. È un test di riconoscimento (scegli da una lista), più facile della rievocazione libera (scrivere le parole a memoria), quindi qui i punteggi tendono a essere più alti.",
       "curiosity": "Nel 1885 Hermann Ebbinghaus memorizzò liste di sillabe senza senso e si rimise alla prova a intervalli diversi, tracciando la prima curva dell’oblio: gran parte di ciò che si dimentica se ne va nella prima ora. Le ricerche successive sull’effetto testing hanno mostrato che sforzarsi di recuperare un ricordo lo rafforza più che rileggerlo.",
-      "consolidation": "Memoria",
       "hits": "Target corretti",
       "intruders": "Intrusi (errori)",
       "prompt": "Seleziona le parole che hai memorizzato all’inizio della sessione.",
@@ -156,18 +130,14 @@
     }
   },
   "GameTransitions": {
-    "greatJob": "Ottimo lavoro!",
+    "greatJob": "Gioco completato",
     "nextGame": "Prossimo gioco",
-    "prepairing": "Preparazione...",
-    "sessionComplete": "Sessione completata!",
+    "sessionComplete": "Sessione completata",
     "calculating": "Calcolo del tuo profilo cognitivo...",
-    "viewResults": "Vedi risultati",
     "memorizeTitle": "Memorizzazione",
-    "memorizePrompt": "Memorizza queste parole. Ti verrà chiesto di richiamarle più tardi.",
+    "memorizePrompt": "Memorizza queste parole. Alla fine della sessione dovrai riconoscerle in una lista più lunga.",
     "goalMet": "Obiettivo raggiunto",
     "keepGoing": "Continua ad Allenarti",
-    "great": "Ottimo",
-    "needsWork": "Continua a Praticare",
     "target": "Obiettivo",
     "sessionProgress": "Gioco {current} di {total}"
   },
@@ -175,67 +145,58 @@
     "title": "I tuoi progressi"
   },
   "DailyProgress": {
-    "feedbackDefault": "Ottimo lavoro per aver mantenuto la mente attiva oggi!",
-    "feedbackWithSkills": "Oggi hai allenato {skills}. Ottima costanza!"
+    "feedbackDefault": "Sessione salvata.",
+    "feedbackWithSkills": "Aree di oggi: {skills}."
   },
   "Dashboard": {
     "totalSessions": "Sessioni totali",
     "bestScore": "Miglior punteggio",
     "weeklyAverage": "Media settimanale",
     "trendTitle": "Ultimi 30 giorni",
-    "liveMetrics": "Metriche live",
-    "insufficientData": "Dati insufficienti per generare il grafico trend. Continua ad allenarti!",
-    "performanceByDomain": "Performance per Dominio",
+    "insufficientData": "Il grafico compare dopo la seconda sessione.",
+    "performanceByDomain": "Punteggio per area",
     "coachAnalysis": "Suggerimenti",
-    "mentalBalance": "Equilibrio mentale",
-    "optimizeRoutine": "Ottimizza la tua routine",
-    "balanceDescription": "Il tuo profilo è basato sulle ultime sessioni. Per migliorare le aree più deboli, Mind Forge adatterà automaticamente i giochi nelle prossime sessioni giornaliere.",
-    "improved": "è migliorata del",
-    "thisWeek": "questa settimana",
-    "dedicateMoreTime": "Dedica un po' più di tempo alla sezione",
-    "inNextSessions": "nelle prossime sessioni",
-    "milestoneReached": "Traguardo raggiunto",
-    "sessionsCompleted": "sessioni completate",
-    "keepGoingText": "Continua così! La costanza è il segreto del successo cognitivo.",
-    "greatJob": "Ottimo lavoro",
+    "optimizeRoutine": "Come viene scelta la sessione",
+    "balanceDescription": "Ogni sessione quotidiana include le quattro aree con la media più bassa nelle ultime sette sessioni, con una difficoltà basata su quella media. Un punteggio più alto vuol dire che vai meglio in questi giochi; non misura la tua memoria o la tua attenzione nella vita di tutti i giorni.",
     "analysisTitle": "Analisi progressi",
     "activityHistory": "Cronologia attività",
-    "exercisesCompleted": "esercizi completati"
+    "exercisesCompleted": "esercizi completati",
+    "insightUp": "I tuoi punteggi in {category} sono saliti del {n}% rispetto alla settimana precedente.",
+    "insightLowest": "{category} è l’area con il punteggio più basso, quindi continuerà a comparire nelle tue sessioni.",
+    "insightMilestone": "{n} sessioni completate.",
+    "insightDefault": "I suggerimenti compaiono quando ci sono alcune sessioni da confrontare."
   },
   "Categories": {
     "memory": "Memoria",
     "attention": "Attenzione",
     "inhibition": "Inibizione",
     "flexibility": "Flessibilità",
-    "speed": "Velocità"
+    "speed": "Velocità di elaborazione"
   },
   "Profile": {
     "title": "Profilo cognitivo",
     "noProfile": "Nessun profilo trovato",
     "noProfileDesc": "Completa almeno una sessione giornaliera per generare il tuo profilo cognitivo.",
-    "startTraining": "Inizia allenamento",
+    "startTraining": "Inizia una sessione",
     "lastUpdated": "Ultimo aggiornamento",
-    "analytics": "Statistiche",
     "back": "Indietro",
     "lastSessionDetails": "Dettagli ultima sessione",
     "rating": {
-      "Elite": "Eccellente",
-      "Advanced": "Avanzato",
-      "Solid": "Solido",
-      "Developing": "In sviluppo",
-      "Beginner": "Principiante"
-    }
+      "Elite": "Molto alto",
+      "Advanced": "Alto",
+      "Solid": "Medio",
+      "Developing": "Basso",
+      "Beginner": "Molto basso"
+    },
+    "disclaimer": "Calcolato dai tuoi punteggi in questi giochi nelle ultime sette sessioni. Descrive come giochi qui; non è una valutazione clinica o psicometrica."
   },
   "Common": {
     "back": "Indietro",
-    "score": "Punteggio",
     "accuracy": "Accuratezza",
     "round": "Turno",
     "correct": "Corrette",
     "wrong": "Sbagliato",
-    "errors": "Errori",
     "time": "Tempo",
-    "seconds": "s",
     "startGame": "Inizia gioco",
     "playAgain": "Gioca ancora",
     "next": "Avanti",

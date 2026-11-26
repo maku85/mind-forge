@@ -71,6 +71,7 @@ export default function ProfileContent() {
       <Header />
       <main className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-4xl font-bold">{t('title')}</h1>
+        <p className="mt-3 text-ink-soft max-w-[60ch]">{t('disclaimer')}</p>
         <p className="mt-2 text-sm text-ink-soft">
           {t('lastUpdated')}: {new Date(profile.lastUpdated).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US')}
         </p>

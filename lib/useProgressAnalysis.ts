@@ -95,21 +95,21 @@ export function useProgressAnalysis(history: DailySession[]) {
     if (categoryPerformance.length > 0) {
       const bestImpr = [...categoryPerformance].sort((a, b) => b.improvement - a.improvement)[0];
       if (bestImpr && bestImpr.improvement > 2) {
-        insights.push(`${t('greatJob')}! ${ct(bestImpr.category.toLowerCase())} ${t('improved')} ${bestImpr.improvement}% ${t('thisWeek')}.`);
+        insights.push(t('insightUp', { category: ct(bestImpr.category.toLowerCase()), n: bestImpr.improvement }));
       }
 
       const lowestCat = [...categoryPerformance].sort((a, b) => a.currentAvg - b.currentAvg)[0];
       if (lowestCat && lowestCat.currentAvg < 70) {
-        insights.push(`${t('dedicateMoreTime')} ${ct(lowestCat.category.toLowerCase())} ${t('inNextSessions')}.`);
+        insights.push(t('insightLowest', { category: ct(lowestCat.category.toLowerCase()) }));
       }
     }
 
     if (totalSessions % 5 === 0 && totalSessions > 0) {
-      insights.push(`${t('milestoneReached')}: ${totalSessions} ${t('sessionsCompleted')}!`);
+      insights.push(t('insightMilestone', { n: totalSessions }));
     }
 
     if (insights.length === 0) {
-      insights.push(t('keepGoingText'));
+      insights.push(t('insightDefault'));
     }
 
     return {

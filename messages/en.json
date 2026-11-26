@@ -9,7 +9,7 @@
   },
   "DailyTraining": {
     "title": "Today's session",
-    "subtitle": "Four games picked for the areas where you have the most room to grow, then a short recall test.",
+    "subtitle": "Four games from the areas where your recent scores are lowest, then a short memory test.",
     "start": "Start today's session",
     "loading": "Generating routine...",
     "motivationReady": "Each game takes a minute or two. Accuracy counts for more than speed.",
@@ -22,14 +22,11 @@
     }
   },
   "Games": {
-    "whyUseful": "Why is it useful?",
     "exploreTitle": "All games",
-    "trainsLabel": "What it trains:",
     "memory-sequence": {
       "name": "Memory Sequence",
       "description": "Repeat the sequence of lights in this Simon-style game.",
       "instruction": "Watch the shapes light up, then tap them in the same order. Each correct round adds one more step to remember.",
-      "trains": "Visual working memory and planning ability.",
       "science": "Working memory holds information for a few seconds while you use it. In the model proposed by Alan Baddeley and Graham Hitch in 1974, a visuospatial sketchpad keeps track of positions and sequences like this one. The neuropsychological version of this task is the Corsi block-tapping test, and most adults reproduce sequences of about five to six positions.",
       "curiosity": "The electronic game Simon, invented by Ralph Baer and Howard Morrison, came out in 1978. The idea of a span limit is older: in 1956 George Miller described the \"magical number seven, plus or minus two\" for verbal items. Spatial span tends to be a little shorter.",
       "watch": "Watch carefully",
@@ -40,38 +37,26 @@
       "name": "Impulse Control",
       "description": "Tap when you see the correct stimulus. Hold back when the forbidden one appears.",
       "instruction": "Tap as quickly as possible when the green stimulus appears. Do not tap when the red one appears. Balance speed and accuracy: both commission errors (tapping when you shouldn't) and omission errors (missing a go) count against your score.",
-      "trains": "Trains inhibitory control and attention: the ability to stop an automatic response at the right moment.",
       "science": "Inhibitory control, the ability to stop an automatic response, relies on a network that includes the right inferior frontal gyrus and the subthalamic nucleus. Because most stimuli are Go, tapping becomes the habit, and the rarer No-Go stimulus has to override it. Errors on No-Go trials (commission errors) are the main measure of impulsivity in this task.",
       "curiosity": "A study that followed 1,000 children in Dunedin, New Zealand (Moffitt and colleagues, 2011) found that self-control measured between ages 3 and 11 predicted health, income and criminal convictions at age 32, even after accounting for IQ and family background.",
       "wait": "Get ready",
-      "reflexes": "Reflexes",
+      "reflexes": "Correct taps",
       "inhibition": "Inhibition",
-      "speed": "Speed",
-      "restart": "Restart",
-      "feedback": {
-        "focus": "Focus on impulse control",
-        "excellent": "Excellent control!",
-        "precision": "Great precision!",
-        "good": "Great training!"
-      }
+      "speed": "Reaction time"
     },
     "visual-search": {
       "name": "Selective Attention",
       "description": "Find the one item with this exact colour and shape.",
       "instruction": "At the top you see the target: a shape in a colour. In the grid, every other item shares its colour or its shape, but only one has both. Tap it as fast as you can.",
-      "trains": "Selective attention, serial visual scanning.",
       "science": "This is a conjunction search, the task Anne Treisman and Garry Gelade used in 1980 to build feature integration theory. When the target differs by a single feature (the only red item), it pops out and the number of items barely matters. When it is defined by a combination of features, as here, attention has to bind colour and shape item by item, and search time grows with the number of items on screen.",
       "curiosity": "Airport baggage screeners and radiologists do conjunction search for a living. Research on their errors shows that rare targets are missed far more often than common ones, even by experts: when you rarely find something, you stop looking sooner.",
       "find": "Find this one:",
-      "target": "Target",
-      "distractor": "Distractor",
-      "restart": "Restart session"
+      "target": "Target"
     },
     "rule-finder": {
       "name": "Rule Finder",
       "description": "Sort cards by a hidden rule that changes without warning.",
       "instruction": "Put each card on one of the four cards below. Cards can match by colour, shape or number, but only one of these is the rule, and nobody tells you which. Use the right/wrong feedback to find it. Once you have it, the rule will change without warning.",
-      "trains": "Cognitive flexibility: noticing that a strategy has stopped working and switching to a new one.",
       "science": "This game follows the Wisconsin Card Sorting Test, published by David Grant and Esta Berg in 1948 and still one of the most used tests of set-shifting. What matters most is not how often you are right but your perseverative errors: sorting by a rule that has already been retired. Brenda Milner showed in 1963 that patients with damage to the dorsolateral prefrontal cortex keep applying the old rule even when they can say it is wrong.",
       "curiosity": "Unlike Cognitive Flexibility, where the rule is written on screen, here you have to infer it. That makes it closer to everyday situations, where nobody announces that the rules have changed.",
       "prompt": "Which card does it go with?",
@@ -83,21 +68,17 @@
       "name": "Cognitive Flexibility",
       "description": "Adapt quickly to rule changes between color and shape.",
       "instruction": "The current rule is shown above the stimulus: COLOR or SHAPE. Choose the option that matches the stimulus by that rule. The rule can change from one round to the next, so read it every time.",
-      "trains": "Cognitive flexibility, mental switching.",
       "science": "Each rule is a task set: a configuration of what to attend to and how to respond. When the rule changes, you are slower and less accurate than when it repeats. This switch cost reflects the time needed to drop the old set and load the new one, and it is reported in your results.",
       "curiosity": "Stephen Monsell’s 2003 review showed that the switch cost shrinks when people have time to prepare but never disappears entirely, even with long preparation. Part of the cost seems to come from the old rule lingering, not just from loading the new one.",
       "rule": "Current rule",
       "color": "COLOR",
       "shape": "SHAPE",
-      "blue": "BLUE",
-      "purple": "PURPLE",
-      "switching": "Switching speed"
+      "switching": "Switch cost"
     },
     "n-back": {
       "name": "Working Memory",
       "description": "Recognize if the current stimulus matches the one N steps back.",
       "instruction": "A stimulus appears every few seconds. Decide whether it matches the one shown {n} positions earlier. Respond quickly — the timer advances automatically.",
-      "trains": "Working memory, updating.",
       "science": "The n-back task asks you to keep updating a short list in memory: store the new item, compare it with the one n steps back, drop the oldest. It reliably activates the frontal and parietal regions involved in working memory, and it is one of the standard tasks for the updating function described by Akira Miyake and colleagues in 2000, alongside inhibition and shifting.",
       "curiosity": "In 2008 Susanne Jaeggi and colleagues reported that n-back training improved fluid intelligence. Later meta-analyses (for example Melby-Lervåg and Hulme, 2013) found that training reliably improves n-back and similar tasks, but found no convincing transfer to intelligence. Practice makes you better at this game; it is not a shortcut to a higher IQ.",
       "match": "Match",
@@ -107,7 +88,6 @@
       "name": "Cognitive Control",
       "description": "Select the ink color ignoring the meaning of the word.",
       "instruction": "Identify the COLOR in which the word is written, ignoring what the word says. The meaning of the word automatically activates in the brain — your job is to suppress it.",
-      "trains": "Inhibition, executive control.",
       "science": "Reading is so automatic that the meaning of a word gets processed even when you are told to ignore it. When word and ink disagree (RED in blue), naming the ink takes longer and errors go up: this difference is the Stroop interference, shown in your results. Detecting and resolving the conflict involves the anterior cingulate and the lateral prefrontal cortex.",
       "curiosity": "John Ridley Stroop published the task in 1935, based on his doctoral work. Colin MacLeod’s 1991 review of the first fifty years counted hundreds of studies using it, and it is still a standard test of interference control.",
       "red": "RED",
@@ -120,21 +100,17 @@
       "name": "Cognitive Speed",
       "description": "Rapidly classify numerical stimuli as even or odd.",
       "instruction": "A number appears on screen. Decide as fast as possible whether it is even or odd. Speed is essential — you have a limited time window to respond.",
-      "trains": "Processing speed, decision speed.",
       "science": "Processing speed is how quickly you can take in simple information and make a decision about it. Tasks like this one, with an easy rule and a tight time limit, measure it because errors are rare and differences show up in reaction time. Processing speed peaks in early adulthood and declines gradually with age.",
       "curiosity": "Parity judgments are the task in which Stanislas Dehaene and colleagues discovered the SNARC effect in 1993: people answer faster with the left hand for small numbers and with the right hand for large ones, as if numbers were laid out on a mental line from left to right.",
       "even": "Even",
-      "odd": "Odd",
-      "classify": "Classify"
+      "odd": "Odd"
     },
     "sustained-attention": {
       "name": "Sustained Attention",
       "description": "Maintain focus over time reacting only to specific targets.",
       "instruction": "Letters appear one after another. Tap only when you see the letter X, and let every other letter pass. Targets are rare, so stay focused until the end.",
-      "trains": "Sustained attention, vigilance, mental endurance.",
       "science": "This is a continuous performance task: long runs of non-targets with occasional targets. It measures how many targets you catch (hit rate) and how often you respond to the wrong letter (false alarms). Over longer sessions, performance on tasks like this declines with time, an effect known as the vigilance decrement; this game is too short to show it.",
       "curiosity": "Vigilance research began during the Second World War, when the RAF asked why radar operators missed enemy signals late in their watch. Norman Mackworth’s 1948 clock test showed detection dropping within the first half hour.",
-      "vigilance": "Vigilance & attention",
       "hitRate": "Hit rate",
       "falseAlarms": "False alarms"
     },
@@ -143,11 +119,9 @@
       "name": "Delayed Recognition",
       "description": "Pick out the words you memorized at the start of the session.",
       "instruction": "At the start of the session you memorized five words. Now pick them out from a longer list. Each correct word adds to your score; each wrong pick takes one away.",
-      "trains": "Episodic memory: holding new information while doing something else.",
       "science": "Between memorizing the words and seeing them again you played several other games. That filled delay is what makes the task hard: it rules out simple rehearsal and tests whether the words were encoded well enough to survive interference from new material. This is a recognition test (you choose from a list), which is easier than free recall (writing the words from memory), so scores here tend to run higher than on recall tests.",
       "curiosity": "In 1885 Hermann Ebbinghaus memorized lists of nonsense syllables and retested himself at intervals, producing the first forgetting curve: most of what is lost goes in the first hour. Later research on the testing effect showed that trying to retrieve something strengthens it more than reading it again.",
       "prompt": "Select the words you memorized at the start of the session.",
-      "consolidation": "Memory",
       "hits": "Correct targets",
       "intruders": "Intruders (errors)",
       "words": "Wind,Emerald,Lamp,Path,Painting,Sunflower,Compass,Mirror,Castle,Journey,Dream,Key,Dolphin,Forest,Melody,Candle,Garden,Anchor,Feather,Lantern",
@@ -159,67 +133,58 @@
     "title": "Your progress"
   },
   "DailyProgress": {
-    "feedbackDefault": "Great job keeping your mind active today!",
-    "feedbackWithSkills": "Today you trained {skills}. Great consistency!"
+    "feedbackDefault": "Session saved.",
+    "feedbackWithSkills": "Areas covered today: {skills}."
   },
   "Dashboard": {
     "totalSessions": "Total sessions",
     "bestScore": "Best score",
     "weeklyAverage": "Weekly average",
     "trendTitle": "Last 30 days",
-    "liveMetrics": "Live metrics",
-    "insufficientData": "Insufficient data to generate trend chart. Keep training!",
-    "performanceByDomain": "Performance by Domain",
+    "insufficientData": "The chart appears after your second session.",
+    "performanceByDomain": "Score by area",
     "coachAnalysis": "Suggestions",
-    "mentalBalance": "Mental balance",
-    "optimizeRoutine": "Optimize your routine",
-    "balanceDescription": "Your profile is based on the latest sessions. Mind Forge will automatically adapt the games in upcoming daily sessions to target weaker areas.",
-    "improved": "improved by",
-    "thisWeek": "this week",
-    "dedicateMoreTime": "Spend a little more time on",
-    "inNextSessions": "in the next sessions",
-    "milestoneReached": "Milestone reached",
-    "sessionsCompleted": "sessions completed",
-    "keepGoingText": "Keep it up! Consistency is the secret to cognitive success.",
-    "greatJob": "Great job",
+    "optimizeRoutine": "How sessions are chosen",
+    "balanceDescription": "Each daily session includes the four areas with the lowest average over your last seven sessions, with the difficulty set from that average. A higher score means you are doing better at these games; it is not a measure of your memory or attention in everyday life.",
     "analysisTitle": "Progress analysis",
     "activityHistory": "Activity history",
-    "exercisesCompleted": "exercises completed"
+    "exercisesCompleted": "exercises completed",
+    "insightUp": "Your {category} scores went up {n}% compared with the previous week.",
+    "insightLowest": "{category} is your lowest-scoring area, so it will keep coming up in your daily sessions.",
+    "insightMilestone": "{n} sessions completed.",
+    "insightDefault": "Suggestions appear once you have a few sessions to compare."
   },
   "Categories": {
     "memory": "Memory",
     "attention": "Attention",
     "inhibition": "Inhibition",
     "flexibility": "Flexibility",
-    "speed": "Processing Speed"
+    "speed": "Processing speed"
   },
   "Profile": {
     "title": "Cognitive profile",
     "noProfile": "No profile found",
     "noProfileDesc": "Complete at least one daily session to generate your cognitive profile.",
-    "startTraining": "Start training",
+    "startTraining": "Start a session",
     "lastUpdated": "Last updated",
-    "analytics": "Analytics",
     "back": "Back",
     "lastSessionDetails": "Last session details",
     "rating": {
-      "Elite": "Elite",
-      "Advanced": "Advanced",
-      "Solid": "Solid",
-      "Developing": "Developing",
-      "Beginner": "Beginner"
-    }
+      "Elite": "Very high",
+      "Advanced": "High",
+      "Solid": "Medium",
+      "Developing": "Low",
+      "Beginner": "Very low"
+    },
+    "disclaimer": "Calculated from your scores in these games over the last seven sessions. It describes how you play here; it is not a clinical or psychometric assessment."
   },
   "Common": {
     "back": "Back",
-    "score": "Score",
     "accuracy": "Accuracy",
     "round": "Round",
     "correct": "Correct",
     "wrong": "Wrong",
-    "errors": "Errors",
     "time": "Time",
-    "seconds": "s",
     "startGame": "Start game",
     "playAgain": "Play again",
     "next": "Next",
@@ -230,18 +195,14 @@
     "curiosity": "Did you know?"
   },
   "GameTransitions": {
-    "greatJob": "Great job!",
+    "greatJob": "Game complete",
     "nextGame": "Next game",
-    "prepairing": "Preparing...",
-    "sessionComplete": "Session complete!",
+    "sessionComplete": "Session complete",
     "calculating": "Calculating your cognitive profile...",
-    "viewResults": "View results",
     "memorizeTitle": "Memorization",
-    "memorizePrompt": "Memorize these words. You will be asked to recall them later.",
+    "memorizePrompt": "Memorize these words. At the end of the session you will need to pick them out from a longer list.",
     "goalMet": "Target reached",
     "keepGoing": "Keep training",
-    "great": "Great",
-    "needsWork": "Keep practicing",
     "target": "Target",
     "sessionProgress": "Game {current} of {total}"
   }
