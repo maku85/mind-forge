@@ -8,6 +8,8 @@ import { useVisualSearchGame } from "@/lib/games/useVisualSearchGame";
 import { useScoring } from "@/lib/scoring";
 import GameIdleScreen from "./GameIdleScreen";
 import GameProgressIndicator from "./GameProgressIndicator";
+import CategoryShape from "@/components/CategoryShape";
+import GameResults from "./GameResults";
 
 export default function VisualSearch({
   name,
@@ -54,13 +56,7 @@ export default function VisualSearch({
       <GameIdleScreen
         name={name}
         instruction={t("instruction")}
-        icon={
-          <div className="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-emerald-50">
-            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-        }
+        icon={<CategoryShape category="attention" className="w-14 h-14" />}
         onStart={startGame}
         science={t("science")}
         curiosity={t("curiosity")}
@@ -70,63 +66,36 @@ export default function VisualSearch({
 
   if (status === "finished" && metrics) {
     return (
-      <div className="flex-1 flex flex-col bg-slate-50 min-h-screen animate-in fade-in duration-500 text-center">
-        <div className="flex-1 flex flex-col items-center justify-center p-10">
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3">
-            {tc("accuracy")}
-          </p>
-          <div className="text-8xl font-black text-slate-900 mb-6 tracking-tighter">
-            {metrics.total}
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 w-full max-w-sm mb-10 text-left">
-            <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {tc("accuracy")}
-              </div>
-              <div className="text-2xl font-black text-slate-800">
-                {Math.round(metrics.accuracy)}%
-              </div>
-            </div>
-            <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                {tc("time")}
-              </div>
-              <div className="text-2xl font-black text-blue-600">
-                {metrics.averageResponseTime}ms
-              </div>
-            </div>
-          </div>
-
-          <button type="button"
-            onClick={startGame}
-            className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
-          >
-            {t("restart")}
-          </button>
-        </div>
-      </div>
+      <GameResults
+        category="attention"
+        score={metrics.total}
+        stats={[
+          { label: tc("accuracy"), value: `${Math.round(metrics.accuracy)}%` },
+          { label: tc("time"), value: `${metrics.averageResponseTime} ms` },
+        ]}
+        onRestart={startGame}
+      />
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col justify-center pt-4 px-4 animate-in fade-in duration-300">
+    <div className="flex-1 flex flex-col justify-center pt-4 px-4 duration-300">
       <div className="flex-1 flex flex-col items-center justify-center p-4">
         <GameProgressIndicator
           progress={{ type: "rounds", current: currentRound + 1, total: roundsCount }}
           hidden={hideHeader}
         />
         {status === "playing" && grid && (
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-[3rem] shadow-xl border border-slate-50">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-2xl border border-line">
             {grid.map((item) => (
               <button type="button"
                 key={item.id}
                 onClick={() => handleItemClick(item)}
                 className={`
                     aspect-square rounded-2xl transition-all duration-200 transform
-                    active:scale-90 hover:scale-105 shadow-sm
+                      
                     ${item.color}
-                    ${feedback?.show && item.isTarget ? "ring-4 ring-emerald-400 ring-offset-4 animate-pulse" : ""}
+                    ${feedback?.show && item.isTarget ? "ring-4 ring-ok ring-offset-4" : ""}
                   `}
                 aria-label={item.isTarget ? t("target") : t("distractor")}
               >
@@ -141,13 +110,13 @@ export default function VisualSearch({
         <div
           className={`
           absolute inset-0 flex items-center justify-center pointer-events-none z-50
-          animate-in fade-in zoom-in duration-150
+             duration-150
         `}
         >
           <div
             className={`
-             p-8 rounded-full shadow-2xl backdrop-blur-md
-             ${feedback.correct ? "bg-emerald-500/90 text-white" : "bg-red-500/90 text-white"}
+             p-8 rounded-full  
+             ${feedback.correct ? "bg-ok text-white" : "bg-err text-white"}
            `}
           >
             {feedback.correct ? (

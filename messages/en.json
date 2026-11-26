@@ -8,22 +8,22 @@
     "profile": "Profile"
   },
   "DailyTraining": {
-    "title": "Daily Routine",
-    "subtitle": "Personalized training for your brain",
-    "start": "Start Session",
+    "title": "Today's session",
+    "subtitle": "Four games picked for the areas where you have the most room to grow, then a short recall test.",
+    "start": "Start today's session",
     "loading": "Generating routine...",
-    "motivationReady": "Are you ready for today's challenge? Focus on speed!",
-    "motivationExcellent": "You were excellent yesterday! Today let's aim for perfection.",
-    "motivationCalm": "Every small step counts. Today let's train with calm and precision.",
-    "sessionTargetPrefix": "Aim to exceed",
-    "sessionTargetSuffix": "total points!",
+    "motivationReady": "Each game takes a minute or two. Accuracy counts for more than speed.",
+    "motivationExcellent": "Your last session went well, so some games start harder today.",
+    "motivationCalm": "Your last session was a tough one. Take it steady: accuracy counts for more than speed.",
+    "sessionTargetPrefix": "Target for today:",
+    "sessionTargetSuffix": "points",
     "delayed-recall": {
       "words": "Apple,Cloud,River,Window,Table,Bread,Guitar,Mountain,Bridge,Watch"
     }
   },
   "Games": {
     "whyUseful": "Why is it useful?",
-    "exploreTitle": "Explore Games",
+    "exploreTitle": "All games",
     "trainsLabel": "What it trains:",
     "memory-sequence": {
       "name": "Memory Sequence",
@@ -151,22 +151,22 @@
     }
   },
   "Statistics": {
-    "title": "Your Progress"
+    "title": "Your progress"
   },
   "DailyProgress": {
     "feedbackDefault": "Great job keeping your mind active today!",
     "feedbackWithSkills": "Today you trained {skills}. Great consistency!"
   },
   "Dashboard": {
-    "totalSessions": "Total Sessions",
-    "bestScore": "Best Score",
-    "weeklyAverage": "Weekly Average",
-    "trendTitle": "30-Day Trend",
-    "liveMetrics": "Live Metrics",
+    "totalSessions": "Total sessions",
+    "bestScore": "Best score",
+    "weeklyAverage": "Weekly average",
+    "trendTitle": "Last 30 days",
+    "liveMetrics": "Live metrics",
     "insufficientData": "Insufficient data to generate trend chart. Keep training!",
     "performanceByDomain": "Performance by Domain",
-    "coachAnalysis": "AI Coach Analysis 🤖",
-    "mentalBalance": "Mental Balance",
+    "coachAnalysis": "Suggestions",
+    "mentalBalance": "Mental balance",
     "optimizeRoutine": "Optimize your routine",
     "balanceDescription": "Your profile is based on the latest sessions. Mind Forge will automatically adapt the games in upcoming daily sessions to target weaker areas.",
     "improved": "improved by",
@@ -177,8 +177,8 @@
     "sessionsCompleted": "sessions completed",
     "keepGoingText": "Keep it up! Consistency is the secret to cognitive success.",
     "greatJob": "Great job",
-    "analysisTitle": "Progress Analysis",
-    "activityHistory": "Activity History",
+    "analysisTitle": "Progress analysis",
+    "activityHistory": "Activity history",
     "exercisesCompleted": "exercises completed"
   },
   "Categories": {
@@ -189,14 +189,14 @@
     "speed": "Processing Speed"
   },
   "Profile": {
-    "title": "Cognitive Profile",
+    "title": "Cognitive profile",
     "noProfile": "No profile found",
     "noProfileDesc": "Complete at least one daily session to generate your cognitive profile.",
-    "startTraining": "Start Training",
+    "startTraining": "Start training",
     "lastUpdated": "Last updated",
-    "analytics": "Mind Forge Analytics",
+    "analytics": "Analytics",
     "back": "Back",
-    "lastSessionDetails": "Last Session Details",
+    "lastSessionDetails": "Last session details",
     "rating": {
       "Elite": "Elite",
       "Advanced": "Advanced",
@@ -215,26 +215,29 @@
     "errors": "Errors",
     "time": "Time",
     "seconds": "s",
-    "startGame": "Start Game",
+    "startGame": "Start game",
+    "playAgain": "Play again",
     "next": "Next",
     "finish": "Finish",
     "quit": "Quit",
     "level": "Level",
-    "science": "The Science",
-    "curiosity": "Did You Know?"
+    "science": "The science",
+    "curiosity": "Did you know?"
   },
   "GameTransitions": {
-    "greatJob": "Great Job!",
-    "nextGame": "Next Game",
+    "greatJob": "Great job!",
+    "nextGame": "Next game",
     "prepairing": "Preparing...",
-    "sessionComplete": "Session Complete!",
+    "sessionComplete": "Session complete!",
     "calculating": "Calculating your cognitive profile...",
-    "viewResults": "View Results",
+    "viewResults": "View results",
     "memorizeTitle": "Memorization",
     "memorizePrompt": "Memorize these words. You will be asked to recall them later.",
-    "goalMet": "Target Reached",
-    "keepGoing": "Keep Training",
+    "goalMet": "Target reached",
+    "keepGoing": "Keep training",
     "great": "Great",
-    "needsWork": "Keep Practicing"
+    "needsWork": "Keep practicing",
+    "target": "Target",
+    "sessionProgress": "Game {current} of {total}"
   }
 }

@@ -9,6 +9,7 @@ import { useScoring } from "@/lib/scoring";
 import GameIdleScreen from "./GameIdleScreen";
 import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
+import CategoryShape from "@/components/CategoryShape";
 
 const GRID_COLORS = [
   "bg-red-500",
@@ -71,16 +72,7 @@ export default function MemorySequence({
       <GameIdleScreen
         name={name}
         instruction={t("instruction")}
-        icon={
-          <div className="w-24 h-24 bg-purple-100 text-purple-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-purple-50">
-            <div className="grid grid-cols-2 gap-1.5 p-3">
-              <div className="w-6 h-6 rounded-lg bg-red-500" />
-              <div className="w-6 h-6 rounded-lg bg-blue-500" />
-              <div className="w-6 h-6 rounded-lg bg-emerald-500" />
-              <div className="w-6 h-6 rounded-lg bg-amber-500" />
-            </div>
-          </div>
-        }
+        icon={<CategoryShape category="memory" className="w-14 h-14" />}
         onStart={onStart}
         science={t("science")}
         curiosity={t("curiosity")}
@@ -95,25 +87,25 @@ export default function MemorySequence({
       command={
         <div className="min-h-[2.5rem] flex items-center justify-center">
           {status === "showing" && (
-            <div className="bg-blue-600 text-white font-black px-8 py-3 rounded-2xl animate-pulse shadow-lg shadow-blue-100 uppercase tracking-[0.2em] text-[10px]">
+            <div className="font-medium text-ink-soft">
               {t("watch")}
             </div>
           )}
           {status === "input" && (
-            <div className="bg-emerald-500 text-white font-black px-8 py-3 rounded-2xl shadow-lg shadow-emerald-100 uppercase tracking-[0.2em] text-[10px] animate-in slide-in-from-top-1 duration-300">
+            <div className="bg-emerald-500 text-white font-bold px-8 py-3 rounded-2xl tracking-[0.2em] text-sm duration-300">
               {t("repeat")}
             </div>
           )}
           {status === "game_over" && (
-            <div className="text-red-500 font-black text-3xl uppercase tracking-tighter animate-bounce">
+            <div className="text-err font-bold text-3xl animate-bounce">
               {t("error")}
             </div>
           )}
         </div>
       }
       stimulus={
-        <GameStimulusCard className={`w-full max-w-sm aspect-square p-6 ${status === "game_over" ? "shadow-red-500/20" : ""}`}>
-          <div className={`grid grid-cols-2 gap-4 w-full h-full rounded-[2rem] p-2 transition-colors duration-500 ${status === "game_over" ? "bg-red-50" : "bg-slate-50"}`}>
+        <GameStimulusCard className={`w-full max-w-sm aspect-square p-6 ${status === "game_over" ? "" : ""}`}>
+          <div className={`grid grid-cols-2 gap-4 w-full h-full rounded-2xl p-2 transition-colors duration-500 ${status === "game_over" ? "bg-err/10" : "bg-paper"}`}>
             {[0, 1, 2, 3].map((index) => {
               const isActive = activeCell === index;
               return (
@@ -122,9 +114,9 @@ export default function MemorySequence({
                   onClick={() => handleInput(index)}
                   disabled={status !== "input"}
                   className={`
-                    w-full h-full rounded-3xl transition-all duration-300 transform
+                    w-full h-full rounded-2xl transition-all duration-300 transform
                     ${isActive ? GRID_ACTIVE_COLORS[index] : GRID_COLORS[index]}
-                    ${status === "input" ? "hover:scale-105 active:scale-95 cursor-pointer shadow-md hover:shadow-xl brightness-105" : "cursor-default opacity-85"}
+                    ${status === "input" ? "  cursor-pointer   brightness-105" : "cursor-default opacity-85"}
                     ${status === "game_over" ? "opacity-30 grayscale blur-[1px]" : ""}
                   `}
                   aria-label={`${tc("round")} ${index}`}
@@ -138,7 +130,7 @@ export default function MemorySequence({
         status === "game_over" ? (
           <button type="button"
             onClick={onStart}
-            className="w-full text-white font-black py-5 px-10 rounded-full shadow-2xl transition-all active:scale-95 text-sm uppercase tracking-[0.2em] bg-slate-900 shadow-slate-200"
+            className="w-full text-white font-bold py-5 px-10 rounded-full transition-all text-sm tracking-[0.2em] bg-ink"
           >
             {tc("startGame")}
           </button>

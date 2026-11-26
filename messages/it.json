@@ -8,22 +8,22 @@
     "profile": "Profilo"
   },
   "DailyTraining": {
-    "title": "Routine Giornaliera",
-    "subtitle": "Allenamento personalizzato per la tua mente",
-    "start": "Inizia Sessione",
+    "title": "La sessione di oggi",
+    "subtitle": "Quattro giochi scelti sulle aree dove hai più margine, poi una breve prova di richiamo.",
+    "start": "Inizia la sessione di oggi",
     "loading": "Generazione routine...",
-    "motivationReady": "Sei pronto per la sfida di oggi? Concentrati sulla velocità!",
-    "motivationExcellent": "Ieri sei stato eccellente! Oggi puntiamo alla perfezione.",
-    "motivationCalm": "Ogni piccolo passo conta. Oggi alleniamoci con calma e precisione.",
-    "sessionTargetPrefix": "Punta a superare i",
-    "sessionTargetSuffix": "punti totali!",
+    "motivationReady": "Ogni gioco dura un paio di minuti. Conta più la precisione della velocità.",
+    "motivationExcellent": "L’ultima sessione è andata bene, quindi oggi alcuni giochi partono più difficili.",
+    "motivationCalm": "L’ultima sessione è stata impegnativa. Con calma: conta più la precisione della velocità.",
+    "sessionTargetPrefix": "Obiettivo di oggi:",
+    "sessionTargetSuffix": "punti",
     "delayed-recall": {
       "words": "Mela,Nuvola,Fiume,Finestra,Tavolo,Pane,Chitarra,Montagna,Ponte,Orologio"
     }
   },
   "Games": {
     "whyUseful": "Perché è utile?",
-    "exploreTitle": "Esplora i Giochi",
+    "exploreTitle": "Tutti i giochi",
     "trainsLabel": "Cosa Allena:",
     "memory-sequence": {
       "name": "Memory Sequence",
@@ -151,36 +151,38 @@
     }
   },
   "GameTransitions": {
-    "greatJob": "Ottimo Lavoro!",
-    "nextGame": "Prossimo Gioco",
+    "greatJob": "Ottimo lavoro!",
+    "nextGame": "Prossimo gioco",
     "prepairing": "Preparazione...",
-    "sessionComplete": "Sessione Completata!",
+    "sessionComplete": "Sessione completata!",
     "calculating": "Calcolo del tuo profilo cognitivo...",
-    "viewResults": "Vedi Risultati",
+    "viewResults": "Vedi risultati",
     "memorizeTitle": "Memorizzazione",
     "memorizePrompt": "Memorizza queste parole. Ti verrà chiesto di richiamarle più tardi.",
-    "goalMet": "Obiettivo Raggiunto",
+    "goalMet": "Obiettivo raggiunto",
     "keepGoing": "Continua ad Allenarti",
     "great": "Ottimo",
-    "needsWork": "Continua a Praticare"
+    "needsWork": "Continua a Praticare",
+    "target": "Obiettivo",
+    "sessionProgress": "Gioco {current} di {total}"
   },
   "Statistics": {
-    "title": "Il Tuo Progresso"
+    "title": "I tuoi progressi"
   },
   "DailyProgress": {
     "feedbackDefault": "Ottimo lavoro per aver mantenuto la mente attiva oggi!",
     "feedbackWithSkills": "Oggi hai allenato {skills}. Ottima costanza!"
   },
   "Dashboard": {
-    "totalSessions": "Sessioni Totali",
-    "bestScore": "Miglior Punteggio",
-    "weeklyAverage": "Media Settimanale",
-    "trendTitle": "Trend ultimi 30 giorni",
-    "liveMetrics": "Metriche Live",
+    "totalSessions": "Sessioni totali",
+    "bestScore": "Miglior punteggio",
+    "weeklyAverage": "Media settimanale",
+    "trendTitle": "Ultimi 30 giorni",
+    "liveMetrics": "Metriche live",
     "insufficientData": "Dati insufficienti per generare il grafico trend. Continua ad allenarti!",
     "performanceByDomain": "Performance per Dominio",
-    "coachAnalysis": "Analisi del Coach AI 🤖",
-    "mentalBalance": "Equilibrio Mentale",
+    "coachAnalysis": "Suggerimenti",
+    "mentalBalance": "Equilibrio mentale",
     "optimizeRoutine": "Ottimizza la tua routine",
     "balanceDescription": "Il tuo profilo è basato sulle ultime sessioni. Per migliorare le aree più deboli, Mind Forge adatterà automaticamente i giochi nelle prossime sessioni giornaliere.",
     "improved": "è migliorata del",
@@ -191,8 +193,8 @@
     "sessionsCompleted": "sessioni completate",
     "keepGoingText": "Continua così! La costanza è il segreto del successo cognitivo.",
     "greatJob": "Ottimo lavoro",
-    "analysisTitle": "Analisi Progressi",
-    "activityHistory": "Cronologia Attività",
+    "analysisTitle": "Analisi progressi",
+    "activityHistory": "Cronologia attività",
     "exercisesCompleted": "esercizi completati"
   },
   "Categories": {
@@ -203,19 +205,19 @@
     "speed": "Velocità"
   },
   "Profile": {
-    "title": "Profilo Cognitivo",
+    "title": "Profilo cognitivo",
     "noProfile": "Nessun profilo trovato",
     "noProfileDesc": "Completa almeno una sessione giornaliera per generare il tuo profilo cognitivo.",
-    "startTraining": "Inizia Allenamento",
+    "startTraining": "Inizia allenamento",
     "lastUpdated": "Ultimo aggiornamento",
-    "analytics": "Mind Forge Analytics",
+    "analytics": "Statistiche",
     "back": "Indietro",
-    "lastSessionDetails": "Dettagli Ultima Sessione",
+    "lastSessionDetails": "Dettagli ultima sessione",
     "rating": {
       "Elite": "Elite",
       "Advanced": "Avanzato",
       "Solid": "Solido",
-      "Developing": "In Sviluppo",
+      "Developing": "In sviluppo",
       "Beginner": "Principiante"
     }
   },
@@ -229,12 +231,13 @@
     "errors": "Errori",
     "time": "Tempo",
     "seconds": "s",
-    "startGame": "Inizia Gioco",
+    "startGame": "Inizia gioco",
+    "playAgain": "Gioca ancora",
     "next": "Avanti",
     "finish": "Finisci",
     "quit": "Esci",
     "level": "Livello",
-    "science": "La Scienza",
-    "curiosity": "Lo Sapevi?"
+    "science": "La scienza",
+    "curiosity": "Lo sapevi?"
   }
 }

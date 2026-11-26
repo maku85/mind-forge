@@ -9,6 +9,8 @@ import GameStimulusCard from "./GameStimulusCard";
 import type { GameProps } from "@/games";
 import { useGoNoGoGame } from "@/lib/games/useGoNoGo";
 import { useScoring, calculateCompositeAccuracyScore } from "@/lib/scoring";
+import CategoryShape from "@/components/CategoryShape";
+import GameResults from "./GameResults";
 
 export default function GoNoGoGame({
   name,
@@ -17,7 +19,6 @@ export default function GoNoGoGame({
   options,
 }: GameProps) {
   const t = useTranslations("Games.go-no-go");
-  const tc = useTranslations("Common");
 
   const {
     status,
@@ -74,13 +75,7 @@ export default function GoNoGoGame({
       <GameIdleScreen
         name={name}
         instruction={t("instruction")}
-        icon={
-          <div className="w-24 h-24 bg-red-100 text-red-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-red-50">
-            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-            </svg>
-          </div>
-        }
+        icon={<CategoryShape category="inhibition" className="w-14 h-14" />}
         onStart={onStart}
         science={t("science")}
         curiosity={t("curiosity")}
@@ -90,51 +85,29 @@ export default function GoNoGoGame({
 
   if (status === "finished" && breakdown) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 text-center animate-in fade-in zoom-in duration-500">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3">
-          {tc("accuracy")}
-        </p>
-        <div className="text-8xl font-black text-slate-900 mb-6 tracking-tighter">
-          {breakdown.total}
-        </div>
-        <div className="grid grid-cols-1 gap-4 w-full max-w-sm mb-10 text-left">
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t("reflexes")}</div>
-            <div className={`text-2xl font-black ${breakdown.accuracy < 80 ? "text-orange-500" : "text-slate-800"}`}>
-              {breakdown.accuracy}%
-            </div>
-          </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t("inhibition")}</div>
-            <div className={`text-2xl font-black ${breakdown.inhibition < 80 ? "text-red-500" : "text-slate-800"}`}>
-              {breakdown.inhibition}%
-            </div>
-          </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t("speed")}</div>
-            <div className="text-2xl font-black text-blue-600">{breakdown.avgReactionTimeMs}ms</div>
-          </div>
-        </div>
-        <button type="button"
-          onClick={onStart}
-          className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
-        >
-          {t("restart")}
-        </button>
-      </div>
+      <GameResults
+        category="inhibition"
+        score={breakdown.total}
+        stats={[
+          { label: t("reflexes"), value: `${breakdown.accuracy}%`, low: breakdown.accuracy < 80 },
+          { label: t("inhibition"), value: `${breakdown.inhibition}%`, low: breakdown.inhibition < 80 },
+          { label: t("speed"), value: `${breakdown.avgReactionTimeMs} ms` },
+        ]}
+        onRestart={onStart}
+      />
     );
   }
 
   const layoutFeedback = feedback ? { show: true, correct: feedback === "correct" } : null;
   const cardRing = feedback === "error"
-    ? "ring-4 ring-red-500 shadow-red-500/30"
+    ? "ring-4 ring-err "
     : feedback === "correct"
-      ? "ring-4 ring-emerald-500 shadow-emerald-500/30"
+      ? "ring-4 ring-ok "
       : "";
 
   return (
     <div
-      className={`flex-1 flex flex-col touch-manipulation transition-colors duration-200 ${feedback === "error" ? "bg-red-50" : feedback === "correct" ? "bg-emerald-50" : ""}`}
+      className={`flex-1 flex flex-col touch-manipulation transition-colors duration-200 ${feedback === "error" ? "bg-err/10" : feedback === "correct" ? "bg-ok/10" : ""}`}
       onPointerDown={() => handleInput()}
     >
       <GameLayout
@@ -144,21 +117,21 @@ export default function GoNoGoGame({
         stimulus={
           <GameStimulusCard className={`w-full max-w-md min-h-72 flex-col gap-8 ${cardRing}`}>
             {status === "countdown" && countdownNum !== null && (
-              <div className="text-7xl font-black text-blue-600 animate-bounce tracking-tighter">
+              <div className="text-7xl font-extrabold">
                 {countdownNum}
               </div>
             )}
             {status === "playing" && !stimulus && (
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] animate-pulse">
+              <p className="text-sm font-bold text-ink-soft tracking-[0.3em] animate-pulse">
                 {t("wait")}
               </p>
             )}
             {status === "playing" && stimulus && (
               <div
                 className={`
-                  w-44 h-44 rounded-full shadow-2xl transition-all duration-75
-                  ${stimulus === "go" ? "bg-emerald-500 shadow-emerald-500/40" : "bg-red-500 shadow-red-500/40"}
-                  ${hasPressed ? "scale-90 opacity-20 blur-sm" : "animate-in zoom-in-50 duration-75 scale-100 opacity-100"}
+                  w-44 h-44 rounded-full  transition-all duration-75
+                  ${stimulus === "go" ? "bg-ok " : "bg-err "}
+                  ${hasPressed ? "scale-90 opacity-20 blur-sm" : "  duration-75 scale-100 opacity-100"}
                 `}
               />
             )}

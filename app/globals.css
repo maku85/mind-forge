@@ -1,13 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
   --animate-pulse-fast: pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  /* Countdown bar for timed screens; duration set inline */
+  --animate-drain: drain linear forwards;
+
+  @keyframes drain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* Neutrals */
+  --color-paper: #fafaf7;
+  --color-ink: #1c1b22;
+  --color-ink-soft: #5e5c66;
+  --color-line: #e4e2dc;
+
+  /* One colour per cognitive domain, always paired with a shape */
+  --color-memory: #2f6bff;
+  --color-attention: #ff6a2b;
+  --color-inhibition: #ffc21a;
+  --color-flexibility: #e3418c;
+
+  /* Answer feedback only */
+  --color-ok: #1fa463;
+  --color-err: #e0362c;
 }
 
-/* Add any custom global styles here if needed */
 body {
-  @apply bg-slate-50 text-slate-900;
+  @apply bg-paper text-ink;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-memory);
+  outline-offset: 2px;
 }
 
 /* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion overrides must win over any component animation */

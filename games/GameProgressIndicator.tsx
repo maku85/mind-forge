@@ -25,10 +25,10 @@ const GameProgressIndicator = memo(function GameProgressIndicator({
 
   if (progress.type === "bar") {
     return (
-      <div className="flex justify-end items-center mb-10 px-2 w-full">
-        <div className="h-1.5 w-32 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+      <div className="flex justify-end items-center mb-8 w-full">
+        <div className="h-1.5 w-32 bg-ink/10 rounded-full overflow-hidden">
           <div
-            className="h-full bg-slate-900 transition-all duration-100 ease-linear rounded-full"
+            className="h-full bg-ink transition-[width] duration-100 ease-linear"
             style={{ width: `${progress.value}%` }}
           />
         </div>
@@ -38,10 +38,8 @@ const GameProgressIndicator = memo(function GameProgressIndicator({
 
   if (progress.type === "label") {
     return (
-      <div className="flex justify-end items-center mb-10 px-2 w-full">
-        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-          {progress.text}
-        </span>
+      <div className="flex justify-end items-center mb-8 w-full">
+        <span className="text-sm font-medium text-ink-soft">{progress.text}</span>
       </div>
     );
   }
@@ -56,7 +54,7 @@ const GameProgressIndicator = memo(function GameProgressIndicator({
     content = (
       <>
         {tc("time")}:{" "}
-        <span className={progress.urgent ? "text-red-500 animate-pulse" : ""}>
+        <span className={progress.urgent ? "text-err" : ""}>
           {progress.seconds}s
         </span>
       </>
@@ -64,8 +62,8 @@ const GameProgressIndicator = memo(function GameProgressIndicator({
   }
 
   return (
-    <div className="flex justify-end items-center mb-10 px-2 w-full">
-      <div className="text-sm font-black text-slate-800 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 whitespace-nowrap">
+    <div className="flex justify-end items-center mb-8 w-full">
+      <div className="text-sm font-medium text-ink-soft whitespace-nowrap">
         {content}
       </div>
     </div>

@@ -9,9 +9,9 @@ export function generateStaticParams() {
 
 export default function Home() {
   return (
-    <div className="bg-slate-50 font-sans text-slate-900">
+    <div>
       <Header />
-      <main className="max-w-4xl mx-auto px-6 py-8">
+      <main className="max-w-3xl mx-auto px-6 pb-16">
         <DailyTraining />
         <GameList />
         <Statistics />

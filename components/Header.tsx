@@ -5,31 +5,34 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { BarChart2, User } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
+import CategoryShape from './CategoryShape';
 
 const Header = memo(function Header() {
   const t = useTranslations('Header');
 
   return (
-    <header className="sticky top-0 w-full py-5 px-8 bg-white/80 backdrop-blur-xl border-b border-slate-100 flex items-center justify-between z-30 shadow-sm">
-      <Link href="/">
-        <h1 className="text-2xl font-black text-slate-900 tracking-tighter">
-          Mind<span className="text-blue-600">Forge</span>
-        </h1>
-      </Link>
-      <nav className="flex items-center gap-6 sm:gap-8">
-        <Link href="/dashboard" className="text-slate-400 hover:text-slate-900 transition-colors flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] group">
-          <BarChart2 className="w-5 h-5 group-hover:scale-110 transition-transform" strokeWidth={2.5} />
-          <span className="hidden sm:inline">{t('progress')}</span>
+    <header className="border-b border-line">
+      <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-bold">
+          <span className="flex items-center gap-1">
+            <CategoryShape category="memory" className="w-3 h-3" />
+            <CategoryShape category="attention" className="w-3 h-3" />
+            <CategoryShape category="inhibition" className="w-3 h-3" />
+          </span>
+          Mind Forge
         </Link>
-        <Link href="/profile" className="text-slate-400 hover:text-slate-900 transition-colors flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] group">
-          <User className="w-5 h-5 group-hover:scale-110 transition-transform" strokeWidth={2.5} />
-          <span className="hidden sm:inline">{t('profile')}</span>
-        </Link>
-        
-        <div className="h-4 w-px bg-slate-200 hidden sm:block mx-1" />
-        
-        <LanguageSwitcher />
-      </nav>
+        <nav className="flex items-center gap-5 text-sm font-medium">
+          <Link href="/dashboard" className="flex items-center gap-1.5 text-ink-soft hover:text-ink">
+            <BarChart2 aria-hidden="true" className="w-4 h-4" />
+            <span className="sr-only sm:not-sr-only">{t('progress')}</span>
+          </Link>
+          <Link href="/profile" className="flex items-center gap-1.5 text-ink-soft hover:text-ink">
+            <User aria-hidden="true" className="w-4 h-4" />
+            <span className="sr-only sm:not-sr-only">{t('profile')}</span>
+          </Link>
+          <LanguageSwitcher />
+        </nav>
+      </div>
     </header>
   );
 });

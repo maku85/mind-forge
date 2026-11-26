@@ -33,18 +33,16 @@ export default async function GamePage({
 
   return (
     <ViewTransition enter="fade-in" exit="fade-out" default="none">
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <div className="w-full bg-white/50 backdrop-blur-xl py-4 px-8 flex justify-between items-center z-10 border-b border-slate-100">
-        <Link
-          href="/"
-          className="text-slate-400 hover:text-slate-900 transition-colors font-black uppercase text-[10px] tracking-[0.2em]"
-        >
-          ← {tc("back")}
-        </Link>
+      <div className="min-h-screen flex flex-col">
+        <div className="border-b border-line">
+          <div className="max-w-2xl mx-auto px-6 h-14 flex items-center">
+            <Link href="/" className="text-sm font-medium text-ink-soft hover:text-ink">
+              ← {tc("back")}
+            </Link>
+          </div>
+        </div>
+        <GameComponent name={t("name")} />
       </div>
-
-      <GameComponent name={t("name")} />
-    </div>
     </ViewTransition>
   );
 }

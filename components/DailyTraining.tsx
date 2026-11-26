@@ -2,26 +2,30 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Zap } from "lucide-react";
+import CategoryShape from "./CategoryShape";
 
 export default function DailyTraining() {
   const t = useTranslations('DailyTraining');
 
   return (
-    <section className="mb-12 p-10 rounded-[3rem] bg-gradient-to-br from-indigo-600 via-blue-600 to-indigo-700 text-white shadow-2xl relative overflow-hidden group border border-blue-500/20">
-      <div className="absolute top-0 right-0 p-12 opacity-10 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-700">
-        <Zap className="w-32 h-32" fill="currentColor" strokeWidth={0} />
-      </div>
-      <div className="relative z-10">
-        <h2 className="text-3xl font-black mb-3 tracking-tight">{t('title')}</h2>
-        <p className="text-blue-100 mb-10 max-w-sm leading-relaxed font-medium">
-          {t('subtitle')}
-        </p>
-        <Link href="/daily">
-          <button type="button" className="bg-white text-blue-700 font-black uppercase tracking-[0.2em] text-xs px-10 py-5 rounded-full shadow-2xl hover:bg-slate-50 active:scale-95 transition-all">
-            {t('start')}
-          </button>
+    <section className="py-12 sm:py-16 grid gap-10 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div>
+        <h2 className="text-4xl sm:text-5xl font-bold leading-[1.05]">{t('title')}</h2>
+        <p className="mt-4 text-lg text-ink-soft max-w-[42ch]">{t('subtitle')}</p>
+        <Link
+          href="/daily"
+          className="mt-8 inline-flex rounded-full bg-ink px-7 py-3.5 font-semibold text-paper hover:bg-ink/85"
+        >
+          {t('start')}
         </Link>
+      </div>
+
+      {/* The four domains as stimuli: the one bold element of the page */}
+      <div className="order-first sm:order-none grid grid-cols-4 sm:grid-cols-2 gap-3 w-48 sm:w-56 sm:justify-self-end">
+        <CategoryShape category="memory" className="w-full h-auto" />
+        <CategoryShape category="attention" className="w-full h-auto rotate-6" />
+        <CategoryShape category="inhibition" className="w-full h-auto -rotate-3" />
+        <CategoryShape category="flexibility" className="w-full h-auto" />
       </div>
     </section>
   );

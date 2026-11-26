@@ -9,10 +9,8 @@ export default function Statistics() {
   const { history } = useDailyProgress();
 
   return (
-    <section className="mb-12">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-black text-slate-800 tracking-tight">{t('title')}</h2>
-      </div>
+    <section className="py-12 border-t border-line">
+      <h2 className="text-2xl font-bold mb-8">{t('title')}</h2>
       <ProgressDashboardAdvanced history={history} />
     </section>
   );

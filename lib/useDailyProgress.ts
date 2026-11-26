@@ -7,12 +7,15 @@ import { getGameById } from "@/games";
 
 export function useDailyProgress() {
   const [history, setHistory] = useState<DailySession[]>([]);
+  // false during prerender and the first client render, so both produce the same HTML
+  const [loaded, setLoaded] = useState(false);
   const t = useTranslations('DailyProgress');
   const tCat = useTranslations('Categories');
 
   // Load history on mount
   useEffect(() => {
     setHistory(getDailyHistory());
+    setLoaded(true);
   }, []);
 
   const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, GameMetrics> = {}) => { 
@@ -46,6 +49,7 @@ export function useDailyProgress() {
 
   return {
     history,
+    loaded,
     recordSession,
     generateFeedback
   };

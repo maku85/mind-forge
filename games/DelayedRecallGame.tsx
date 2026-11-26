@@ -6,6 +6,7 @@ import { useScoring } from "@/lib/scoring";
 import { useEffect, useMemo } from "react";
 import type { GameProps } from "./index";
 import GameProgressIndicator from "./GameProgressIndicator";
+import GameResults from "./GameResults";
 
 export default function DelayedRecallGame({
   name,
@@ -50,42 +51,20 @@ export default function DelayedRecallGame({
 
   if (status === "finished" && results) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 text-center animate-in fade-in zoom-in duration-500">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3">
-          {t("consolidation")}
-        </p>
-        <div className="text-8xl font-black text-slate-900 mb-6 tracking-tighter">
-          {results.total}
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 w-full max-w-sm mb-10 text-left">
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              {t("hits")}
-            </div>
-            <div className="text-2xl font-black text-slate-800">
-              {results.hits} / {options?.targets?.length}
-            </div>
-          </div>
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              {t("intruders")}
-            </div>
-            <div className="text-2xl font-black text-red-500">
-              {results.intruders}
-            </div>
-          </div>
-        </div>
-
-        <p className="text-slate-400 text-xs font-bold leading-relaxed max-w-xs mx-auto italic mb-10">
-          {t("description")}
-        </p>
-      </div>
+      <GameResults
+        category="memory"
+        score={results.total}
+        stats={[
+          { label: t("hits"), value: `${results.hits} / ${options?.targets?.length ?? 0}` },
+          { label: t("intruders"), value: results.intruders, low: results.intruders > 0 },
+        ]}
+        note={t("description")}
+      />
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col p-8 animate-in fade-in duration-300 bg-white">
+    <div className="flex-1 flex flex-col p-8 duration-300 bg-white">
       <GameProgressIndicator
         progress={{ type: "label", text: t("finalRecall") }}
         hidden={hideHeader}
@@ -93,10 +72,10 @@ export default function DelayedRecallGame({
 
       <div className="flex-1 flex flex-col items-center max-w-2xl mx-auto w-full">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-2 tracking-tight">
+          <h2 className="text-3xl font-bold text-ink mb-2">
             {name}
           </h2>
-          <p className="text-slate-500 text-sm font-medium">{t("prompt")}</p>
+          <p className="text-ink-soft text-sm font-medium">{t("prompt")}</p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full mb-16">
@@ -107,11 +86,11 @@ export default function DelayedRecallGame({
                 key={word}
                 onClick={() => toggleSelection(word)}
                 className={`
-                     p-6 rounded-[2rem] border-2 transition-all duration-300 font-bold text-center
+                     p-6 rounded-2xl border-2 transition-all duration-300 font-bold text-center
                      ${
                        isSelected
-                         ? "bg-slate-900 border-slate-900 text-white shadow-xl scale-95"
-                         : "bg-white border-slate-100 text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                         ? "bg-ink border-ink text-white"
+                         : "bg-white border-line text-ink-soft hover:border-ink hover:bg-paper"
                      }
                    `}
               >
@@ -125,11 +104,11 @@ export default function DelayedRecallGame({
           onClick={submitRecall}
           disabled={selected.length === 0}
           className={`
-             w-full max-w-xs py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm transition-all shadow-2xl
+             w-full max-w-xs py-5 rounded-full font-bold  tracking-[0.2em] text-sm transition-all 
              ${
                selected.length > 0
-                 ? "bg-blue-600 text-white hover:bg-blue-700 active:scale-95 shadow-blue-200"
-                 : "bg-slate-100 text-slate-300 cursor-not-allowed shadow-none"
+                 ? "bg-ink text-paper hover:bg-ink/85"
+                 : "bg-ink/5 text-ink-soft cursor-not-allowed "
              }
            `}
         >
