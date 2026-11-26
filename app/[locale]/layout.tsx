@@ -3,6 +3,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import type { Metadata, Viewport } from "next";
 import { Gabarito } from "next/font/google";
 import "../globals.css";
+import ServiceWorker from "@/components/ServiceWorker";
 
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 
@@ -16,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t("title"),
     description: t("description"),
-    // basePath is not applied to metadata URLs, so prefix it like next.config does
-    manifest: `${process.env.NODE_ENV === "production" ? "/mind-forge" : ""}/manifest.json`,
+    // basePath is not applied to metadata URLs
+    manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.json`,
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
@@ -47,6 +48,7 @@ export default async function RootLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>
+        <ServiceWorker />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 # Mind Forge
 
-Eleven short games based on classic neuropsychological tasks, plus a daily session that picks four of them for the areas where you score lowest. English and Italian. Progress stays in your browser.
+Eleven short games based on classic neuropsychological tasks, plus a daily session that picks four of them for the areas where you score lowest. English and Italian. Progress stays in your browser, and after the first visit the app works offline and can be installed.
 
 **Live demo:** https://maku85.github.io/mind-forge/
 
@@ -41,6 +41,7 @@ Delayed Recognition only runs inside the daily session, because it tests words m
 - Vitest for the scoring, profile, routine and game-generation logic
 - Biome for linting, pnpm for packages
 - `localStorage` for persistence: no account, no server
+- Offline: `scripts/build-sw.mjs` runs after the build and writes a service worker that precaches the whole static export, versioned by a hash of the build
 
 ## Design
 
