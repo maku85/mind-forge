@@ -142,7 +142,11 @@
       "trains": "Long-term consolidation, interference resistance.",
       "science": "Delayed recall measures the transfer from short-term memory to long-term memory — a process called memory consolidation, managed by the hippocampus. The delay between encoding and recall (typically 20-40 minutes in a session) activates the same synaptic mechanisms that strengthen memories during sleep. Recalling words under interference (having done other cognitive activities in the meantime) trains resistance to retroactive interference.",
       "curiosity": "The \"spacing effect\" — discovered by Hermann Ebbinghaus in 1885 — shows that spaced retrieval is far more effective than repetition for long-term memorization. Recalling words at the end of a session, rather than just re-reading them, activates the testing effect: the very act of retrieval strengthens the memory trace more than any re-study.",
-      "prompt": "Recall the words you memorized at the start of the session."
+      "prompt": "Recall the words you memorized at the start of the session.",
+      "consolidation": "Memory Consolidation",
+      "hits": "Correct Targets",
+      "intruders": "Intruders (Errors)",
+      "finalRecall": "Final Recall"
     }
   },
   "Statistics": {

@@ -31,7 +31,6 @@ const CATEGORY_TO_PROFILE: Record<string, keyof Omit<CognitiveProfile, 'details'
 
 export function useDailyRoutineAdvanced(history: DailySession[], profile?: CognitiveProfile | null) {
   const t = useTranslations('DailyTraining');
-  const dashT = useTranslations('Dashboard');
 
   const routine = useMemo((): DailyRoutineAdvanced => {
     // 1. Analytics extraction from raw history (fallback when profile unavailable)
@@ -47,7 +46,7 @@ export function useDailyRoutineAdvanced(history: DailySession[], profile?: Cogni
             }
             categoryStats[game.category].total += score;
             categoryStats[game.category].count += 1;
-            if (idx === history.length - 1) {
+            if (idx === 0) { // history is newest-first
               categoryStats[game.category].lastScore = score;
             }
           }
@@ -68,7 +67,8 @@ export function useDailyRoutineAdvanced(history: DailySession[], profile?: Cogni
 
     // 2. Game Selection Strategy
     // Using standardized English categories
-    const essentialCategories = ["memory", "inhibition", "attention", "flexibility", "speed"];
+    // Only categories that have games: "speed" has none, so ranking it could leave the routine one game short
+    const essentialCategories = ["memory", "inhibition", "attention", "flexibility"];
     
     // Sort categories by "need" (lower score = higher need)
     const sortedCategories = [...essentialCategories].sort((a, b) => getAvg(a) - getAvg(b));
@@ -145,7 +145,7 @@ export function useDailyRoutineAdvanced(history: DailySession[], profile?: Cogni
     // 6. Motivation Logic
     let motivationalMessage = t('motivationReady');
     if (history.length > 0) {
-       const lastSession = history[history.length - 1];
+       const lastSession = history[0]; // newest-first
        if (lastSession.totalScore > 80) {
           motivationalMessage = t('motivationExcellent');
        } else if (lastSession.totalScore < 60) {
@@ -159,7 +159,7 @@ export function useDailyRoutineAdvanced(history: DailySession[], profile?: Cogni
       motivationalMessage,
       sessionTarget: `${t('sessionTargetPrefix')} ${estimatedTotalScore} ${t('sessionTargetSuffix')}`
     };
-  }, [history, profile, t, dashT]);
+  }, [history, profile, t]);
 
   return routine;
 }

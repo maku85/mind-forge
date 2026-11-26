@@ -32,7 +32,7 @@ export default function DailyContent() {
   const { sequence: rawRoutine, motivationalMessage, sessionTarget, estimatedTotalScore } = useDailyRoutineAdvanced(history, cognitiveProfile);
 
   // Inject Delayed Recall as the last game of every session
-  const routine = useMemo(() => {
+  const plannedRoutine = useMemo(() => {
     if (rawRoutine.length === 0) return [];
     const recallGame = {
       id: "delayed-recall",
@@ -44,6 +44,11 @@ export default function DailyContent() {
     };
     return [...rawRoutine, recallGame];
   }, [rawRoutine, sessionRecallTargets, tg, catT]);
+
+  // The planned routine is re-randomized whenever history changes (e.g. when the session is recorded),
+  // so freeze it at start: otherwise the results screen lists games that were never played.
+  const [frozenRoutine, setFrozenRoutine] = useState<typeof plannedRoutine | null>(null);
+  const routine = frozenRoutine ?? plannedRoutine;
 
   const currentGame = routine[gameIndex];
   const gameConfig = currentGame ? getGameById(currentGame.id) : null;
@@ -124,6 +129,7 @@ export default function DailyContent() {
       setScores({});
       setMetrics({});
       setGameIndex(0);
+      setFrozenRoutine(plannedRoutine);
       setStep("memorize");
     });
   };

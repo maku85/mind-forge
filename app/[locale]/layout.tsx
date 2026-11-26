@@ -13,7 +13,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Mind Forge - Cognitive Mini-Games",
   description: "A PWA with cognitive mini-games for memory and attention.",
-  manifest: "/manifest.json",
+  // basePath is not applied to metadata URLs, so prefix it like next.config does
+  manifest: `${process.env.NODE_ENV === "production" ? "/mind-forge" : ""}/manifest.json`,
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
