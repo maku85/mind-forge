@@ -1,17 +1,32 @@
 {
   "name": "Mind Forge",
   "short_name": "Mind Forge",
-  "description": "Una collezione di mini giochi cognitivi per l'allenamento quotidiano.",
+  "description": "Short games based on classic cognitive tasks, with a daily session picked from your scores.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fafaf7",
+  "background_color": "#1c1b22",
   "theme_color": "#fafaf7",
   "icons": [
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
