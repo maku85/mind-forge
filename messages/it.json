@@ -31,7 +31,8 @@
       "curiosity": "Il gioco elettronico Simon, inventato da Ralph Baer e Howard Morrison, uscì nel 1978. L’idea di un limite di span è più antica: nel 1956 George Miller descrisse il \"numero magico sette, più o meno due\" per il materiale verbale. Lo span spaziale tende a essere un po’ più breve.",
       "watch": "Osserva con attenzione",
       "repeat": "Ora ripeti la sequenza",
-      "error": "Pannello sbagliato"
+      "error": "Pannello sbagliato",
+      "longest": "Sequenza più lunga"
     },
     "go-no-go": {
       "name": "Controllo degli impulsi",
@@ -146,7 +147,7 @@
     "memorizeTitle": "Memorizzazione",
     "memorizePrompt": "Memorizza queste parole. Alla fine della sessione dovrai riconoscerle in una lista più lunga.",
     "goalMet": "Obiettivo raggiunto",
-    "keepGoing": "Continua ad Allenarti",
+    "keepGoing": "Continua ad allenarti",
     "target": "Obiettivo",
     "sessionProgress": "Gioco {current} di {total}"
   },
@@ -160,8 +161,8 @@
   "Dashboard": {
     "totalSessions": "Sessioni totali",
     "bestScore": "Miglior punteggio",
-    "weeklyAverage": "Media settimanale",
-    "trendTitle": "Ultimi 30 giorni",
+    "weeklyAverage": "Ultime 7 sessioni",
+    "trendTitle": "Punteggio per sessione",
     "insufficientData": "Il grafico compare dopo la seconda sessione.",
     "performanceByDomain": "Punteggio per area",
     "coachAnalysis": "Suggerimenti",
@@ -170,7 +171,7 @@
     "analysisTitle": "Analisi progressi",
     "activityHistory": "Cronologia attività",
     "exercisesCompleted": "esercizi completati",
-    "insightUp": "I tuoi punteggi in {category} sono saliti del {n}% rispetto alla settimana precedente.",
+    "insightUp": "I tuoi punteggi in {category} sono saliti del {n}% rispetto alle sette sessioni precedenti.",
     "insightLowest": "{category} è l’area con il punteggio più basso, quindi continuerà a comparire nelle tue sessioni.",
     "insightMilestone": "{n} sessioni completate.",
     "insightDefault": "I suggerimenti compaiono quando ci sono alcune sessioni da confrontare."
@@ -197,7 +198,8 @@
       "Developing": "Basso",
       "Beginner": "Molto basso"
     },
-    "disclaimer": "Calcolato dai tuoi punteggi in questi giochi nelle ultime sette sessioni. Descrive come giochi qui; non è una valutazione clinica o psicometrica."
+    "disclaimer": "Calcolato dai tuoi punteggi in questi giochi nelle ultime sette sessioni. Descrive come giochi qui; non è una valutazione clinica o psicometrica.",
+    "notMeasured": "Non ancora misurata"
   },
   "Common": {
     "back": "Indietro",

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { computeCognitiveProfile } from "./computeCognitiveProfile";
 import type { DailySession } from "./storage";
 import { gamesRegistry } from "@/games";
 
@@ -22,9 +23,18 @@ export interface ProgressAnalysis {
   insights: string[];
 }
 
+const CATEGORY_KEY = {
+  memory: "memory",
+  attention: "attention",
+  inhibition: "inhibition",
+  flexibility: "flexibility",
+  speed: "processingSpeed",
+} as const;
+
 export function useProgressAnalysis(history: DailySession[]) {
   const t = useTranslations('Dashboard');
   const ct = useTranslations('Categories');
+  const locale = useLocale();
 
   const analysis = useMemo((): ProgressAnalysis => {
     // 1. Filter and sort history
@@ -38,48 +48,27 @@ export function useProgressAnalysis(history: DailySession[]) {
 
     // 2. Prepare trends for chart
     const recentTrends = last30Days.map(s => ({
-      date: new Date(s.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }),
+      date: new Date(s.date).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', { day: 'numeric', month: 'short' }),
       score: s.totalScore
     }));
 
-    // 3. Category analysis — single pass per window using a pre-built lookup map
-    const gameMap = new Map(gamesRegistry.map(g => [g.id, g]));
-
-    const aggregateByCategory = (sessions: DailySession[]) => {
-      const acc = new Map<string, { total: number; count: number }>();
-      for (const s of sessions) {
-        if (!s.gameScores) continue;
-        for (const [id, score] of Object.entries(s.gameScores)) {
-          const game = gameMap.get(id);
-          if (!game) continue;
-          const entry = acc.get(game.category) ?? { total: 0, count: 0 };
-          entry.total += score;
-          entry.count++;
-          acc.set(game.category, entry);
-        }
-      }
-      return acc;
-    };
-
-    const currentAcc  = aggregateByCategory(last7Days);
-    const previousAcc = aggregateByCategory(previous7Days);
-
+    // 3. Category analysis: same calculation as the cognitive profile, so the two pages agree
+    const current = computeCognitiveProfile([...last7Days].reverse()); // expects newest first
+    const previous = previous7Days.length > 0 ? computeCognitiveProfile([...previous7Days].reverse()) : null;
     const categoryColorMap = new Map(gamesRegistry.map(g => [g.category, g.color]));
     const categories = Array.from(new Set(gamesRegistry.map(g => g.category)));
 
     const categoryPerformance: CategoryTrend[] = categories.map(cat => {
-      const cur  = currentAcc.get(cat);
-      const prev = previousAcc.get(cat);
-      const currentAvg  = cur  ? cur.total  / cur.count  : 0;
-      const previousAvg = prev ? prev.total / prev.count : 0;
+      const key = CATEGORY_KEY[cat as keyof typeof CATEGORY_KEY];
+      const currentAvg = current[key];
+      const previousAvg = previous ? previous[key] : 0;
       const improvement = previousAvg > 0 ? ((currentAvg - previousAvg) / previousAvg) * 100 : 0;
-
       return {
         category: cat,
-        currentAvg: Math.round(currentAvg),
-        previousAvg: Math.round(previousAvg),
+        currentAvg,
+        previousAvg,
         improvement: Math.round(improvement * 10) / 10,
-        color: categoryColorMap.get(cat) ?? "bg-slate-500"
+        color: categoryColorMap.get(cat) ?? "bg-ink"
       };
     }).filter(c => c.currentAvg > 0);
 
@@ -120,7 +109,7 @@ export function useProgressAnalysis(history: DailySession[]) {
       averageWeeklyScore,
       insights
     };
-  }, [history, t, ct]);
+  }, [history, t, ct, locale]);
 
   return analysis;
 }

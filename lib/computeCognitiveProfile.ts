@@ -1,4 +1,4 @@
-import type { DailySession, CognitiveProfile, GameMetrics } from "./storage";
+import type { DailySession, CognitiveProfile } from "./storage";
 
 export type CognitiveRating = "Elite" | "Advanced" | "Solid" | "Developing" | "Beginner";
 
@@ -8,19 +8,6 @@ export function getRating(score: number): CognitiveRating {
   if (score >= 60) return "Solid";
   if (score >= 40) return "Developing";
   return "Beginner";
-}
-
-/**
- * Normalizes Reaction Time (RT) to a 0-100 score.
- * 300ms or less = 100
- * 1200ms or more = 0
- */
-function normalizeRT(rt: number): number {
-  if (!rt || rt <= 0) return 0;
-  const min = 300;
-  const max = 1200;
-  const score = 100 - ((rt - min) / (max - min)) * 100;
-  return Math.min(100, Math.max(0, Math.round(score)));
 }
 
 export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProfile {
@@ -43,19 +30,12 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   const recentSessions = sessions.slice(0, 7);
   
   const scoresByGame: Record<string, number[]> = {};
-  const metricsByGame: Record<string, GameMetrics[]> = {};
 
   recentSessions.forEach(s => {
     if (s.gameScores) {
       Object.entries(s.gameScores).forEach(([id, score]) => {
         if (!scoresByGame[id]) scoresByGame[id] = [];
         scoresByGame[id].push(score);
-      });
-    }
-    if (s.gameMetrics) {
-      Object.entries(s.gameMetrics).forEach(([id, metrics]) => {
-        if (!metricsByGame[id]) metricsByGame[id] = [];
-        metricsByGame[id].push(metrics);
       });
     }
   });
@@ -65,50 +45,23 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
     return scores ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
   };
 
-  const getMetricAvg = (id: string, metricKey: string) => {
-    const metrics = metricsByGame[id];
-    if (!metrics) return 0;
-    const values = metrics.map(m => m[metricKey]).filter((v): v is number => typeof v === 'number');
-    return values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+  // Weighted mean over the games of a domain that have been played. A session plays one
+  // game per domain, so counting the unplayed ones as 0 would halve every score.
+  const domainScore = (weights: Record<string, number>) => {
+    const played = Object.entries(weights).filter(([id]) => scoresByGame[id]);
+    const totalWeight = played.reduce((acc, [, w]) => acc + w, 0);
+    if (totalWeight === 0) return 0;
+    return Math.round(played.reduce((acc, [id, w]) => acc + getGameAvg(id) * w, 0) / totalWeight);
   };
 
-  // 1. MEMORY: N-Back + Memory Sequence + Delayed Recall (Consolidation)
-  const memNBack = getGameAvg("n-back");
-  // Daily sessions receive the already-normalized 0-100 score from MemorySequence
-  const memSeq = getGameAvg("memory-sequence");
-  const memConsolidation = getGameAvg("delayed-recall");
-  
-  // Weighting: 40% Consolidation, 30% N-Back, 30% Sequence
-  const memory = Math.round((memConsolidation * 0.4) + (memNBack * 0.3) + (memSeq * 0.3));
-
-  // 2. ATTENTION: Visual Search + Sustained Attention
-  // Give importance to accuracy and consistency
-  const attnVS = getGameAvg("visual-search");
-  const attnSA = getGameAvg("sustained-attention");
-  const attention = Math.round((attnVS + attnSA) / 2);
-
-  // 3. INHIBITION: Go/No-Go + Stroop
-  const inhibGNG = getGameAvg("go-no-go");
-  const inhibStroop = getGameAvg("stroop");
-  const inhibition = Math.round((inhibGNG + inhibStroop) / 2);
-
-  // 4. FLEXIBILITY: Task Switch (cued) + Rule Finder (inferred rule)
-  const flexTS = getGameAvg("task-switch");
-  const flexRF = getGameAvg("rule-finder");
-  const flexibility = Math.round((flexTS + flexRF) / 2);
-
-  // 5. PROCESSING SPEED: Rapid Categorization + Avg RT of all games
-  const allRTs: number[] = [];
-  Object.keys(metricsByGame).forEach(id => {
-    const rt = getMetricAvg(id, "reactionTime") || getMetricAvg(id, "avgResponseTime") || getMetricAvg(id, "avgResponseTimeMs") || getMetricAvg(id, "avgRT") || getMetricAvg(id, "averageResponseTime");
-    if (rt > 0) allRTs.push(rt);
-  });
-  
-  const avgSystemRT = allRTs.length > 0 ? allRTs.reduce((a, b) => a + b, 0) / allRTs.length : 0;
-  // Average only the speed games that have been played, so a missing one does not count as 0
-  const speedGames = ["rapid-categorization", "symbol-digit"].map(getGameAvg).filter(v => v > 0);
-  const speedGamesAvg = speedGames.length > 0 ? speedGames.reduce((a, b) => a + b, 0) / speedGames.length : 0;
-  const speedScore = Math.round((speedGamesAvg * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
+  // Delayed recognition weighs more: it is the only test of memory over a filled delay
+  const memory = domainScore({ "delayed-recall": 0.4, "n-back": 0.3, "memory-sequence": 0.3 });
+  const attention = domainScore({ "visual-search": 1, "sustained-attention": 1 });
+  const inhibition = domainScore({ "go-no-go": 1, stroop: 1 });
+  // Task Switch has the rule on screen, Rule Finder makes you infer it
+  const flexibility = domainScore({ "task-switch": 1, "rule-finder": 1 });
+  // Only the speed games: reaction times from other games mix tasks of very different difficulty
+  const speedScore = domainScore({ "rapid-categorization": 1, "symbol-digit": 1 });
 
   // Prepare details from latest session
   const details: CognitiveProfile["details"] = {};

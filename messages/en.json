@@ -31,7 +31,8 @@
       "curiosity": "The electronic game Simon, invented by Ralph Baer and Howard Morrison, came out in 1978. The idea of a span limit is older: in 1956 George Miller described the \"magical number seven, plus or minus two\" for verbal items. Spatial span tends to be a little shorter.",
       "watch": "Watch carefully",
       "repeat": "Now repeat the sequence",
-      "error": "Wrong panel"
+      "error": "Wrong panel",
+      "longest": "Longest sequence"
     },
     "go-no-go": {
       "name": "Impulse Control",
@@ -148,8 +149,8 @@
   "Dashboard": {
     "totalSessions": "Total sessions",
     "bestScore": "Best score",
-    "weeklyAverage": "Weekly average",
-    "trendTitle": "Last 30 days",
+    "weeklyAverage": "Last 7 sessions",
+    "trendTitle": "Score per session",
     "insufficientData": "The chart appears after your second session.",
     "performanceByDomain": "Score by area",
     "coachAnalysis": "Suggestions",
@@ -158,7 +159,7 @@
     "analysisTitle": "Progress analysis",
     "activityHistory": "Activity history",
     "exercisesCompleted": "exercises completed",
-    "insightUp": "Your {category} scores went up {n}% compared with the previous week.",
+    "insightUp": "Your {category} scores went up {n}% compared with the seven sessions before.",
     "insightLowest": "{category} is your lowest-scoring area, so it will keep coming up in your daily sessions.",
     "insightMilestone": "{n} sessions completed.",
     "insightDefault": "Suggestions appear once you have a few sessions to compare."
@@ -185,7 +186,8 @@
       "Developing": "Low",
       "Beginner": "Very low"
     },
-    "disclaimer": "Calculated from your scores in these games over the last seven sessions. It describes how you play here; it is not a clinical or psychometric assessment."
+    "disclaimer": "Calculated from your scores in these games over the last seven sessions. It describes how you play here; it is not a clinical or psychometric assessment.",
+    "notMeasured": "Not measured yet"
   },
   "Common": {
     "back": "Back",

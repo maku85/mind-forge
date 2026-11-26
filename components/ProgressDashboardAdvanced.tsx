@@ -53,14 +53,15 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
         <h3 className="font-semibold mb-4">{t('trendTitle')}</h3>
         {recentTrends.length > 1 ? (
           <>
-            <svg role="img" aria-label={t('trendTitle')} viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} className="w-full h-32 overflow-visible">
-              <line x1="0" y1={CHART_HEIGHT} x2={CHART_WIDTH} y2={CHART_HEIGHT} className="stroke-line" strokeWidth="1" />
+            <svg role="img" aria-label={t('trendTitle')} viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} className="w-full h-32 overflow-visible" preserveAspectRatio="none">
+              <line x1="0" y1={CHART_HEIGHT} x2={CHART_WIDTH} y2={CHART_HEIGHT} className="stroke-line" strokeWidth="1" vectorEffect="non-scaling-stroke" />
               <polyline
                 fill="none"
                 className="stroke-ink"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
                 points={chartPoints}
               />
             </svg>
@@ -87,9 +88,12 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
                     {ct(cat.category.toLowerCase())}
                   </span>
                   <span className="flex items-baseline gap-3">
-                    <span className={`text-sm ${cat.improvement >= 0 ? 'text-ok' : 'text-err'}`}>
-                      {cat.improvement > 0 ? `+${cat.improvement}` : cat.improvement}%
-                    </span>
+                    {/* no change to show until there is an earlier period to compare with */}
+                    {cat.previousAvg > 0 && (
+                      <span className={`text-sm ${cat.improvement >= 0 ? 'text-ok' : 'text-err'}`}>
+                        {cat.improvement > 0 ? `+${cat.improvement}` : cat.improvement}%
+                      </span>
+                    )}
                     <span className="font-bold w-8 text-right">{cat.currentAvg}</span>
                   </span>
                 </div>

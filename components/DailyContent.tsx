@@ -325,7 +325,6 @@ export default function DailyContent() {
           <GameComponent
             key={currentGame.id}
             name={tg(`${currentGame.id}.name`)}
-            hideHeader={true}
             onGameFinish={handleGameFinish}
             options={currentGame.options}
           />

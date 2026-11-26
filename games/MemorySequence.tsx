@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import type { GameProps } from "./index";
 import { useMemorySequence } from "@/lib/games/useMemorySequence";
@@ -9,10 +9,14 @@ import { useScoring } from "@/lib/scoring";
 import GameIdleScreen from "./GameIdleScreen";
 import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
+import GameResults from "./GameResults";
 import CategoryShape from "@/components/CategoryShape";
 
 // The four panels are the four domain shapes, so the sequence can be followed without colour vision
 const PANELS = ["memory", "attention", "inhibition", "flexibility"] as const;
+
+// Adult Corsi span averages about 6 (SD about 1), so 9 is exceptional
+const SPAN_FOR_FULL_SCORE = 9;
 
 export default function MemorySequence({
   name,
@@ -40,21 +44,37 @@ export default function MemorySequence({
     }
   }, [sequenceLength, status, updateScore]);
 
+  const [result, setResult] = useState<{ score: number; level: number } | null>(null);
+
   useEffect(() => {
-    if (status === "game_over") {
-      const level = sequenceLength > 1 ? sequenceLength - 1 : 0;
-      const normalizedScore = Math.min(100, Math.round((level / 12) * 100));
-      finalizeScore(level);
-      if (onGameFinish) {
-        setTimeout(() => onGameFinish(normalizedScore, { accuracy: 100, level }), 1500);
-      }
-    }
+    if (status !== "game_over") return;
+    const level = sequenceLength > 1 ? sequenceLength - 1 : 0;
+    const score = Math.min(100, Math.round((level / SPAN_FOR_FULL_SCORE) * 100));
+    finalizeScore(score);
+    // Leave the "wrong panel" state on screen for a moment before the results
+    const id = setTimeout(() => {
+      setResult({ score, level });
+      onGameFinish?.(score, { level });
+    }, 1200);
+    return () => clearTimeout(id);
   }, [status, sequenceLength, finalizeScore, onGameFinish]);
 
   const onStart = () => {
+    setResult(null);
     resetScore();
     startGame();
   };
+
+  if (result) {
+    return (
+      <GameResults
+        category="memory"
+        score={result.score}
+        stats={[{ label: t("longest"), value: result.level }]}
+        onRestart={onStart}
+      />
+    );
+  }
 
   if (status === "idle") {
     return (
@@ -112,16 +132,6 @@ export default function MemorySequence({
             })}
           </div>
         </GameStimulusCard>
-      }
-      actions={
-        status === "game_over" ? (
-          <button type="button"
-            onClick={onStart}
-            className="rounded-full bg-ink px-8 py-3.5 font-semibold text-paper hover:bg-ink/85"
-          >
-            {tc("startGame")}
-          </button>
-        ) : undefined
       }
     />
   );

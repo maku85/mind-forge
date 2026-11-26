@@ -32,10 +32,13 @@ describe("sortCard", () => {
     expect(state.streak).toBe(0);
   });
 
-  it("counts sorting by the previous rule as perseverative", () => {
+  it("counts the old rule as perseverative only after the player was told it is wrong", () => {
     let state = INITIAL_STATE;
     for (let i = 0; i < RUN_TO_SWITCH; i++) state = sortCard(state, card, 0).state;
-    // Rule is now shape (key 1); key 0 still matches the retired colour rule
+    // Rule is now shape (key 1). First old-rule sort: unavoidable, not perseverative
+    state = sortCard(state, card, 0).state;
+    expect(state.perseverativeErrors).toBe(0);
+    // Same again after the "wrong" feedback: perseverative
     state = sortCard(state, card, 0).state;
     expect(state.perseverativeErrors).toBe(1);
     // Key 3 matches nothing: an error, but not perseverative
@@ -45,12 +48,28 @@ describe("sortCard", () => {
 });
 
 describe("finalMetrics", () => {
-  it("scores a perfect run as 100", () => {
+  it("gives 100 and no perseverative errors to an optimal player, who can only find a change by erring", () => {
+    const dims = ["color", "shape", "count"] as const;
+    let state = INITIAL_STATE;
+    let hypothesis = 0;
+    for (let i = 0; i < 30; i++) {
+      const c = makeCard();
+      const result = sortCard(state, c, c[dims[hypothesis]]);
+      if (!result.correct) hypothesis = (hypothesis + 1) % 3;
+      state = result.state;
+    }
+    expect(finalMetrics(state)).toMatchObject({ total: 100, perseverativeErrors: 0, categoriesCompleted: 5 });
+  });
+
+  it("penalises a player who never changes strategy", () => {
     let state = INITIAL_STATE;
     for (let i = 0; i < 30; i++) {
-      const c: Card = { color: 0, shape: 1, count: 2 };
-      state = sortCard(state, c, c[currentRule(state)]).state;
+      const c = makeCard();
+      state = sortCard(state, c, c.color).state;
     }
-    expect(finalMetrics(state)).toMatchObject({ total: 100, accuracy: 100, categoriesCompleted: 6, perseverativeErrors: 0 });
+    const m = finalMetrics(state);
+    expect(m.categoriesCompleted).toBe(1);
+    expect(m.perseverativeErrors).toBeGreaterThan(15);
+    expect(m.total).toBeLessThan(50);
   });
 });

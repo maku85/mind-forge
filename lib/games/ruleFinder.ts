@@ -19,6 +19,8 @@ export type RuleFinderState = {
   trials: number;
   correct: number;
   perseverativeErrors: number;
+  /** Errors since the last rule change: the first one is how the player learns of the change */
+  errorsSinceSwitch: number;
 };
 
 export const INITIAL_STATE: RuleFinderState = {
@@ -28,6 +30,7 @@ export const INITIAL_STATE: RuleFinderState = {
   trials: 0,
   correct: 0,
   perseverativeErrors: 0,
+  errorsSinceSwitch: 0,
 };
 
 /**
@@ -50,9 +53,11 @@ export function currentRule(state: RuleFinderState): Dimension {
 export function sortCard(state: RuleFinderState, card: Card, keyIndex: number): { state: RuleFinderState; correct: boolean } {
   const rule = currentRule(state);
   const correct = card[rule] === keyIndex;
-  // Perseveration: still sorting by the rule that has just been retired
+  // Perseveration: still sorting by the retired rule after being told it is wrong.
+  // The first error after a change is unavoidable, so it does not count.
   const previousRule = state.categoriesCompleted > 0 ? RULE_ORDER[(state.ruleIndex - 1) % RULE_ORDER.length] : null;
-  const perseverative = !correct && previousRule !== null && card[previousRule] === keyIndex;
+  const perseverative =
+    !correct && previousRule !== null && state.errorsSinceSwitch > 0 && card[previousRule] === keyIndex;
 
   const streak = correct ? state.streak + 1 : 0;
   const switched = streak === RUN_TO_SWITCH;
@@ -66,16 +71,20 @@ export function sortCard(state: RuleFinderState, card: Card, keyIndex: number): 
       trials: state.trials + 1,
       correct: state.correct + (correct ? 1 : 0),
       perseverativeErrors: state.perseverativeErrors + (perseverative ? 1 : 0),
+      errorsSinceSwitch: switched ? 0 : state.errorsSinceSwitch + (correct ? 0 : 1),
     },
   };
 }
 
 export function finalMetrics(state: RuleFinderState) {
   const accuracy = state.trials > 0 ? (state.correct / state.trials) * 100 : 0;
-  const maxCategories = Math.floor(state.trials / RUN_TO_SWITCH);
+  // Even a perfect player makes one error per rule change, so score against what is achievable
+  const maxCorrect = state.trials - Math.floor(state.trials / (RUN_TO_SWITCH + 1));
+  const maxCategories = Math.floor((state.trials + 1) / (RUN_TO_SWITCH + 1));
+  const correctScore = maxCorrect > 0 ? Math.min(1, state.correct / maxCorrect) * 100 : 0;
   const categoryScore = maxCategories > 0 ? Math.min(1, state.categoriesCompleted / maxCategories) * 100 : 0;
   return {
-    total: Math.round(accuracy * 0.5 + categoryScore * 0.5),
+    total: Math.round(correctScore * 0.5 + categoryScore * 0.5),
     accuracy: Math.round(accuracy),
     categoriesCompleted: state.categoriesCompleted,
     perseverativeErrors: state.perseverativeErrors,

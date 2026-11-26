@@ -16,7 +16,7 @@ describe("computeCognitiveProfile", () => {
   it("does not inflate low memory-sequence scores (regression)", () => {
     // 17/100 used to be mistaken for a raw level and rescaled to 100
     const p = computeCognitiveProfile([session({ "memory-sequence": 17 })]);
-    expect(p.memory).toBe(Math.round(17 * 0.3));
+    expect(p.memory).toBe(17);
   });
 
   it("weights memory 40% delayed recall, 30% n-back, 30% sequence", () => {
@@ -30,20 +30,29 @@ describe("computeCognitiveProfile", () => {
     expect(computeCognitiveProfile([...recent, oldest]).inhibition).toBe(80);
   });
 
-  it("blends rapid categorization with normalized reaction time for processing speed", () => {
-    // RT 300ms normalizes to 100 → 0.6 * 50 + 0.4 * 100
-    const p = computeCognitiveProfile([
-      session({ "rapid-categorization": 50 }, { "rapid-categorization": { avgResponseTime: 300 } }),
-    ]);
-    expect(p.processingSpeed).toBe(70);
+  it("does not let an unplayed game drag its domain down (regression)", () => {
+    // A daily session plays one game per domain
+    const p = computeCognitiveProfile([session({ "visual-search": 98, stroop: 100, "rule-finder": 100 })]);
+    expect(p).toMatchObject({ attention: 98, inhibition: 100, flexibility: 100 });
   });
 
-  it("averages the speed games that were played, ignoring missing ones", () => {
-    const both = computeCognitiveProfile([session({ "rapid-categorization": 40, "symbol-digit": 80 })]);
-    const one = computeCognitiveProfile([session({ "symbol-digit": 80 })]);
-    // no reaction-time metrics here, so speed = 0.6 * game average
-    expect(both.processingSpeed).toBe(Math.round(60 * 0.6));
-    expect(one.processingSpeed).toBe(Math.round(80 * 0.6));
+  it("re-weights memory over the memory games that were played", () => {
+    // 0.4 * 100 + 0.3 * 50, divided by 0.7
+    const p = computeCognitiveProfile([session({ "delayed-recall": 100, "n-back": 50 })]);
+    expect(p.memory).toBe(Math.round((0.4 * 100 + 0.3 * 50) / 0.7));
+  });
+
+  it("measures processing speed from the speed games only", () => {
+    const p = computeCognitiveProfile([
+      session({ "rapid-categorization": 40, "symbol-digit": 80, stroop: 90 }, { stroop: { avgResponseTime: 300 } }),
+    ]);
+    expect(p.processingSpeed).toBe(60);
+    // no speed game played: not measured, rather than guessed from other games
+    expect(computeCognitiveProfile([session({ stroop: 90 })]).processingSpeed).toBe(0);
+  });
+
+  it("counts a played game that scored 0", () => {
+    expect(computeCognitiveProfile([session({ "visual-search": 0, "sustained-attention": 80 })]).attention).toBe(40);
   });
 
   it("takes details from the newest session (index 0)", () => {

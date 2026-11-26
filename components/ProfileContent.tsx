@@ -83,9 +83,12 @@ export default function ProfileContent() {
                 <span className="flex items-center gap-2 text-lg font-semibold">
                   <CategoryShape category={skill.category} />
                   {ct(skill.category)}
-                  <span className="text-sm font-normal text-ink-soft">{t(`rating.${getRating(skill.value)}`)}</span>
+                  <span className="text-sm font-normal text-ink-soft">
+                    {/* 0 means no game of this domain has been played yet */}
+                    {skill.value > 0 ? t(`rating.${getRating(skill.value)}`) : t('notMeasured')}
+                  </span>
                 </span>
-                <span className="text-3xl font-extrabold">{skill.value}</span>
+                <span className="text-3xl font-extrabold">{skill.value > 0 ? skill.value : "–"}</span>
               </div>
               <div className="h-2 bg-ink/5 rounded-full overflow-hidden">
                 <div
