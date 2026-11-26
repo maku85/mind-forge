@@ -17,6 +17,12 @@ describe("buildRoutineSequence", () => {
     expect(seq.map(g => categoryOf(g.id)).sort()).toEqual(["attention", "flexibility", "inhibition", "memory"]);
   });
 
+  it("never picks delayed-recall, which the session appends itself (regression)", () => {
+    // random() close to 1 picks the last game of each category; delayed-recall is the last memory game
+    const seq = buildRoutineSequence([], null, () => 0.99);
+    expect(seq.map(g => g.id)).not.toContain("delayed-recall");
+  });
+
   it("still has 4 games when processing speed is the weakest domain (regression)", () => {
     const p = profile({ memory: 80, attention: 80, inhibition: 80, flexibility: 80, processingSpeed: 5 });
     expect(buildRoutineSequence([], p, first)).toHaveLength(4);

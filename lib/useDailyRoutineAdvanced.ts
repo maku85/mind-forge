@@ -78,7 +78,8 @@ export function buildRoutineSequence(
   // Pick games from the registry for these categories
   const selectedGames: GameConfig[] = [];
   sortedCategories.slice(0, 4).forEach(cat => {
-     const availableGames = gamesRegistry.filter(g => g.category === cat);
+     // delayed-recall is always appended at the end of the session, never picked here
+     const availableGames = gamesRegistry.filter(g => g.category === cat && g.id !== "delayed-recall");
      if (availableGames.length > 0) {
         const picked = availableGames[Math.floor(random() * availableGames.length)];
         selectedGames.push(picked);
