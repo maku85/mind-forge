@@ -15,7 +15,7 @@ const GameMenu = memo(function GameMenu({
   color: string;
   onStart: () => void;
 }) {
-  const t = useTranslations("Games." + id);
+  const t = useTranslations(`Games.${id}`);
   const tc = useTranslations('Common');
 
   return (
@@ -37,7 +37,7 @@ const GameMenu = memo(function GameMenu({
           <p className="text-slate-500 max-w-sm mb-10 leading-relaxed font-medium">
             {t("instruction")}
           </p>
-          <button
+          <button type="button"
             onClick={onStart}
             className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
           >

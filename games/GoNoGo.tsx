@@ -76,7 +76,7 @@ export default function GoNoGoGame({
         instruction={t("instruction")}
         icon={
           <div className="w-24 h-24 bg-red-100 text-red-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-red-50">
-            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
             </svg>
           </div>
@@ -115,7 +115,7 @@ export default function GoNoGoGame({
             <div className="text-2xl font-black text-blue-600">{breakdown.avgReactionTimeMs}ms</div>
           </div>
         </div>
-        <button
+        <button type="button"
           onClick={onStart}
           className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
         >

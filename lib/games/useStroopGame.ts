@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, } from "react";
 
 export type StroopStimulus = {
   id: string;
@@ -18,7 +18,6 @@ export type StroopFeedback = {
 export type StroopOptions = {
   roundsCount?: number;
   incongruenceRatio?: number; // 0.0 to 1.0
-  timeLimit?: number;
 };
 
 const COLOR_MAP = [
@@ -31,8 +30,7 @@ const COLOR_MAP = [
 export function useStroopGame(options: StroopOptions = {}) {
   const {
     roundsCount = 10,
-    incongruenceRatio = 0.7,
-    timeLimit = 3000
+    incongruenceRatio = 0.7
   } = options;
 
   const [status, setStatus] = useState<"idle" | "playing" | "finished">("idle");
@@ -58,7 +56,7 @@ export function useStroopGame(options: StroopOptions = {}) {
           isCongruent: true
         });
       } else {
-        let inkColorIdx;
+        let inkColorIdx: number;
         do {
           inkColorIdx = Math.floor(Math.random() * COLOR_MAP.length);
         } while (inkColorIdx === mainColorIdx);

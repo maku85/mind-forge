@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
-import { ComponentType } from "react";
+import type { ComponentType } from "react";
+import type { GameMetrics } from "@/lib/storage";
 
 const MemorySequence = dynamic(() => import("./MemorySequence"));
 const GoNoGoGame = dynamic(() => import("./GoNoGo"));
@@ -12,11 +13,31 @@ const RapidCategorizationGame = dynamic(() => import("./RapidCategorizationGame"
 const SustainedAttentionGame = dynamic(() => import("./SustainedAttentionGame"));
 const DelayedRecallGame = dynamic(() => import("./DelayedRecallGame"));
 
+// Union of the knobs the daily routine can set; each game reads only its own
+export type GameOptions = {
+  difficulty?: "easy" | "medium" | "hard";
+  roundsCount?: number;
+  startLevel?: number;
+  speed?: "normal" | "fast";
+  minDurationMs?: number;
+  maxDurationMs?: number;
+  itemsCount?: number;
+  switchProbability?: number;
+  nLevel?: number;
+  interval?: number;
+  incongruenceRatio?: number;
+  timeLimit?: number;
+  duration?: number;
+  frequency?: number;
+  poolSize?: number;
+  targets?: string[];
+};
+
 export type GameProps = {
   name: string;
-  onGameFinish?: (score: number, metrics?: Record<string, any>) => void;
+  onGameFinish?: (score: number, metrics?: GameMetrics) => void;
   hideHeader?: boolean;
-  options?: Record<string, any>; 
+  options?: GameOptions;
 };
 
 export type GameConfig = {

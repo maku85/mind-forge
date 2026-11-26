@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useState, useEffect, useMemo, useTransition, ViewTransition } from "react";
 import { getGameById } from "@/games";
-import { getCognitiveProfile } from "@/lib/storage";
+import { getCognitiveProfile, type GameMetrics } from "@/lib/storage";
 import { useDailyProgress } from "@/lib/useDailyProgress";
 import { useDailyRoutineAdvanced } from "@/lib/useDailyRoutineAdvanced";
 import ProgressDashboardAdvanced from "@/components/ProgressDashboardAdvanced";
@@ -23,7 +23,7 @@ export default function DailyContent() {
   const [step, setStep] = useState<SessionStep>("intro");
   const [gameIndex, setGameIndex] = useState(0);
   const [scores, setScores] = useState<Record<string, number>>({});
-  const [metrics, setMetrics] = useState<Record<string, any>>({});
+  const [metrics, setMetrics] = useState<Record<string, GameMetrics>>({});
   const [sessionRecallTargets, setSessionRecallTargets] = useState<string[]>([]);
   
   const { history, recordSession, generateFeedback } = useDailyProgress();
@@ -101,7 +101,7 @@ export default function DailyContent() {
       }, 12000); // 12 seconds for memorization
       return () => clearTimeout(timer);
     }
-  }, [step, startTransitionStep]);
+  }, [step]);
 
   const feedbackMessage = useMemo(() => {
     if (step === "results") {
@@ -112,7 +112,7 @@ export default function DailyContent() {
 
   if (routine.length === 0) return <div className="p-10 text-center text-slate-500">{t('loading')}</div>;
 
-  const handleGameFinish = (score: number, gameMetrics?: any) => {
+  const handleGameFinish = (score: number, gameMetrics?: GameMetrics) => {
     startTransitionStep(() => {
       if (currentGame) {
         setScores(prev => ({ ...prev, [currentGame.id]: score }));
@@ -143,7 +143,7 @@ export default function DailyContent() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="bg-white rounded-[3rem] p-10 max-w-lg w-full shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-500">
           <div className="w-20 h-20 bg-blue-600 text-white rounded-[2rem] flex items-center justify-center mb-8 mx-auto shadow-lg shadow-blue-200">
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
@@ -168,7 +168,7 @@ export default function DailyContent() {
                   <div key={rg.id} className="flex items-center p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-100 transition-colors">
                     <div className="w-8 h-8 rounded-xl bg-white shadow-sm text-slate-800 flex items-center justify-center text-xs font-black mr-4 border border-slate-100">{i+1}</div>
                     <div className="flex flex-col">
-                      <div className="font-black text-slate-800 text-sm">{tg(`${rg.id}.name` as any)}</div>
+                      <div className="font-black text-slate-800 text-sm">{tg(`${rg.id}.name`)}</div>
                       <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{rg.category}</div>
                     </div>
                     <span className="ml-auto text-[10px] text-slate-500 font-black bg-white px-2 py-1 rounded-lg border border-slate-100 uppercase tracking-tighter">~{rg.durationEstimate}</span>
@@ -178,7 +178,7 @@ export default function DailyContent() {
           </div>
           
           <div className="space-y-4">
-             <button 
+             <button type="button" 
                onClick={startSession}
                className="w-full bg-blue-600 text-white font-black py-5 px-10 rounded-full shadow-2xl hover:bg-blue-700 active:scale-95 transition-all text-sm uppercase tracking-[0.2em]"
              >
@@ -237,7 +237,7 @@ export default function DailyContent() {
           <>
             <p className="text-blue-100 text-lg mb-2">{tt('nextGame')}:</p>
             <div className="bg-white/10 px-6 py-3 rounded-2xl border border-white/20 backdrop-blur-sm">
-               <span className="text-2xl font-bold">{tg(`${nextGame.id}.name` as any)}</span>
+               <span className="text-2xl font-bold">{tg(`${nextGame.id}.name`)}</span>
             </div>
           </>
         ) : (
@@ -281,7 +281,7 @@ export default function DailyContent() {
 
                 <div className="bg-indigo-600 rounded-[2rem] p-8 text-white shadow-xl shadow-indigo-100 relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-4 opacity-10">
-                     <svg className="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 16h2v2h-2v-2zm0-7h2v5h-2V9z"/></svg>
+                     <svg aria-hidden="true" className="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 16h2v2h-2v-2zm0-7h2v5h-2V9z"/></svg>
                   </div>
                   <h4 className="text-indigo-200 font-black text-[10px] uppercase tracking-[0.3em] mb-2">{dashT('coachAnalysis')}</h4>
                   <p className="text-xl font-bold leading-relaxed italic">
@@ -307,7 +307,7 @@ export default function DailyContent() {
                              <span className="text-xs font-black uppercase tracking-tighter opacity-80">{g.category.slice(0, 3)}</span>
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-black text-slate-800 text-sm mb-1">{tg(`${rg.id}.name` as any)}</h4>
+                            <h4 className="font-black text-slate-800 text-sm mb-1">{tg(`${rg.id}.name`)}</h4>
                             <div className="flex items-center gap-3">
                                <span className="text-[10px] font-bold text-slate-400 uppercase">Target: {rg.targetScore}</span>
                                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${isGood ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
@@ -327,7 +327,7 @@ export default function DailyContent() {
           </div>
 
           <Link href="/" className="block w-full">
-            <button className="w-full bg-slate-900 h-20 rounded-full text-white font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 hover:bg-black transition-all active:scale-95">
+            <button type="button" className="w-full bg-slate-900 h-20 rounded-full text-white font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 hover:bg-black transition-all active:scale-95">
               {tc('finish')}
             </button>
           </Link>
@@ -358,7 +358,7 @@ export default function DailyContent() {
       <div className="flex-1 w-full flex relative">
         <GameComponent
           key={currentGame.id}
-          name={tg(`${currentGame.id}.name` as any)}
+          name={tg(`${currentGame.id}.name`)}
           hideHeader={true}
           onGameFinish={handleGameFinish}
           options={currentGame.options}

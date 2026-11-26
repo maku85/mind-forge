@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { DailySession } from "./storage";
+import type { DailySession } from "./storage";
 import { getGameById } from "@/games";
 
 export function useProgressDashboard(history: DailySession[]) {

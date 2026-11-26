@@ -19,7 +19,7 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <button
+    <button type="button"
       onClick={toggleLanguage}
       disabled={isPending}
       aria-label={locale === "en" ? "Switch to Italian" : "Switch to English"}

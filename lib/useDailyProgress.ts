@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { getDailyHistory, saveDailySession, DailySession } from "./storage";
+import { getDailyHistory, saveDailySession, type DailySession, type GameMetrics } from "./storage";
 import { getGameById } from "@/games";
 
 export function useDailyProgress() {
@@ -15,7 +15,7 @@ export function useDailyProgress() {
     setHistory(getDailyHistory());
   }, []);
 
-  const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, any> = {}) => { 
+  const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, GameMetrics> = {}) => { 
     const totalScore = Object.values(gameScores).reduce((a, b) => a + b, 0);
     const avgScore = Object.values(gameScores).length > 0 ? totalScore / Object.values(gameScores).length : 0;
     

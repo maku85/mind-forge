@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 
 import { useTranslations } from "next-intl";
-import { gamesRegistry, GameConfig } from "@/games";
-import { DailySession, CognitiveProfile } from "./storage";
+import { gamesRegistry, type GameConfig, type GameOptions } from "@/games";
+import type { DailySession, CognitiveProfile } from "./storage";
 
 export interface RoutineGameAdvanced {
   id: string;
   name: string;
   category: string;
-  options: Record<string, any>; 
+  options: GameOptions;
   durationEstimate: string;
   targetScore: number;
 }
@@ -94,7 +94,7 @@ export function buildRoutineSequence(
      if (avg < 60) difficulty = 'easy';
 
      // Game specific options
-     const options: Record<string, any> = { difficulty };
+     const options: GameOptions = { difficulty };
 
      if (game.id === "memory-sequence") {
         options.startLevel = avg > 80 ? 3 : avg > 60 ? 2 : 1;

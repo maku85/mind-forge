@@ -11,7 +11,7 @@ export interface SustainedAttentionStimulus {
   startTime: number;
 }
 
-export interface SustainedAttentionMetrics {
+export type SustainedAttentionMetrics = {
   hits: number;
   misses: number;
   falseAlarms: number;
@@ -107,7 +107,7 @@ export function useSustainedAttentionGame(options: UseSustainedAttentionOptions 
       timerRef.current = setInterval(() => {
         setTimeLeft((prev) => {
           if (prev <= 100) {
-            clearInterval(timerRef.current!);
+            if (timerRef.current) clearInterval(timerRef.current);
             return 0;
           }
           return prev - 100;

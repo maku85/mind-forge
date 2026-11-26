@@ -36,7 +36,7 @@ export default function TaskSwitch({
   });
 
   const { finalizeScore } = useScoring("task-switch");
-  const [metrics, setMetrics] = useState<Record<string, any> | null>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getFinalMetrics> | null>(null);
 
   useEffect(() => {
     if (status === "finished") {
@@ -60,7 +60,7 @@ export default function TaskSwitch({
           <div className="w-24 h-24 bg-orange-100 text-orange-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-orange-50">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-orange-500" />
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
               </svg>
               <div className="w-6 h-6 bg-orange-400" />
@@ -88,10 +88,10 @@ export default function TaskSwitch({
           </div>
           <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center px-8">
             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t("switching") || "Switching Speed"}</div>
-            <div className="text-2xl font-black text-orange-600">{metrics.avgReactionTime}ms</div>
+            <div className="text-2xl font-black text-orange-600">{metrics.averageResponseTime}ms</div>
           </div>
         </div>
-        <button onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
+        <button type="button" onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
           {tc("startGame")}
         </button>
       </div>
@@ -122,8 +122,8 @@ export default function TaskSwitch({
       }
       actions={
         <div className="grid grid-cols-2 gap-8">
-          {choices.map((choice: any) => (
-            <button
+          {choices.map((choice) => (
+            <button type="button"
               key={choice.id}
               onClick={() => handleChoice(choice)}
               className="h-28 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-xl hover:border-slate-300 transition-all active:scale-95 flex flex-col items-center justify-center group"

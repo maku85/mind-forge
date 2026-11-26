@@ -17,6 +17,15 @@ export interface TaskSwitchOptions {
   switchProbability?: number;
 }
 
+// Module-level so generateRound keeps a stable identity
+const shapes = ["circle", "square", "triangle", "hexagon"];
+const colors = [
+  { name: "Blue", bg: "bg-blue-500" },
+  { name: "Red", bg: "bg-red-500" },
+  { name: "Green", bg: "bg-emerald-500" },
+  { name: "Yellow", bg: "bg-amber-500" }
+];
+
 export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
   const { roundsCount = 10, switchProbability = 0.4 } = options;
 
@@ -25,17 +34,10 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
   const [currentRule, setCurrentRule] = useState<TaskRule>("color");
   const [currentStimulus, setCurrentStimulus] = useState<TaskStimulus | null>(null);
   const [choices, setChoices] = useState<TaskStimulus[]>([]);
-  const [results, setResults] = useState<{ rt: number; correct: boolean; ruleSwitched: boolean }[]>([]);
+  const [results, setResults] = useState<{ rt: number; correct: boolean; rule: TaskRule; ruleSwitched: boolean }[]>([]);
   const [roundStartTime, setRoundStartTime] = useState(0);
   const [feedback, setFeedback] = useState<{ show: boolean; correct: boolean } | null>(null);
 
-  const shapes = ["circle", "square", "triangle", "hexagon"];
-  const colors = [
-    { name: "Blue", bg: "bg-blue-500" },
-    { name: "Red", bg: "bg-red-500" },
-    { name: "Green", bg: "bg-emerald-500" },
-    { name: "Yellow", bg: "bg-amber-500" }
-  ];
 
   const generateRound = useCallback((prevRule: TaskRule, isFirst = false) => {
     // 1. Decide if we switch the rule
@@ -72,7 +74,6 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
       colorName: colors.find(c => c.bg !== targetColor.bg)?.name || colors[0].name
     };
 
-    console.log({ targetShape })
     const shuffledChoices = [matchColor, matchShape].sort(() => Math.random() - 0.5);
     setChoices(shuffledChoices);
     setRoundStartTime(Date.now());
@@ -94,9 +95,9 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
 
     setFeedback({ show: true, correct: isCorrect });
     const lastResult = results[results.length - 1];
-    const ruleSwitched = lastResult ? currentRule !== (lastResult as any).rule : false; // Temporarily using any for simplicity but keeping it safe
+    const ruleSwitched = lastResult ? currentRule !== lastResult.rule : false;
 
-    setResults(prev => [...prev, { rt, correct: isCorrect, ruleSwitched }]);
+    setResults(prev => [...prev, { rt, correct: isCorrect, rule: currentRule, ruleSwitched }]);
 
     setTimeout(() => {
       setFeedback(null);
@@ -114,9 +115,13 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
     const accuracy = (correctCount / roundsCount) * 100;
     const avgRt = results.length > 0 ? results.reduce((acc, r) => acc + r.rt, 0) / results.length : 0;
 
-    // Switch cost (optional but cool)
+    // Switch cost: mean RT on switch trials minus mean RT on repeat trials
+    const meanRt = (rs: typeof results) => rs.reduce((acc, r) => acc + r.rt, 0) / rs.length;
     const switchRounds = results.filter(r => r.ruleSwitched);
-    const avgSwitchRt = switchRounds.length > 0 ? switchRounds.reduce((acc, r) => acc + r.rt, 0) / switchRounds.length : 0;
+    const repeatRounds = results.filter(r => !r.ruleSwitched);
+    const switchCost = switchRounds.length > 0 && repeatRounds.length > 0
+      ? meanRt(switchRounds) - meanRt(repeatRounds)
+      : 0;
 
     // Scoring logic
     const speedScore = Math.max(0, 100 - (avgRt / 30));
@@ -126,7 +131,7 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
       total: Math.max(0, Math.min(100, finalScore)),
       accuracy,
       averageResponseTime: Math.round(avgRt),
-      switchCost: Math.max(0, Math.round(avgSwitchRt - (avgRt - (avgSwitchRt ? (avgSwitchRt * switchRounds.length / results.length) : 0)))), // Simplistic switch cost
+      switchCost: Math.max(0, Math.round(switchCost)),
       correctCount,
       totalCount: roundsCount
     };

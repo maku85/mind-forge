@@ -25,7 +25,7 @@ export default async function GamePage({
   if (!game) notFound();
 
   const [t, tc] = await Promise.all([
-    getTranslations({ locale, namespace: ("Games." + slug) as any }),
+    getTranslations({ locale, namespace: `Games.${slug}` }),
     getTranslations({ locale, namespace: "Common" }),
   ]);
 

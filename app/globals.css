@@ -10,6 +10,7 @@ body {
   @apply bg-slate-50 text-slate-900;
 }
 
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion overrides must win over any component animation */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -18,6 +19,7 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion overrides */
 
 /* ─── View Transition recipes ──────────────────────────────────────────────── */
 
@@ -100,6 +102,7 @@ body {
 }
 
 /* Reduced motion override for VT pseudo-elements */
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion overrides must win over view transitions */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -108,3 +111,4 @@ body {
     animation-delay:    0s !important;
   }
 }
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion overrides */

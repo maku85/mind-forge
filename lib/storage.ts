@@ -44,11 +44,14 @@ export function saveScore(gameId: string, latestScore: number): GameScore {
   }
 }
 
+// Per-game result details; shape differs per game, so readers must narrow
+export type GameMetrics = Record<string, unknown>;
+
 export type DailySession = {
   date: string;
   totalScore: number;
   gameScores: Record<string, number>;
-  gameMetrics: Record<string, any>;
+  gameMetrics: Record<string, GameMetrics>;
 };
 
 export type CognitiveProfile = {
@@ -60,7 +63,7 @@ export type CognitiveProfile = {
   details: {
     [gameId: string]: {
       score: number;
-      metrics: Record<string, any>;
+      metrics: GameMetrics;
     };
   };
   lastUpdated: string;
@@ -70,7 +73,7 @@ const DAILY_HISTORY_KEY = 'mindforge_daily_history';
 const COGNITIVE_PROFILE_KEY = 'mindforge_cognitive_profile';
 
 let _dailyHistoryCache: DailySession[] | null = null;
-let _cognitiveProfileCache: CognitiveProfile | null | undefined = undefined;
+let _cognitiveProfileCache: CognitiveProfile | null | undefined ;
 
 export function getDailyHistory(): DailySession[] {
   if (_dailyHistoryCache !== null) return _dailyHistoryCache;

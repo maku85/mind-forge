@@ -147,7 +147,7 @@
       "prompt": "Quali erano i 5 termini mostrati all'inizio della sessione?",
       "confirm": "Conferma Scelte",
       "finalRecall": "Richiamo Finale",
-      "words": "Vento,Tavolo,Smeraldo,Lampada,Sentiero,Quadro,Orologio,Girasole,Bussola,Specchio,Nuvola,Ponte,Castello,Viaggio,Sogno"
+      "words": "Vento,Tavolo,Smeraldo,Lampada,Sentiero,Quadro,Orologio,Girasole,Bussola,Specchio,Nuvola,Ponte,Castello,Viaggio,Sogno,Chiave,Delfino,Foresta,Melodia,Candela"
     }
   },
   "GameTransitions": {
@@ -225,6 +225,7 @@
     "accuracy": "Accuratezza",
     "round": "Round",
     "correct": "Corrette",
+    "wrong": "Sbagliato",
     "errors": "Errori",
     "time": "Tempo",
     "seconds": "s",

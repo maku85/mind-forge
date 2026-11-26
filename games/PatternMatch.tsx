@@ -11,7 +11,7 @@ import {
 
 import type { GameProps } from "./index";
 import {
-  PatternElement,
+  type PatternElement,
   usePatternMatchGame,
 } from "@/lib/games/usePatternMatchGame";
 import { useScoring } from "@/lib/scoring";
@@ -63,7 +63,7 @@ export default function PatternMatch({
   });
 
   const { finalizeScore } = useScoring("pattern-match");
-  const [metrics, setMetrics] = useState<Record<string, any> | null>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getFinalMetrics> | null>(null);
 
   useEffect(() => {
     if (status === "finished") {
@@ -120,7 +120,7 @@ export default function PatternMatch({
             </div>
           </div>
         </div>
-        <button
+        <button type="button"
           onClick={startGame}
           className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
         >
@@ -159,7 +159,7 @@ export default function PatternMatch({
       actions={
         <div className="grid grid-cols-3 gap-6">
           {options_list.map((opt: PatternElement) => (
-            <button
+            <button type="button"
               key={opt.id}
               onClick={() => handleOptionSelect(opt)}
               className="p-6 bg-white rounded-[2rem] border-2 border-slate-100 hover:border-amber-300 hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center gap-2 active:scale-90 group"

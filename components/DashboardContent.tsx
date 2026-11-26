@@ -29,8 +29,8 @@ export default function DashboardContent() {
           <div className="mt-16 bg-white rounded-[3rem] p-10 shadow-xl border border-slate-50">
             <h3 className="text-xl font-black text-slate-900 mb-8 tracking-tight">{t('activityHistory')}</h3>
             <div className="space-y-4">
-               {history.slice().reverse().map((session, i) => (
-                 <div key={i} className="flex items-center justify-between p-6 rounded-[2rem] hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group">
+               {history.slice().reverse().map((session) => (
+                 <div key={session.date} className="flex items-center justify-between p-6 rounded-[2rem] hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group">
                     <div className="flex flex-col">
                        <span className="font-black text-slate-800 text-lg">
                           {new Date(session.date).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}

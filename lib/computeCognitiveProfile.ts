@@ -1,4 +1,4 @@
-import { DailySession, CognitiveProfile } from "./storage";
+import type { DailySession, CognitiveProfile, GameMetrics } from "./storage";
 
 export type CognitiveRating = "Elite" | "Advanced" | "Solid" | "Developing" | "Beginner";
 
@@ -43,7 +43,7 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   const recentSessions = sessions.slice(0, 7);
   
   const scoresByGame: Record<string, number[]> = {};
-  const metricsByGame: Record<string, any[]> = {};
+  const metricsByGame: Record<string, GameMetrics[]> = {};
 
   recentSessions.forEach(s => {
     if (s.gameScores) {
@@ -68,7 +68,7 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   const getMetricAvg = (id: string, metricKey: string) => {
     const metrics = metricsByGame[id];
     if (!metrics) return 0;
-    const values = metrics.map(m => m[metricKey]).filter(v => typeof v === 'number');
+    const values = metrics.map(m => m[metricKey]).filter((v): v is number => typeof v === 'number');
     return values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 0;
   };
 
@@ -99,7 +99,7 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   const flexibility = Math.round((flexTS + flexPM) / 2);
 
   // 5. PROCESSING SPEED: Rapid Categorization + Avg RT of all games
-  let allRTs: number[] = [];
+  const allRTs: number[] = [];
   Object.keys(metricsByGame).forEach(id => {
     const rt = getMetricAvg(id, "reactionTime") || getMetricAvg(id, "avgResponseTime") || getMetricAvg(id, "avgResponseTimeMs") || getMetricAvg(id, "avgRT") || getMetricAvg(id, "averageResponseTime");
     if (rt > 0) allRTs.push(rt);
@@ -109,7 +109,7 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   const speedScore = Math.round((attnRC * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
 
   // Prepare details from latest session
-  const details: Record<string, any> = {};
+  const details: CognitiveProfile["details"] = {};
   if (latestSession.gameScores) {
     Object.keys(latestSession.gameScores).forEach(id => {
       details[id] = {

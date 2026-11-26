@@ -32,18 +32,18 @@ export default function GameList() {
               {/* Card content */}
               <div className="p-7 flex flex-col flex-1">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-3">
-                  {catT(game.category as any)}
+                  {catT(game.category)}
                 </span>
                 <h3 className="text-xl font-black text-slate-900 mb-3 group-hover:text-blue-600 transition-colors tracking-tight leading-tight">
-                  {t(`${game.id}.name` as any)}
+                  {t(`${game.id}.name`)}
                 </h3>
                 <p className="text-slate-500 font-medium mb-6 leading-relaxed text-sm">
-                  {t(`${game.id}.description` as any)}
+                  {t(`${game.id}.description`)}
                 </p>
                 <div className="mt-auto pt-4 border-t border-slate-100">
                   <p className="text-xs font-bold text-slate-400 uppercase tracking-tight mb-1">{t('trainsLabel')}</p>
                   <p className="text-sm text-slate-500 italic leading-snug">
-                    {t(`${game.id}.trains` as any)}
+                    {t(`${game.id}.trains`)}
                   </p>
                 </div>
               </div>

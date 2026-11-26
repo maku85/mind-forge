@@ -146,6 +146,7 @@
       "consolidation": "Memory Consolidation",
       "hits": "Correct Targets",
       "intruders": "Intruders (Errors)",
+      "words": "Wind,Emerald,Lamp,Path,Painting,Sunflower,Compass,Mirror,Castle,Journey,Dream,Key,Dolphin,Forest,Melody,Candle,Garden,Anchor,Feather,Lantern",
       "finalRecall": "Final Recall"
     }
   },
@@ -210,6 +211,7 @@
     "accuracy": "Accuracy",
     "round": "Round",
     "correct": "Correct",
+    "wrong": "Wrong",
     "errors": "Errors",
     "time": "Time",
     "seconds": "s",

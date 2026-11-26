@@ -4,7 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { Brain, Eye, ShieldOff, Shuffle, Zap } from "lucide-react";
-import { getCognitiveProfile, getDailyHistory, CognitiveProfile } from "@/lib/storage";
+import { getCognitiveProfile, getDailyHistory, type CognitiveProfile } from "@/lib/storage";
 import { computeCognitiveProfile, getRating } from "@/lib/computeCognitiveProfile";
 
 export default function ProfileContent() {
@@ -36,7 +36,7 @@ export default function ProfileContent() {
         <h1 className="text-2xl font-black text-slate-800 mb-2">{t('noProfile')}</h1>
         <p className="text-slate-500 mb-8 max-w-xs">{t('noProfileDesc')}</p>
         <Link href="/daily">
-          <button className="bg-blue-600 text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-lg">
+          <button type="button" className="bg-blue-600 text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs shadow-lg">
             {t('startTraining')}
           </button>
         </Link>
@@ -78,7 +78,7 @@ export default function ProfileContent() {
                   <div>
                     <h3 className="font-black text-slate-800 text-lg">{skill.label}</h3>
                     <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${skill.value >= 70 ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
-                      {t(`rating.${getRating(skill.value)}` as any)}
+                      {t(`rating.${getRating(skill.value)}`)}
                     </span>
                   </div>
                 </div>
@@ -115,19 +115,19 @@ export default function ProfileContent() {
               {t('lastSessionDetails')}
            </h3>
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Object.entries(profile.details).map(([id, data]: [string, any]) => (
+              {Object.entries(profile.details).map(([id, data]) => (
                 <div key={id} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between">
                    <div className="flex justify-between items-center mb-4">
                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                        {gt(`${id}.name` as any)}
+                        {gt(`${id}.name`)}
                       </span>
                       <span className="text-lg font-black text-slate-900">{data.score}</span>
                    </div>
                    <div className="space-y-2">
-                      {Object.entries(data.metrics).map(([mKey, mVal]: [string, any]) => (
+                      {Object.entries(data.metrics).map(([mKey, mVal]) => (
                         <div key={mKey} className="flex justify-between text-[10px] font-bold">
                            <span className="text-slate-400 uppercase truncate mr-2">{mKey}</span>
-                           <span className="text-slate-700">{typeof mVal === 'number' ? Math.round(mVal) : mVal}</span>
+                           <span className="text-slate-700">{typeof mVal === 'number' ? Math.round(mVal) : String(mVal)}</span>
                         </div>
                       ))}
                    </div>

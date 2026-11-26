@@ -34,7 +34,7 @@ export default function VisualSearch({
   });
 
   const { finalizeScore } = useScoring("visual-search");
-  const [metrics, setMetrics] = useState<Record<string, any> | null>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getFinalMetrics> | null>(null);
 
   useEffect(() => {
     if (status === "finished") {
@@ -56,7 +56,7 @@ export default function VisualSearch({
         instruction={t("instruction")}
         icon={
           <div className="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-emerald-50">
-            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -98,7 +98,7 @@ export default function VisualSearch({
             </div>
           </div>
 
-          <button
+          <button type="button"
             onClick={startGame}
             className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95"
           >
@@ -118,8 +118,8 @@ export default function VisualSearch({
         />
         {status === "playing" && grid && (
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-[3rem] shadow-xl border border-slate-50">
-            {grid.map((item: any) => (
-              <button
+            {grid.map((item) => (
+              <button type="button"
                 key={item.id}
                 onClick={() => handleItemClick(item)}
                 className={`
@@ -152,6 +152,8 @@ export default function VisualSearch({
           >
             {feedback.correct ? (
               <svg
+                role="img"
+                aria-label={tc("correct")}
                 className="w-16 h-16"
                 fill="none"
                 stroke="currentColor"
@@ -166,6 +168,8 @@ export default function VisualSearch({
               </svg>
             ) : (
               <svg
+                role="img"
+                aria-label={tc("wrong")}
                 className="w-16 h-16"
                 fill="none"
                 stroke="currentColor"

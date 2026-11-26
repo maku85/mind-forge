@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { DailySession } from "./storage";
+import type { DailySession } from "./storage";
 import { gamesRegistry } from "@/games";
 
 export interface CategoryTrend {
@@ -95,12 +95,12 @@ export function useProgressAnalysis(history: DailySession[]) {
     if (categoryPerformance.length > 0) {
       const bestImpr = [...categoryPerformance].sort((a, b) => b.improvement - a.improvement)[0];
       if (bestImpr && bestImpr.improvement > 2) {
-        insights.push(`${t('greatJob')}! ${ct(bestImpr.category.toLowerCase() as any)} ${t('improved')} ${bestImpr.improvement}% ${t('thisWeek')}.`);
+        insights.push(`${t('greatJob')}! ${ct(bestImpr.category.toLowerCase())} ${t('improved')} ${bestImpr.improvement}% ${t('thisWeek')}.`);
       }
 
       const lowestCat = [...categoryPerformance].sort((a, b) => a.currentAvg - b.currentAvg)[0];
       if (lowestCat && lowestCat.currentAvg < 70) {
-        insights.push(`${t('dedicateMoreTime')} ${ct(lowestCat.category.toLowerCase() as any)} ${t('inNextSessions')}.`);
+        insights.push(`${t('dedicateMoreTime')} ${ct(lowestCat.category.toLowerCase())} ${t('inNextSessions')}.`);
       }
     }
 

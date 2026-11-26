@@ -2,8 +2,8 @@
 
 import { memo, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { DailySession } from "@/lib/storage";
-import { useProgressAnalysis, CategoryTrend } from "@/lib/useProgressAnalysis";
+import type { DailySession } from "@/lib/storage";
+import { useProgressAnalysis, type CategoryTrend } from "@/lib/useProgressAnalysis";
 
 interface DashboardProps {
   history: DailySession[];
@@ -57,7 +57,7 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
       {/* Main Trend Chart */}
       <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white overflow-hidden relative shadow-xl">
         <div className="absolute top-0 right-0 p-10 opacity-5">
-           <svg className="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+           <svg aria-hidden="true" className="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
         </div>
         <div className="flex items-center justify-between mb-8">
            <h3 className="text-sm font-black uppercase tracking-[0.3em] text-slate-400">{t('trendTitle')}</h3>
@@ -69,7 +69,7 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
 
         {recentTrends.length > 1 ? (
           <div className="mt-4">
-            <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-32 overflow-visible">
+            <svg role="img" aria-label={t('trendTitle')} viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-32 overflow-visible">
                <defs>
                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
                    <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.5" />
@@ -118,7 +118,7 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
                          <div className="flex items-center gap-3">
                             <div className={`w-3 h-3 rounded-full ${cat.color} group-hover:scale-150 transition-transform`}></div>
                             <span className="text-sm font-black text-slate-800">
-                               {ct(cat.category.toLowerCase() as any)}
+                               {ct(cat.category.toLowerCase())}
                             </span>
                          </div>
                          <div className="flex items-center gap-3">
@@ -143,12 +143,12 @@ const ProgressDashboardAdvanced = memo(function ProgressDashboardAdvanced({ hist
         {/* Coach Insights */}
         <div className="bg-indigo-600 p-8 rounded-[2.5rem] text-white shadow-xl shadow-indigo-100 relative overflow-hidden flex flex-col justify-center">
            <div className="absolute top-0 right-0 p-10 opacity-10 scale-150">
-              <svg className="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 16h2v2h-2v-2zm0-7h2v5h-2V9z"/></svg>
+              <svg aria-hidden="true" className="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 16h2v2h-2v-2zm0-7h2v5h-2V9z"/></svg>
            </div>
            <h3 className="text-xs font-black text-indigo-200 uppercase tracking-[0.3em] mb-8 relative z-10">{t('coachAnalysis')}</h3>
            <div className="space-y-6 relative z-10">
               {insights.map((insight, i) => (
-                <div key={i} className="flex gap-4 p-5 bg-white/10 rounded-2xl border border-white/10 transition-colors hover:bg-white/20 backdrop-blur-sm">
+                <div key={insight} className="flex gap-4 p-5 bg-white/10 rounded-2xl border border-white/10 transition-colors hover:bg-white/20 backdrop-blur-sm">
                    <div className="flex-shrink-0 w-6 h-6 bg-blue-400 rounded-lg flex items-center justify-center text-[10px] font-black">
                       {i+1}
                    </div>

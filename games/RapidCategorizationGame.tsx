@@ -36,7 +36,7 @@ export default function RapidCategorizationGame({
   });
 
   const { finalizeScore } = useScoring("rapid-categorization");
-  const [metrics, setMetrics] = useState<any>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getFinalMetrics> | null>(null);
 
   useEffect(() => {
     if (status === "finished") {
@@ -58,7 +58,7 @@ export default function RapidCategorizationGame({
         instruction={t("instruction")}
         icon={
           <div className="w-24 h-24 bg-blue-100 text-blue-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-blue-50">
-            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
@@ -85,7 +85,7 @@ export default function RapidCategorizationGame({
             <div className="text-2xl font-black text-blue-600">{metrics.avgResponseTime}ms</div>
           </div>
         </div>
-        <button onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
+        <button type="button" onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
           {tc("startGame")}
         </button>
       </div>
@@ -108,14 +108,14 @@ export default function RapidCategorizationGame({
       }
       actions={
         <div className="grid grid-cols-2 gap-8">
-          <button
+          <button type="button"
             onClick={() => handleResponse("even")}
             className="h-32 bg-white border-2 border-slate-100 rounded-[3rem] shadow-xl hover:border-slate-300 hover:shadow-2xl transition-all active:scale-90 flex flex-col items-center justify-center"
           >
             <span className="text-3xl font-black text-slate-900">{t("even")}</span>
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mt-2">{t("classify")}</span>
           </button>
-          <button
+          <button type="button"
             onClick={() => handleResponse("odd")}
             className="h-32 bg-white border-2 border-slate-100 rounded-[3rem] shadow-xl hover:border-slate-300 hover:shadow-2xl transition-all active:scale-90 flex flex-col items-center justify-center"
           >

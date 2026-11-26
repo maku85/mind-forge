@@ -18,7 +18,7 @@ export default function DailyTraining() {
           {t('subtitle')}
         </p>
         <Link href="/daily">
-          <button className="bg-white text-blue-700 font-black uppercase tracking-[0.2em] text-xs px-10 py-5 rounded-full shadow-2xl hover:bg-slate-50 active:scale-95 transition-all">
+          <button type="button" className="bg-white text-blue-700 font-black uppercase tracking-[0.2em] text-xs px-10 py-5 rounded-full shadow-2xl hover:bg-slate-50 active:scale-95 transition-all">
             {t('start')}
           </button>
         </Link>

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useDelayedRecallGame } from "@/lib/games/useDelayedRecallGame";
 import { useScoring } from "@/lib/scoring";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import type { GameProps } from "./index";
 import GameProgressIndicator from "./GameProgressIndicator";
 
@@ -14,6 +14,7 @@ export default function DelayedRecallGame({
   options,
 }: GameProps) {
   const t = useTranslations("Games.delayed-recall");
+  const distractors = useMemo(() => t("words").split(","), [t]);
 
   const {
     status,
@@ -25,6 +26,7 @@ export default function DelayedRecallGame({
     submitRecall,
   } = useDelayedRecallGame({
     targets: options?.targets || [],
+    distractors,
     poolSize: options?.poolSize || 12,
   });
 
@@ -101,7 +103,7 @@ export default function DelayedRecallGame({
           {choices.map((word) => {
             const isSelected = selected.includes(word);
             return (
-              <button
+              <button type="button"
                 key={word}
                 onClick={() => toggleSelection(word)}
                 className={`
@@ -119,7 +121,7 @@ export default function DelayedRecallGame({
           })}
         </div>
 
-        <button
+        <button type="button"
           onClick={submitRecall}
           disabled={selected.length === 0}
           className={`

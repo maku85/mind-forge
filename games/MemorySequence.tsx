@@ -117,7 +117,7 @@ export default function MemorySequence({
             {[0, 1, 2, 3].map((index) => {
               const isActive = activeCell === index;
               return (
-                <button
+                <button type="button"
                   key={index}
                   onClick={() => handleInput(index)}
                   disabled={status !== "input"}
@@ -127,7 +127,7 @@ export default function MemorySequence({
                     ${status === "input" ? "hover:scale-105 active:scale-95 cursor-pointer shadow-md hover:shadow-xl brightness-105" : "cursor-default opacity-85"}
                     ${status === "game_over" ? "opacity-30 grayscale blur-[1px]" : ""}
                   `}
-                  aria-label={tc("round") + " " + index}
+                  aria-label={`${tc("round")} ${index}`}
                 />
               );
             })}
@@ -136,7 +136,7 @@ export default function MemorySequence({
       }
       actions={
         status === "game_over" ? (
-          <button
+          <button type="button"
             onClick={onStart}
             className="w-full text-white font-black py-5 px-10 rounded-full shadow-2xl transition-all active:scale-95 text-sm uppercase tracking-[0.2em] bg-slate-900 shadow-slate-200"
           >

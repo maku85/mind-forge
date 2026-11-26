@@ -37,7 +37,7 @@ export default function NBackGame({
   });
 
   const { finalizeScore } = useScoring("n-back");
-  const [metrics, setMetrics] = useState<any>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getFinalMetrics> | null>(null);
 
   useEffect(() => {
     if (status === "finished") {
@@ -59,7 +59,7 @@ export default function NBackGame({
         instruction={t("instruction", { n: nLevel })}
         icon={
           <div className="w-24 h-24 bg-purple-100 text-purple-600 rounded-[2rem] flex items-center justify-center mb-10 shadow-sm border border-purple-50">
-            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
           </div>
@@ -86,7 +86,7 @@ export default function NBackGame({
             <div className="text-2xl font-black text-blue-600">{metrics.avgResponseTime}ms</div>
           </div>
         </div>
-        <button onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
+        <button type="button" onClick={startGame} className="bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-slate-200 transition-all active:scale-95">
           {tc("startGame")}
         </button>
       </div>
@@ -112,14 +112,14 @@ export default function NBackGame({
       }
       actions={
         <div className="grid grid-cols-2 gap-8">
-          <button
+          <button type="button"
             onClick={() => handleResponse(true)}
             className="h-24 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-xl hover:border-blue-500 hover:shadow-blue-50 transition-all active:scale-90 flex flex-col items-center justify-center group"
           >
             <span className="text-2xl mb-1 group-hover:scale-110 transition-transform">✅</span>
             <span className="text-[10px] font-black uppercase tracking-widest text-slate-800">{t("match")}</span>
           </button>
-          <button
+          <button type="button"
             onClick={() => handleResponse(false)}
             className="h-24 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-xl hover:border-red-500 hover:shadow-red-50 transition-all active:scale-90 flex flex-col items-center justify-center group"
           >

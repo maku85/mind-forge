@@ -6,28 +6,30 @@ export type DelayedRecallStatus = 'idle' | 'playing' | 'finished';
 
 export interface DelayedRecallOptions {
   targets: string[];
+  distractors: string[];
   poolSize?: number;
 }
 
+export type DelayedRecallResults = {
+  total: number;
+  hits: number;
+  misses: number;
+  intruders: number;
+  accuracy: number;
+};
+
 export function useDelayedRecallGame(options: DelayedRecallOptions) {
-  const { targets = [], poolSize = 12 } = options;
+  const { targets = [], distractors, poolSize = 12 } = options;
 
   const [status, setStatus] = useState<DelayedRecallStatus>('idle');
   const [selected, setSelected] = useState<string[]>([]);
-  const [results, setResults] = useState<any>(null);
+  const [results, setResults] = useState<DelayedRecallResults | null>(null);
 
-  // Pool of common distractors (different from targets)
-  const distractorPool = useMemo(() => {
-     const all = [
-       "Vento", "Tavolo", "Smeraldo", "Lampada", "Sentiero", 
-       "Quadro", "Orologio", "Girasole", "Bussola", "Specchio",
-       "Nuvola", "Ponte", "Castello", "Viaggio", "Sogno",
-       "Chiave", "Delfino", "Foresta", "Montagna", "Melodia"
-     ];
-     // Filter out targets
-     const filtered = all.filter(word => !targets.includes(word));
-     return filtered;
-  }, [targets]);
+  // Distractors must come from the same language as the targets, or they are trivially spotted
+  const distractorPool = useMemo(
+    () => distractors.filter(word => !targets.includes(word)),
+    [distractors, targets],
+  );
 
   // The choices presented to the user (targets + distractors)
   const choices = useMemo(() => {
@@ -62,7 +64,7 @@ export function useDelayedRecallGame(options: DelayedRecallOptions) {
     const accuracy = Math.max(0, (hits - intruders) / targets.length) * 100;
     const finalScore = Math.round(accuracy);
 
-    const finalMetrics = {
+    const finalMetrics: DelayedRecallResults = {
       total: finalScore,
       hits,
       misses,
