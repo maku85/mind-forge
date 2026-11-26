@@ -15,7 +15,7 @@ export function useDailyProgress() {
     setHistory(getDailyHistory());
   }, []);
 
-  const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, any> = {}) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const recordSession = useCallback((gameScores: Record<string, number>, gameMetrics: Record<string, any> = {}) => { 
     const totalScore = Object.values(gameScores).reduce((a, b) => a + b, 0);
     const avgScore = Object.values(gameScores).length > 0 ? totalScore / Object.values(gameScores).length : 0;
     

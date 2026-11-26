@@ -8,7 +8,7 @@ export interface RoutineGameAdvanced {
   id: string;
   name: string;
   category: string;
-  options: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  options: Record<string, any>; 
   durationEstimate: string;
   targetScore: number;
 }

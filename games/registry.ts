@@ -16,7 +16,7 @@ export type GameProps = {
   name: string;
   onGameFinish?: (score: number, metrics?: Record<string, any>) => void;
   hideHeader?: boolean;
-  options?: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  options?: Record<string, any>; 
 };
 
 export type GameConfig = {
