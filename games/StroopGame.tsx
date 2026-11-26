@@ -72,6 +72,7 @@ export default function StroopGame({
         stats={[
           { label: tc("accuracy"), value: `${Math.round(metrics.incongruentAccuracy)}%` },
           { label: tc("time"), value: `${metrics.avgResponseTime} ms` },
+          { label: t("interference"), value: metrics.interference === null ? "–" : `${metrics.interference > 0 ? "+" : ""}${metrics.interference} ms` },
         ]}
         onRestart={startGame}
       />

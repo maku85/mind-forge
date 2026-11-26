@@ -119,6 +119,14 @@ export function useStroopGame(options: StroopOptions = {}) {
       ? responses.reduce((acc, r) => acc + r.responseTime, 0) / total
       : 0;
 
+    // Stroop interference: extra time needed when word and ink conflict (correct trials only)
+    const meanRt = (rs: typeof responses) => rs.reduce((acc, r) => acc + r.responseTime, 0) / rs.length;
+    const correctCongruent = responses.filter(r => r.correct && r.isCongruent);
+    const correctIncongruent = responses.filter(r => r.correct && !r.isCongruent);
+    const interference = correctCongruent.length > 0 && correctIncongruent.length > 0
+      ? Math.round(meanRt(correctIncongruent) - meanRt(correctCongruent))
+      : null;
+
     // Weighted score: favor accuracy on incongruent stimuli
     const baseScore = (accuracy * 0.4) + (incongruentAccuracy * 0.6);
     const speedBonus = Math.max(0, (2000 - avgResponseTime) / 20);
@@ -129,6 +137,7 @@ export function useStroopGame(options: StroopOptions = {}) {
       accuracy,
       incongruentAccuracy,
       avgResponseTime: Math.round(avgResponseTime),
+      interference,
       correctCount,
       totalRounds: total
     };

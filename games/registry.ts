@@ -5,7 +5,7 @@ import type { GameMetrics } from "@/lib/storage";
 const MemorySequence = dynamic(() => import("./MemorySequence"));
 const GoNoGoGame = dynamic(() => import("./GoNoGo"));
 const VisualSearch = dynamic(() => import("./VisualSearch"));
-const PatternMatch = dynamic(() => import("./PatternMatch"));
+const RuleFinderGame = dynamic(() => import("./RuleFinderGame"));
 const TaskSwitch = dynamic(() => import("./TaskSwitch"));
 const NBackGame = dynamic(() => import("./NBackGame"));
 const StroopGame = dynamic(() => import("./StroopGame"));
@@ -68,10 +68,10 @@ export const gamesRegistry: GameConfig[] = [
     component: VisualSearch,
   },
   {
-    id: "pattern-match",
+    id: "rule-finder",
     category: "flexibility",
     color: "bg-flexibility",
-    component: PatternMatch,
+    component: RuleFinderGame,
   },
   {
     id: "task-switch",
@@ -93,8 +93,8 @@ export const gamesRegistry: GameConfig[] = [
   },
   {
     id: "rapid-categorization",
-    category: "attention",
-    color: "bg-attention",
+    category: "speed",
+    color: "bg-ink",
     component: RapidCategorizationGame,
   },
   {

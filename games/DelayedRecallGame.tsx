@@ -7,6 +7,8 @@ import { useEffect, useMemo } from "react";
 import type { GameProps } from "./index";
 import GameProgressIndicator from "./GameProgressIndicator";
 import GameResults from "./GameResults";
+import CategoryShape from "@/components/CategoryShape";
+import { Link } from "@/i18n/navigation";
 
 export default function DelayedRecallGame({
   name,
@@ -15,6 +17,7 @@ export default function DelayedRecallGame({
   options,
 }: GameProps) {
   const t = useTranslations("Games.delayed-recall");
+  const tDaily = useTranslations("DailyTraining");
   const distractors = useMemo(() => t("words").split(","), [t]);
 
   const {
@@ -42,12 +45,31 @@ export default function DelayedRecallGame({
     }
   }, [status, results, finalizeScore, onGameFinish]);
 
+  const hasTargets = (options?.targets?.length ?? 0) > 0;
+
   // Auto-start since it's the final routine step
   useEffect(() => {
-    if (status === "idle") {
+    if (status === "idle" && hasTargets) {
       startGame();
     }
-  }, [status, startGame]);
+  }, [status, startGame, hasTargets]);
+
+  // Opened from the game list: there are no memorized words to test
+  if (!hasTargets) {
+    return (
+      <div className="flex-1 w-full max-w-2xl mx-auto px-6 py-12">
+        <CategoryShape category="memory" className="w-14 h-14" />
+        <h1 className="mt-6 text-4xl font-bold">{name}</h1>
+        <p className="mt-4 text-lg text-ink-soft max-w-[60ch]">{t("onlyInSession")}</p>
+        <Link
+          href="/daily"
+          className="mt-8 inline-flex rounded-full bg-ink px-8 py-3.5 font-semibold text-paper hover:bg-ink/85"
+        >
+          {tDaily("start")}
+        </Link>
+      </div>
+    );
+  }
 
   if (status === "finished" && results) {
     return (

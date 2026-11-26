@@ -58,7 +58,7 @@ export default function RapidCategorizationGame({
       <GameIdleScreen
         name={name}
         instruction={t("instruction")}
-        icon={<CategoryShape category="attention" className="w-14 h-14" />}
+        icon={<CategoryShape category="speed" className="w-14 h-14" />}
         onStart={startGame}
         science={t("science")}
         curiosity={t("curiosity")}
@@ -69,7 +69,7 @@ export default function RapidCategorizationGame({
   if (status === "finished" && metrics) {
     return (
       <GameResults
-        category="attention"
+        category="speed"
         score={metrics.total}
         stats={[
           { label: tc("accuracy"), value: `${Math.round(metrics.accuracy)}%` },

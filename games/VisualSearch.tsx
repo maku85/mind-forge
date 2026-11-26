@@ -24,13 +24,14 @@ export default function VisualSearch({
     status,
     currentRound,
     grid,
+    target,
     feedback,
     startGame,
     handleItemClick,
     getFinalMetrics,
     roundsCount,
   } = useVisualSearchGame({
-    itemsCount: options?.difficulty === "hard" ? 20 : 12,
+    itemsCount: options?.itemsCount ?? (options?.difficulty === "hard" ? 20 : 12),
     roundsCount: 8,
     ...options,
   });
@@ -85,6 +86,12 @@ export default function VisualSearch({
           progress={{ type: "rounds", current: currentRound + 1, total: roundsCount }}
           hidden={hideHeader}
         />
+        {status === "playing" && target && (
+          <p className="mb-6 flex items-center gap-3 font-medium text-ink-soft">
+            {t("find")}
+            <span className={`inline-block w-6 h-6 ${target.color} ${target.shape === "circle" ? "rounded-full" : "rounded-sm"}`} />
+          </p>
+        )}
         {status === "playing" && grid && (
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 max-w-md w-full bg-white p-6 sm:p-8 rounded-2xl border border-line">
             {grid.map((item) => (
@@ -92,13 +99,12 @@ export default function VisualSearch({
                 key={item.id}
                 onClick={() => handleItemClick(item)}
                 className={`
-                    aspect-square rounded-xl
+                    aspect-square ${item.shape === "circle" ? "rounded-full" : "rounded-md"}
                     ${item.color}
                     ${feedback?.show && item.isTarget ? "ring-4 ring-ok ring-offset-4" : ""}
                   `}
-                aria-label={item.isTarget ? t("target") : t("distractor")}
+                aria-label={`${item.id + 1}`}
               >
-                <div className="w-1/3 h-1/3 bg-white/30 rounded-full mx-auto" />
               </button>
             ))}
           </div>

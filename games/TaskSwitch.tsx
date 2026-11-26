@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import type { GameProps } from "./index";
-import { useTaskSwitchGame } from "@/lib/games/useTaskSwitchGame";
+import { type TaskShape, useTaskSwitchGame } from "@/lib/games/useTaskSwitchGame";
 import { useScoring } from "@/lib/scoring";
 import GameIdleScreen from "./GameIdleScreen";
 import GameLayout from "./GameLayout";
@@ -12,6 +12,16 @@ import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
 import { CHOICE_BUTTON } from "./choiceButton";
+
+function ShapeSvg({ shape, className }: { shape: TaskShape; className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={className}>
+      {shape === "circle" && <circle cx="12" cy="12" r="11" />}
+      {shape === "square" && <rect x="2" y="2" width="20" height="20" />}
+      {shape === "triangle" && <path d="M12 1 23 22H1Z" />}
+    </svg>
+  );
+}
 
 export default function TaskSwitch({
   name,
@@ -101,9 +111,7 @@ export default function TaskSwitch({
       }
       stimulus={
         <GameStimulusCard className="w-64 h-64">
-          <div
-            className={`w-32 h-32 ${currentStimulus.color} ${currentStimulus.shape === "circle" ? "rounded-full" : "rounded-none"}`}
-          />
+          <ShapeSvg shape={currentStimulus.shape} className={`w-32 h-32 ${currentStimulus.color}`} />
         </GameStimulusCard>
       }
       actions={
@@ -114,7 +122,7 @@ export default function TaskSwitch({
               onClick={() => handleChoice(choice)}
               className={CHOICE_BUTTON}
             >
-              <div className={`w-10 h-10 ${choice.color} ${choice.shape === "circle" ? "rounded-full" : "rounded-none"}`} />
+              <ShapeSvg shape={choice.shape} className={`w-10 h-10 ${choice.color}`} />
               <span className="block text-sm font-medium text-ink-soft lowercase first-letter:uppercase">{tColor(choice.colorName.toLowerCase())}</span>
             </button>
           ))}

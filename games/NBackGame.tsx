@@ -32,8 +32,8 @@ export default function NBackGame({
     getFinalMetrics,
     nLevel,
   } = useNBackGame({
-    nLevel: options?.nLevel || 1,
-    roundsCount: options?.roundsCount || 15,
+    nLevel: options?.nLevel || 2,
+    roundsCount: options?.roundsCount || 20,
     interval: options?.interval || 2000,
     ...options,
   });

@@ -69,8 +69,8 @@ export function buildRoutineSequence(
 
   // 2. Game Selection Strategy
   // Using standardized English categories
-  // Only categories that have games: "speed" has none, so ranking it could leave the routine one game short
-  const essentialCategories = ["memory", "inhibition", "attention", "flexibility"];
+  // Every category here must have at least one game, or the routine comes up short
+  const essentialCategories = ["memory", "inhibition", "attention", "flexibility", "speed"];
   
   // Sort categories by "need" (lower score = higher need)
   const sortedCategories = [...essentialCategories].sort((a, b) => getAvg(a) - getAvg(b));
@@ -107,13 +107,13 @@ export function buildRoutineSequence(
      } else if (game.id === "visual-search") {
         options.itemsCount = avg > 80 ? 20 : 12;
         options.roundsCount = 8;
-     } else if (game.id === "pattern-match") {
-        options.roundsCount = 6;
+     } else if (game.id === "rule-finder") {
+        options.roundsCount = avg > 80 ? 36 : 30;
      } else if (game.id === "task-switch") {
         options.switchProbability = avg > 80 ? 0.6 : 0.4;
      } else if (game.id === "n-back") {
-        options.nLevel = avg > 90 ? 2 : 1;
-        options.roundsCount = avg > 80 ? 15 : 12;
+        options.nLevel = avg > 85 ? 3 : 2;
+        options.roundsCount = 20;
         options.interval = avg > 85 ? 1500 : 2000;
      } else if (game.id === "stroop") {
         options.incongruenceRatio = avg > 85 ? 0.8 : avg > 65 ? 0.6 : 0.4;

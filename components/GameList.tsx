@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { gamesRegistry } from "@/games";
 import CategoryShape from "./CategoryShape";
 
-const CATEGORY_ORDER = ["memory", "attention", "inhibition", "flexibility"] as const;
+const CATEGORY_ORDER = ["memory", "attention", "inhibition", "flexibility", "speed"] as const;
 
 export default function GameList() {
   const t = useTranslations('Games');

@@ -29,8 +29,9 @@ const COLORS = [
 
 export function useNBackGame(options: NBackOptions = {}) {
   const { 
-    nLevel = 1, 
-    roundsCount = 12, 
+    // 1-back is barely a working-memory load; 2-back is the usual starting level
+    nLevel = 2,
+    roundsCount = 20,
     interval = 2000 
   } = options;
 

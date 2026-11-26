@@ -12,6 +12,11 @@ const categoryOf = (id: string) => gamesRegistry.find(g => g.id === id)?.categor
 const first = () => 0; // always picks the first game of each category
 
 describe("buildRoutineSequence", () => {
+  it("leaves out the strongest of the five domains", () => {
+    const p = profile({ memory: 40, attention: 50, inhibition: 60, flexibility: 70, processingSpeed: 95 });
+    expect(buildRoutineSequence([], p, first).map(g => categoryOf(g.id))).not.toContain("speed");
+  });
+
   it("picks one game from each of the 4 categories for a new user", () => {
     const seq = buildRoutineSequence([], null, first);
     expect(seq.map(g => categoryOf(g.id)).sort()).toEqual(["attention", "flexibility", "inhibition", "memory"]);
@@ -29,14 +34,14 @@ describe("buildRoutineSequence", () => {
   });
 
   it("sets the target 5 points above the domain average, capped at 100", () => {
-    const p = profile({ memory: 98, attention: 50, inhibition: 50, flexibility: 50 });
+    const p = profile({ memory: 98, attention: 50, inhibition: 50, flexibility: 50, processingSpeed: 99 });
     const targets = Object.fromEntries(buildRoutineSequence([], p, first).map(g => [categoryOf(g.id), g.targetScore]));
     expect(targets.memory).toBe(100);
     expect(targets.attention).toBe(55);
   });
 
   it("maps domain average to difficulty", () => {
-    const p = profile({ memory: 90, attention: 70, inhibition: 50, flexibility: 70 });
+    const p = profile({ memory: 90, attention: 70, inhibition: 50, flexibility: 70, processingSpeed: 99 });
     const difficulty = Object.fromEntries(
       buildRoutineSequence([], p, first).map(g => [categoryOf(g.id), g.options.difficulty]),
     );

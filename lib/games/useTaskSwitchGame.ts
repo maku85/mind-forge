@@ -5,9 +5,11 @@ import { useState, useCallback } from "react";
 export type TaskSwitchStatus = "idle" | "playing" | "finished";
 export type TaskRule = "color" | "shape";
 
+export type TaskShape = "circle" | "square" | "triangle";
+
 export interface TaskStimulus {
   id: string;
-  shape: string;
+  shape: TaskShape;
   color: string;
   colorName: string;
 }
@@ -18,13 +20,19 @@ export interface TaskSwitchOptions {
 }
 
 // Module-level so generateRound keeps a stable identity
-const shapes = ["circle", "square", "triangle", "hexagon"];
+const shapes: TaskShape[] = ["circle", "square", "triangle"];
+// `bg` holds an SVG fill class; name is the key of the colour word in the Stroop messages
 const colors = [
-  { name: "Blue", bg: "bg-blue-500" },
-  { name: "Red", bg: "bg-red-500" },
-  { name: "Green", bg: "bg-emerald-500" },
-  { name: "Yellow", bg: "bg-amber-500" }
+  { name: "Blue", bg: "fill-blue-500" },
+  { name: "Red", bg: "fill-red-500" },
+  { name: "Green", bg: "fill-emerald-500" },
+  { name: "Yellow", bg: "fill-amber-500" }
 ];
+
+function pickOther<T>(list: T[], not: T): T {
+  const rest = list.filter(x => x !== not);
+  return rest[Math.floor(Math.random() * rest.length)];
+}
 
 export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
   const { roundsCount = 10, switchProbability = 0.4 } = options;
@@ -62,16 +70,17 @@ export function useTaskSwitchGame(options: TaskSwitchOptions = {}) {
     // One matches the target in color, the other in shape
     const matchColor: TaskStimulus = {
       id: "choice-color",
-      shape: shapes.find(s => s !== targetShape) || shapes[0],
+      shape: pickOther(shapes, targetShape),
       color: targetColor.bg,
       colorName: targetColor.name
     };
 
+    const otherColor = pickOther(colors, targetColor);
     const matchShape: TaskStimulus = {
       id: "choice-shape",
       shape: targetShape,
-      color: colors.find(c => c.bg !== targetColor.bg)?.bg || colors[0].bg,
-      colorName: colors.find(c => c.bg !== targetColor.bg)?.name || colors[0].name
+      color: otherColor.bg,
+      colorName: otherColor.name
     };
 
     const shuffledChoices = [matchColor, matchShape].sort(() => Math.random() - 0.5);

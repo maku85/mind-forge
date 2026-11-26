@@ -81,22 +81,21 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   // Weighting: 40% Consolidation, 30% N-Back, 30% Sequence
   const memory = Math.round((memConsolidation * 0.4) + (memNBack * 0.3) + (memSeq * 0.3));
 
-  // 2. ATTENTION: Visual Search + Rapid Categorization + Sustained Attention
+  // 2. ATTENTION: Visual Search + Sustained Attention
   // Give importance to accuracy and consistency
   const attnVS = getGameAvg("visual-search");
-  const attnRC = getGameAvg("rapid-categorization");
   const attnSA = getGameAvg("sustained-attention");
-  const attention = Math.round((attnVS + attnRC + attnSA) / 3);
+  const attention = Math.round((attnVS + attnSA) / 2);
 
   // 3. INHIBITION: Go/No-Go + Stroop
   const inhibGNG = getGameAvg("go-no-go");
   const inhibStroop = getGameAvg("stroop");
   const inhibition = Math.round((inhibGNG + inhibStroop) / 2);
 
-  // 4. FLEXIBILITY: Task Switch + Pattern Match
+  // 4. FLEXIBILITY: Task Switch (cued) + Rule Finder (inferred rule)
   const flexTS = getGameAvg("task-switch");
-  const flexPM = getGameAvg("pattern-match");
-  const flexibility = Math.round((flexTS + flexPM) / 2);
+  const flexRF = getGameAvg("rule-finder");
+  const flexibility = Math.round((flexTS + flexRF) / 2);
 
   // 5. PROCESSING SPEED: Rapid Categorization + Avg RT of all games
   const allRTs: number[] = [];
@@ -106,7 +105,8 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   });
   
   const avgSystemRT = allRTs.length > 0 ? allRTs.reduce((a, b) => a + b, 0) / allRTs.length : 0;
-  const speedScore = Math.round((attnRC * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
+  const speedRC = getGameAvg("rapid-categorization");
+  const speedScore = Math.round((speedRC * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
 
   // Prepare details from latest session
   const details: CognitiveProfile["details"] = {};
