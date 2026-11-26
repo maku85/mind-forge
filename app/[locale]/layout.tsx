@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import type { Metadata, Viewport } from "next";
 import { Gabarito } from "next/font/google";
 import "../globals.css";
@@ -7,20 +7,24 @@ import "../globals.css";
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#fafaf7",
 };
 
-export const metadata: Metadata = {
-  title: "Mind Forge - Cognitive Mini-Games",
-  description: "A PWA with cognitive mini-games for memory and attention.",
-  // basePath is not applied to metadata URLs, so prefix it like next.config does
-  manifest: `${process.env.NODE_ENV === "production" ? "/mind-forge" : ""}/manifest.json`,
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Mind Forge",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "HomePage" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    // basePath is not applied to metadata URLs, so prefix it like next.config does
+    manifest: `${process.env.NODE_ENV === "production" ? "/mind-forge" : ""}/manifest.json`,
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "Mind Forge",
+    },
+  };
+}
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "it" }];

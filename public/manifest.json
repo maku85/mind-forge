@@ -4,8 +4,8 @@
   "description": "Una collezione di mini giochi cognitivi per l'allenamento quotidiano.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#fafaf7",
+  "theme_color": "#fafaf7",
   "icons": [
     {
       "src": "icon.svg",

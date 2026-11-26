@@ -1,7 +1,7 @@
 {
   "HomePage": {
     "title": "Mind Forge",
-    "subtitle": "Piattaforma di Potenziamento Cognitivo"
+    "description": "Dieci brevi giochi per memoria, attenzione, controllo degli impulsi e flessibilità mentale, più una sessione quotidiana scelta per te."
   },
   "Header": {
     "progress": "Progressi",
@@ -26,7 +26,7 @@
     "exploreTitle": "Tutti i giochi",
     "trainsLabel": "Cosa Allena:",
     "memory-sequence": {
-      "name": "Memory Sequence",
+      "name": "Sequenza di memoria",
       "description": "Ripeti la sequenza luminosa in questo gioco stile Simon.",
       "instruction": "Osserva la sequenza di colori che si illuminano, poi ripetila nell'ordine esatto. Ogni round corretto aggiunge un elemento in più da ricordare.",
       "trains": "Memoria di lavoro visiva e capacità di pianificazione.",
@@ -63,7 +63,7 @@
       "science": "La ricerca visiva attiva la rete dell'attenzione dorsale — un circuito che collega il solco intraparietale e i campi oculari frontali — che gestisce l'orientamento volontario dell'attenzione. La Feature Search (trova il rosso tra i blu) è elaborata in parallelo sull'intero campo visivo. La Conjunction Search (trova il cerchio rosso tra quadrati rossi e cerchi blu) richiede una scansione seriale, più lenta. Questo gioco allena entrambe le modalità.",
       "curiosity": "I radiologi esperti che leggono una lastra analizzano l'intera immagine in meno di 200ms prima di fissarsi sulle aree critiche — un processo guidato dagli stessi meccanismi di attenzione top-down allenati da questo gioco. Gli studi mostrano che l'allenamento regolare alla ricerca visiva riduce i tempi di reazione del 15-20% in sole 8 sessioni.",
       "find": "Trova il target!",
-      "target": "Target",
+      "target": "Bersaglio",
       "distractor": "Distrattore",
       "restart": "Ricomincia sessione"
     },
@@ -131,7 +131,7 @@
       "science": "L'attenzione sostenuta — detta anche vigilanza — è gestita dal talamo e dalla corteccia prefrontale destra, che mantengono uno stato costante di allerta nel tempo. Questa capacità declina naturalmente dopo 15-20 minuti (vigilance decrement), un fenomeno legato all'esaurimento della norepinefrina nel locus coeruleus. L'allenamento regolare ritarda questa soglia e migliora la capacità di rilevare segnali rari in ambienti ripetitivi.",
       "curiosity": "Durante la Seconda Guerra Mondiale, gli operatori radar dovevano monitorare schermi per ore alla ricerca di aerei nemici — un compito che richiedeva vigilanza estrema. Gli studi su questi operatori (Mackworth, 1948) diedero vita al campo scientifico della ricerca sull'attenzione. Oggi gli stessi protocolli vengono usati per addestrare controllori del traffico aereo, chirurghi durante procedure lunghe e autisti professionisti.",
       "vigilance": "Vigilanza e Attenzione",
-      "hitRate": "Hit rate",
+      "hitRate": "Bersagli colti",
       "falseAlarms": "Falsi allarmi"
     },
     "delayed-recall": {
@@ -214,7 +214,7 @@
     "back": "Indietro",
     "lastSessionDetails": "Dettagli ultima sessione",
     "rating": {
-      "Elite": "Elite",
+      "Elite": "Eccellente",
       "Advanced": "Avanzato",
       "Solid": "Solido",
       "Developing": "In sviluppo",
@@ -225,7 +225,7 @@
     "back": "Indietro",
     "score": "Punteggio",
     "accuracy": "Accuratezza",
-    "round": "Round",
+    "round": "Turno",
     "correct": "Corrette",
     "wrong": "Sbagliato",
     "errors": "Errori",
