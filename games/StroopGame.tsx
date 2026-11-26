@@ -10,6 +10,7 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
+import { CHOICE_BUTTON } from "./choiceButton";
 
 export default function StroopGame({
   name,
@@ -85,22 +86,23 @@ export default function StroopGame({
       stimulus={
         <GameStimulusCard className="w-full max-w-md aspect-video">
           {currentStimulus && (
-            <h2 className={`text-7xl font-bold  transition-all duration-300 transform scale-110 ${currentStimulus.colorClass}   duration-200`}>
+            <h2 className={`text-7xl font-extrabold ${currentStimulus.colorClass}`}>
               {t(currentStimulus.word.toLowerCase())}
             </h2>
           )}
         </GameStimulusCard>
       }
       actions={
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4">
           {colorOptions.map((opt) => (
             <button type="button"
               key={opt.name}
               onClick={() => handleResponse(opt.name)}
-              className="group h-24 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center"
+              className={CHOICE_BUTTON}
             >
-              <div className={`w-10 h-10 rounded-full ${opt.bgClass} mb-2   transition-transform`} />
-              <span className="text-sm font-bold text-ink">
+              <div className={`w-8 h-8 rounded-full ${opt.bgClass}`} />
+              {/* colour words are stored in capitals for the stimulus */}
+              <span className="block lowercase first-letter:uppercase">
                 {t(opt.name.toLowerCase())}
               </span>
             </button>

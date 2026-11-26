@@ -83,9 +83,9 @@ export default function SustainedAttentionGame({
         hideHeader={hideHeader}
         feedback={feedback}
         stimulus={
-          <GameStimulusCard className="w-full flex-1 min-h-64">
+          <GameStimulusCard className="w-full max-w-md aspect-square">
             <div
-              className="text-[12rem] font-bold text-ink duration-100"
+              className="text-[10rem] font-extrabold leading-none"
               key={currentStimulus?.id}
             >
               {currentStimulus?.value}

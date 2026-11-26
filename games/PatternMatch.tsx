@@ -20,6 +20,7 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
+import { CHOICE_BUTTON } from "./choiceButton";
 
 const ICON_MAP: Record<string, React.FC<LucideProps>> = {
   Star, Heart, Zap, Flame, Leaf, Gem,
@@ -115,17 +116,13 @@ export default function PatternMatch({
       hideHeader={hideHeader}
       feedback={feedback}
       command={
-        <p className="text-center text-sm font-bold text-ink-soft tracking-[0.4em]">
-          {t("complete")}:
-        </p>
+        <p className="font-medium text-ink-soft">{t("complete")}</p>
       }
       stimulus={
         <GameStimulusCard className="w-full max-w-lg p-8 px-10 flex-wrap gap-4">
           {sequence.map((el, i) => (
             <div key={el.id} className="flex items-center gap-4">
-              <div className="transition-transform duration-300">
-                <PatternIcon element={el} />
-              </div>
+              <PatternIcon element={el} />
               {i < sequence.length - 1 && (
                 <span className="text-line text-xl font-bold">→</span>
               )}
@@ -134,16 +131,14 @@ export default function PatternMatch({
         </GameStimulusCard>
       }
       actions={
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-4">
           {options_list.map((opt: PatternElement) => (
             <button type="button"
               key={opt.id}
               onClick={() => handleOptionSelect(opt)}
-              className="p-6 bg-white rounded-2xl border-2 border-line hover:border-ink transition-all duration-200 flex flex-col items-center justify-center gap-2 group"
+              className={CHOICE_BUTTON}
             >
-              <div className="transition-transform duration-200">
-                <PatternIcon element={opt} className="w-10 h-10" />
-              </div>
+              <PatternIcon element={opt} className="w-10 h-10" />
             </button>
           ))}
         </div>

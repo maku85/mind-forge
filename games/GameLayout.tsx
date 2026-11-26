@@ -23,10 +23,10 @@ const GameLayout = memo(function GameLayout({
 }: GameLayoutProps) {
   const tc = useTranslations("Common");
   return (
-    <div className="flex-1 flex flex-col p-8 duration-300 relative">
+    <div className="flex-1 flex flex-col w-full max-w-2xl mx-auto px-6 py-8 relative">
       <GameProgressIndicator progress={progress} hidden={hideHeader} />
 
-      <div className="flex-1 flex flex-col items-center justify-center gap-8">
+      <div className="flex-1 flex flex-col items-center justify-center gap-6">
         {command && (
           <div className="flex items-center justify-center">{command}</div>
         )}

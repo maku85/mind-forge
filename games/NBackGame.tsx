@@ -10,6 +10,7 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
+import { CHOICE_BUTTON } from "./choiceButton";
 
 export default function NBackGame({
   name,
@@ -86,32 +87,22 @@ export default function NBackGame({
       hideHeader={hideHeader}
       feedback={feedback ? { ...feedback, correct: !!feedback.correct } : null}
       command={
-        <div className="px-8 py-3 rounded-2xl bg-ink/5 font-bold tracking-[0.2em] text-sm text-ink-soft border border-line">
-          {tc("level")}: {nLevel}-Back
-        </div>
+        <p className="font-medium text-ink-soft">{tc("level")}: {nLevel}-back</p>
       }
       stimulus={
         <GameStimulusCard className="w-64 h-64" timerBar timerKey={currentRound}>
           {currentStimulus && (
-            <div className={`w-32 h-32 rounded-2xl  transition-all duration-300 transform scale-110 ${currentStimulus.color}   duration-200`} />
+            <div className={`w-32 h-32 rounded-xl ${currentStimulus.color}`} />
           )}
         </GameStimulusCard>
       }
       actions={
-        <div className="grid grid-cols-2 gap-8">
-          <button type="button"
-            onClick={() => handleResponse(true)}
-            className="h-24 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center group"
-          >
-            <span className="text-2xl mb-1 transition-transform">✅</span>
-            <span className="text-sm font-bold text-ink">{t("match")}</span>
+        <div className="grid grid-cols-2 gap-4">
+          <button type="button" onClick={() => handleResponse(true)} className={`${CHOICE_BUTTON} text-lg`}>
+            {t("match")}
           </button>
-          <button type="button"
-            onClick={() => handleResponse(false)}
-            className="h-24 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center group"
-          >
-            <span className="text-2xl mb-1 transition-transform">❌</span>
-            <span className="text-sm font-bold text-ink">{t("noMatch")}</span>
+          <button type="button" onClick={() => handleResponse(false)} className={`${CHOICE_BUTTON} text-lg`}>
+            {t("noMatch")}
           </button>
         </div>
       }

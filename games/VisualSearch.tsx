@@ -86,14 +86,13 @@ export default function VisualSearch({
           hidden={hideHeader}
         />
         {status === "playing" && grid && (
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-md w-full bg-white p-10 rounded-2xl border border-line">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 max-w-md w-full bg-white p-6 sm:p-8 rounded-2xl border border-line">
             {grid.map((item) => (
               <button type="button"
                 key={item.id}
                 onClick={() => handleItemClick(item)}
                 className={`
-                    aspect-square rounded-2xl transition-all duration-200 transform
-                      
+                    aspect-square rounded-xl
                     ${item.color}
                     ${feedback?.show && item.isTarget ? "ring-4 ring-ok ring-offset-4" : ""}
                   `}

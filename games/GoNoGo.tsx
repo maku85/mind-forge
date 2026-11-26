@@ -122,7 +122,7 @@ export default function GoNoGoGame({
               </div>
             )}
             {status === "playing" && !stimulus && (
-              <p className="text-sm font-bold text-ink-soft tracking-[0.3em] animate-pulse">
+              <p className="font-medium text-ink-soft">
                 {t("wait")}
               </p>
             )}
@@ -131,7 +131,7 @@ export default function GoNoGoGame({
                 className={`
                   w-44 h-44 rounded-full  transition-all duration-75
                   ${stimulus === "go" ? "bg-ok " : "bg-err "}
-                  ${hasPressed ? "scale-90 opacity-20 blur-sm" : "  duration-75 scale-100 opacity-100"}
+                  ${hasPressed ? "opacity-20" : ""}
                 `}
               />
             )}

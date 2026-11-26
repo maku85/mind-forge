@@ -11,6 +11,7 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
+import { CHOICE_BUTTON } from "./choiceButton";
 
 export default function TaskSwitch({
   name,
@@ -19,6 +20,8 @@ export default function TaskSwitch({
   options,
 }: GameProps) {
   const t = useTranslations("Games.task-switch");
+  // colour names live with the Stroop words
+  const tColor = useTranslations("Games.stroop");
   const tc = useTranslations("Common");
 
   const {
@@ -89,9 +92,9 @@ export default function TaskSwitch({
       hideHeader={hideHeader}
       feedback={feedback}
       command={
-        <div className="flex flex-col items-center duration-500">
-          <span className="text-sm font-bold text-ink-soft tracking-[0.3em] mb-1">{t("rule")}</span>
-          <span className={`text-3xl font-bold ${currentRule === "color" ? "text-memory" : "text-flexibility"}  `}>
+        <div className="flex flex-col items-center">
+          <span className="text-sm font-medium text-ink-soft">{t("rule")}</span>
+          <span className={`block text-3xl font-bold lowercase first-letter:uppercase ${currentRule === "color" ? "text-memory" : "text-flexibility"}`}>
             {t(currentRule)}
           </span>
         </div>
@@ -99,20 +102,20 @@ export default function TaskSwitch({
       stimulus={
         <GameStimulusCard className="w-64 h-64">
           <div
-            className={`w-32 h-32 transition-all duration-300 transform scale-110  ${currentStimulus.color} ${currentStimulus.shape === "circle" ? "rounded-full" : "rounded-none"}   duration-200`}
+            className={`w-32 h-32 ${currentStimulus.color} ${currentStimulus.shape === "circle" ? "rounded-full" : "rounded-none"}`}
           />
         </GameStimulusCard>
       }
       actions={
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-2 gap-4">
           {choices.map((choice) => (
             <button type="button"
               key={choice.id}
               onClick={() => handleChoice(choice)}
-              className="h-28 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center group"
+              className={CHOICE_BUTTON}
             >
-              <div className={`w-10 h-10 mb-2  transition-transform ${choice.color} ${choice.shape === "circle" ? "rounded-full" : "rounded-none"}`} />
-              <span className="text-sm font-bold text-ink-soft">{choice.colorName}</span>
+              <div className={`w-10 h-10 ${choice.color} ${choice.shape === "circle" ? "rounded-full" : "rounded-none"}`} />
+              <span className="block text-sm font-medium text-ink-soft lowercase first-letter:uppercase">{tColor(choice.colorName.toLowerCase())}</span>
             </button>
           ))}
         </div>

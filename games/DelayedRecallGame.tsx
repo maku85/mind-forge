@@ -64,21 +64,17 @@ export default function DelayedRecallGame({
   }
 
   return (
-    <div className="flex-1 flex flex-col p-8 duration-300 bg-white">
+    <div className="flex-1 w-full max-w-2xl mx-auto px-6 py-8">
       <GameProgressIndicator
         progress={{ type: "label", text: t("finalRecall") }}
         hidden={hideHeader}
       />
 
-      <div className="flex-1 flex flex-col items-center max-w-2xl mx-auto w-full">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-ink mb-2">
-            {name}
-          </h2>
-          <p className="text-ink-soft text-sm font-medium">{t("prompt")}</p>
-        </div>
+      <div>
+        <h2 className="text-3xl font-bold">{name}</h2>
+        <p className="mt-2 text-lg text-ink-soft">{t("prompt")}</p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full mb-16">
+        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
           {choices.map((word) => {
             const isSelected = selected.includes(word);
             return (
@@ -86,11 +82,11 @@ export default function DelayedRecallGame({
                 key={word}
                 onClick={() => toggleSelection(word)}
                 className={`
-                     p-6 rounded-2xl border-2 transition-all duration-300 font-bold text-center
+                     p-5 rounded-xl border-2 font-semibold
                      ${
                        isSelected
                          ? "bg-ink border-ink text-white"
-                         : "bg-white border-line text-ink-soft hover:border-ink hover:bg-paper"
+                         : "bg-white border-line hover:border-ink"
                      }
                    `}
               >
@@ -104,11 +100,11 @@ export default function DelayedRecallGame({
           onClick={submitRecall}
           disabled={selected.length === 0}
           className={`
-             w-full max-w-xs py-5 rounded-full font-bold  tracking-[0.2em] text-sm transition-all 
+             mt-10 rounded-full px-8 py-3.5 font-semibold
              ${
                selected.length > 0
                  ? "bg-ink text-paper hover:bg-ink/85"
-                 : "bg-ink/5 text-ink-soft cursor-not-allowed "
+                 : "bg-ink/10 text-ink-soft cursor-not-allowed"
              }
            `}
         >

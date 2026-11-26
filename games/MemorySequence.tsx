@@ -11,19 +11,8 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 
-const GRID_COLORS = [
-  "bg-red-500",
-  "bg-blue-500",
-  "bg-green-500",
-  "bg-yellow-400",
-];
-
-const GRID_ACTIVE_COLORS = [
-  "bg-red-300 ring-4 ring-red-300 shadow-[0_0_20px_rgba(239,68,68,0.8)] scale-105",
-  "bg-blue-300 ring-4 ring-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.8)] scale-105",
-  "bg-green-300 ring-4 ring-green-300 shadow-[0_0_20px_rgba(34,197,94,0.8)] scale-105",
-  "bg-yellow-200 ring-4 ring-yellow-200 shadow-[0_0_20px_rgba(250,204,21,0.8)] scale-105",
-];
+// The four panels are the four domain shapes, so the sequence can be followed without colour vision
+const PANELS = ["memory", "attention", "inhibition", "flexibility"] as const;
 
 export default function MemorySequence({
   name,
@@ -92,35 +81,33 @@ export default function MemorySequence({
             </div>
           )}
           {status === "input" && (
-            <div className="bg-emerald-500 text-white font-bold px-8 py-3 rounded-2xl tracking-[0.2em] text-sm duration-300">
-              {t("repeat")}
-            </div>
+            <div className="font-semibold">{t("repeat")}</div>
           )}
           {status === "game_over" && (
-            <div className="text-err font-bold text-3xl animate-bounce">
+            <div className="text-err font-bold text-2xl">
               {t("error")}
             </div>
           )}
         </div>
       }
       stimulus={
-        <GameStimulusCard className={`w-full max-w-sm aspect-square p-6 ${status === "game_over" ? "" : ""}`}>
-          <div className={`grid grid-cols-2 gap-4 w-full h-full rounded-2xl p-2 transition-colors duration-500 ${status === "game_over" ? "bg-err/10" : "bg-paper"}`}>
-            {[0, 1, 2, 3].map((index) => {
+        <GameStimulusCard className="w-full max-w-sm aspect-square p-4">
+          <div className="grid grid-cols-2 gap-3 w-full h-full">
+            {PANELS.map((category, index) => {
               const isActive = activeCell === index;
               return (
                 <button type="button"
-                  key={index}
+                  key={category}
                   onClick={() => handleInput(index)}
                   disabled={status !== "input"}
-                  className={`
-                    w-full h-full rounded-2xl transition-all duration-300 transform
-                    ${isActive ? GRID_ACTIVE_COLORS[index] : GRID_COLORS[index]}
-                    ${status === "input" ? "  cursor-pointer   brightness-105" : "cursor-default opacity-85"}
-                    ${status === "game_over" ? "opacity-30 grayscale blur-[1px]" : ""}
-                  `}
-                  aria-label={`${tc("round")} ${index}`}
-                />
+                  className={`flex items-center justify-center rounded-xl border-2 transition-[opacity,border-color] duration-150
+                    ${isActive ? "border-ink opacity-100" : "border-line"}
+                    ${!isActive && status !== "input" ? "opacity-35" : ""}
+                    ${status === "input" ? "cursor-pointer hover:border-ink" : "cursor-default"}`}
+                  aria-label={`${tc("round")} ${index + 1}`}
+                >
+                  <CategoryShape category={category} className="w-3/5 h-3/5" />
+                </button>
               );
             })}
           </div>
@@ -130,7 +117,7 @@ export default function MemorySequence({
         status === "game_over" ? (
           <button type="button"
             onClick={onStart}
-            className="w-full text-white font-bold py-5 px-10 rounded-full transition-all text-sm tracking-[0.2em] bg-ink"
+            className="rounded-full bg-ink px-8 py-3.5 font-semibold text-paper hover:bg-ink/85"
           >
             {tc("startGame")}
           </button>

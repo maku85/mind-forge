@@ -11,6 +11,7 @@ import GameLayout from "./GameLayout";
 import GameStimulusCard from "./GameStimulusCard";
 import CategoryShape from "@/components/CategoryShape";
 import GameResults from "./GameResults";
+import { CHOICE_BUTTON } from "./choiceButton";
 
 export default function RapidCategorizationGame({
   name,
@@ -87,27 +88,19 @@ export default function RapidCategorizationGame({
       stimulus={
         <GameStimulusCard className="w-full max-w-md aspect-video" timerBar timerKey={currentRound}>
           {currentStimulus && (
-            <h2 className="text-[10rem] font-bold transition-all duration-300 transform scale-110 text-ink duration-200">
+            <h2 className="text-[10rem] font-extrabold leading-none">
               {currentStimulus.value}
             </h2>
           )}
         </GameStimulusCard>
       }
       actions={
-        <div className="grid grid-cols-2 gap-8">
-          <button type="button"
-            onClick={() => handleResponse("even")}
-            className="h-32 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center"
-          >
-            <span className="text-3xl font-bold text-ink">{t("even")}</span>
-            <span className="text-sm font-bold tracking-[0.3em] text-ink-soft mt-2">{t("classify")}</span>
+        <div className="grid grid-cols-2 gap-4">
+          <button type="button" onClick={() => handleResponse("even")} className={`${CHOICE_BUTTON} text-2xl py-8`}>
+            <span className="block lowercase first-letter:uppercase">{t("even")}</span>
           </button>
-          <button type="button"
-            onClick={() => handleResponse("odd")}
-            className="h-32 bg-white border-2 border-line rounded-2xl hover:border-ink transition-all flex flex-col items-center justify-center"
-          >
-            <span className="text-3xl font-bold text-ink">{t("odd")}</span>
-            <span className="text-sm font-bold tracking-[0.3em] text-ink-soft mt-2">{t("classify")}</span>
+          <button type="button" onClick={() => handleResponse("odd")} className={`${CHOICE_BUTTON} text-2xl py-8`}>
+            <span className="block lowercase first-letter:uppercase">{t("odd")}</span>
           </button>
         </div>
       }

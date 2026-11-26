@@ -32,9 +32,9 @@
       "trains": "Visual working memory and planning ability.",
       "science": "Working memory holds and manipulates information for a few seconds while you act on it. Its visuospatial subsystem — identified by Baddeley & Hitch — processes visual sequences. Studies show that sequence training increases working memory span and strengthens connectivity between the prefrontal cortex and the hippocampus, the two regions most involved in active memorization.",
       "curiosity": "The Simon game (1978), inspiration for this exercise, was invented by Ralph Baer and Howard Morrison. It became a global phenomenon not just as a toy, but as a tool used in research on working memory capacity. The human average is 7±2 items — a limit first described by psychologist George Miller in 1956.",
-      "watch": "Watch Carefully",
-      "repeat": "Repeat the Sequence",
-      "error": "Error!"
+      "watch": "Watch carefully",
+      "repeat": "Now repeat the sequence",
+      "error": "Wrong panel"
     },
     "go-no-go": {
       "name": "Attention Control",
@@ -43,7 +43,7 @@
       "trains": "Trains inhibitory control and attention: the ability to stop an automatic response at the right moment.",
       "science": "Inhibitory control — the ability to suppress an automatic response — is mediated by the right inferior frontal gyrus and the subthalamic nucleus. When a \"No-Go\" signal appears, the brain must activate the hyperdirect basal ganglia pathway in under 200ms to block the motor response already initiated. This mechanism is the same one compromised in ADHD and impulse control disorders.",
       "curiosity": "Longitudinal studies show that children with better inhibitory control at age 4 have on average higher incomes, better physical health and fewer legal problems at age 32 — independent of IQ and family background. The classic test for children is the \"Marshmallow Test\" by Walter Mischel.",
-      "wait": "Waiting...",
+      "wait": "Get ready",
       "reflexes": "Reflexes",
       "inhibition": "Inhibition",
       "speed": "Speed",
@@ -65,7 +65,7 @@
       "find": "Find the target!",
       "target": "Target",
       "distractor": "Distractor",
-      "restart": "Restart Session"
+      "restart": "Restart session"
     },
     "pattern-match": {
       "name": "Logical Reasoning",
@@ -74,7 +74,7 @@
       "trains": "Logical reasoning, pattern recognition.",
       "science": "Pattern recognition activates the lateral prefrontal cortex and the inferior temporal cortex, the areas responsible for abstract reasoning and visual concept categorization. Identifying a rule in a sequence requires inductive reasoning: starting from specific instances to extract a general principle. This is the same cognitive process measured by fluid intelligence tests like the Raven's Progressive Matrices.",
       "curiosity": "The Raven's Progressive Matrices — the most widely used fluid intelligence test in the world — is based entirely on visual pattern completion, the same task you're training here. Studies show that practicing abstract visual reasoning improves performance on general intelligence tests by an average of 8 IQ points after 20 sessions.",
-      "complete": "Complete the Pattern"
+      "complete": "Which shape comes next?"
     },
     "task-switch": {
       "name": "Cognitive Flexibility",
@@ -83,12 +83,12 @@
       "trains": "Cognitive flexibility, mental switching.",
       "science": "Task switching is controlled by the prefrontal cortex and the anterior cingulate cortex, which manage task sets — mental configurations that prioritize relevant information. The switching cost (slowdown on trial after a switch) reflects the time needed to inhibit the old rule and activate the new one. Regular training reduces this cost, improving mental agility in real-world multitasking.",
       "curiosity": "Research by Monsell (2003) shows that the switching cost is reduced but never eliminated, even in experts — demonstrating that cognitive flexibility is not unlimited. However, training for just 4 weeks can reduce the cost by up to 40%, with transfers to daily activities like driving, studying, and managing multiple projects.",
-      "rule": "Current Rule",
+      "rule": "Current rule",
       "color": "COLOR",
       "shape": "SHAPE",
       "blue": "BLUE",
       "purple": "PURPLE",
-      "switching": "Switching Speed"
+      "switching": "Switching speed"
     },
     "n-back": {
       "name": "Working Memory",
@@ -98,7 +98,7 @@
       "science": "The N-back is one of the most studied paradigms in cognitive neuroscience. It activates the dorsolateral prefrontal cortex and the parietal cortex, the core working memory network. Each update cycle (store → compare → discard → store the new) trains the updating executive function, one of the three fundamental processes identified by Miyake et al. alongside inhibition and shifting.",
       "curiosity": "A 2008 study by Jaeggi et al. in PNAS showed that intensive N-back training for 4 weeks improved fluid intelligence scores — a controversial and exciting result because it was the first evidence that a core cognitive ability could be enhanced. The scientific debate continues, but many subsequent studies confirm benefits in attention and working memory capacity.",
       "match": "Match",
-      "noMatch": "No Match"
+      "noMatch": "No match"
     },
     "stroop": {
       "name": "Cognitive Control",
@@ -130,9 +130,9 @@
       "trains": "Sustained attention, vigilance, mental endurance.",
       "science": "Sustained attention — also called vigilance — is managed by the thalamus and the right prefrontal cortex, which maintain a constant state of alertness over time. This capacity naturally declines after 15-20 minutes (vigilance decrement), a phenomenon linked to depletion of norepinephrine in the locus coeruleus. Regular training delays this threshold and improves the ability to detect rare signals in repetitive environments.",
       "curiosity": "During World War II, radar operators had to monitor screens for hours in search of enemy aircraft — a task requiring extreme vigilance. Studies on these operators (Mackworth, 1948) gave birth to the scientific field of attention research. Today the same protocols are used to train air traffic controllers, surgeons during long procedures, and professional drivers.",
-      "vigilance": "Vigilance & Attention",
-      "hitRate": "Hit Rate",
-      "falseAlarms": "False Alarms"
+      "vigilance": "Vigilance & attention",
+      "hitRate": "Hit rate",
+      "falseAlarms": "False alarms"
     },
     "delayed-recall": {
       "confirm": "Confirm",
@@ -143,11 +143,11 @@
       "science": "Delayed recall measures the transfer from short-term memory to long-term memory — a process called memory consolidation, managed by the hippocampus. The delay between encoding and recall (typically 20-40 minutes in a session) activates the same synaptic mechanisms that strengthen memories during sleep. Recalling words under interference (having done other cognitive activities in the meantime) trains resistance to retroactive interference.",
       "curiosity": "The \"spacing effect\" — discovered by Hermann Ebbinghaus in 1885 — shows that spaced retrieval is far more effective than repetition for long-term memorization. Recalling words at the end of a session, rather than just re-reading them, activates the testing effect: the very act of retrieval strengthens the memory trace more than any re-study.",
       "prompt": "Recall the words you memorized at the start of the session.",
-      "consolidation": "Memory Consolidation",
-      "hits": "Correct Targets",
-      "intruders": "Intruders (Errors)",
+      "consolidation": "Memory consolidation",
+      "hits": "Correct targets",
+      "intruders": "Intruders (errors)",
       "words": "Wind,Emerald,Lamp,Path,Painting,Sunflower,Compass,Mirror,Castle,Journey,Dream,Key,Dolphin,Forest,Melody,Candle,Garden,Anchor,Feather,Lantern",
-      "finalRecall": "Final Recall"
+      "finalRecall": "Final recall"
     }
   },
   "Statistics": {
