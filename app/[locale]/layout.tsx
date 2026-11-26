@@ -34,12 +34,13 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const messages = await getMessages();
+  // Static export has no middleware: pass the locale explicitly or next-intl falls back to "en"
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale}>
       <body className={`${inter.className} antialiased`}>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>
       </body>
