@@ -1,90 +1,56 @@
-# Mind Forge: Advanced Cognitive Training PWA
+# Mind Forge
 
-**Mind Forge** is a professional-grade Progressive Web Application (PWA) designed to enhance, track, and analyze core executive functions. Built with a focus on neuroscientific principles and premium user experience, it transforms clinical cognitive tests into engaging, high-fidelity training sessions.
+Ten short games based on classic neuropsychological tasks, plus a daily session that picks four of them for the areas where you score lowest. English and Italian. Progress stays in your browser.
 
-## 🧠 The Objective
-The goal of Mind Forge is to provide a comprehensive **Cognitive Profile** of the user. Unlike simple brain games, Mind Forge aggregates performance across multiple domains to provide actionable insights into:
-- **Memory**: Working memory and long-term consolidation.
-- **Attention**: Selective scanning and sustained vigilance.
-- **Inhibition**: Impulse control and interference resistance.
-- **Flexibility**: The ability to switch between complex rules.
-- **Processing Speed**: Raw decision-making and reaction velocity.
+**Live demo:** https://maku85.github.io/mind-forge/
 
----
+## What it is (and what it is not)
 
-## 🎮 The Cognitive Suite (10 Mini-Games)
+Each game is a browser version of a task used in cognitive psychology research, with the scoring that task is known for. Practice will make you better at these games. The research on brain training does not support the idea that it makes you smarter in general, and the app does not claim that.
 
-### 1. Memory Sequence (Working Memory)
-- **Concept**: A visuospatial recall task.
-- **Objective**: Memorize and repeat an increasing sequence of lit panels.
-- **Scientific Goal**: Strengthens the *visuospatial sketchpad*—the part of working memory that handles visual information.
+## The games
 
-### 2. Go / No-Go (Inhibition)
-- **Concept**: A test of behavioral response control.
-- **Objective**: Tap on Green circles (Go) but resist tapping on Red ones (No-Go).
-- **Scientific Goal**: Measures *motor inhibition*, essential for suppressing impulsive actions.
+| Domain | Game | Based on | What it reports |
+| --- | --- | --- | --- |
+| ● Memory | Memory Sequence | Corsi block-tapping / Simon | Longest sequence repeated |
+| ● Memory | N-Back | n-back (2-back, 3-back) | Accuracy, response time |
+| ● Memory | Delayed Recognition | Delayed recognition after a filled interval | Words recognised, false picks |
+| ■ Attention | Visual Search | Conjunction search (Treisman & Gelade, 1980) | Accuracy, search time |
+| ■ Attention | Sustained Attention | Continuous performance task | Hit rate, false alarms |
+| ▲ Inhibition | Impulse Control | Go/No-Go | Go accuracy, No-Go inhibition, reaction time |
+| ▲ Inhibition | Stroop | Stroop colour-word task (1935) | Accuracy, Stroop interference |
+| ◆ Flexibility | Cognitive Flexibility | Cued task switching | Accuracy, switch cost |
+| ◆ Flexibility | Rule Finder | Wisconsin Card Sorting Test (1948) | Rules found, perseverative errors |
+| ⬢ Speed | Cognitive Speed | Parity judgement | Accuracy, reaction time |
 
-### 3. Visual Search (Attention)
-- **Concept**: A selective attention task.
-- **Objective**: Find a specific target (e.g., 'X') among a sea of distractors ('L').
-- **Scientific Goal**: Enhances *feature integration* and visual scanning efficiency.
+Delayed Recognition only runs inside the daily session, because it tests words memorised at the start of it.
 
-### 4. Pattern Match (Reasoning)
-- **Concept**: Inductive logic test.
-- **Objective**: Identify the missing piece in a geometric sequence.
-- **Scientific Goal**: Trains *fluid intelligence* and the ability to detect underlying rules in novel data.
+## The daily session
 
-### 5. Task Switch (Flexibility)
-- **Concept**: A set-shifting paradigm.
-- **Objective**: Rapidly switch between classifying objects by Color vs. Shape.
-- **Scientific Goal**: Measures *switch cost*—the cognitive load required to move between different mental rules.
+1. Five words to memorise.
+2. Four games: one from each of the four domains with the lowest recent scores, with difficulty set from your average in that domain (for example 3-back instead of 2-back above 85).
+3. Delayed Recognition of the five words.
+4. Results, and an updated cognitive profile averaged over the last seven sessions.
 
-### 6. N-Back (Working Memory Updating)
-- **Concept**: Continuous recognition task.
-- **Objective**: Indicate if the current item matches the one shown $N$ steps ago.
-- **Scientific Goal**: The gold standard for *working memory updating* and mental maintenance.
+## Tech
 
-### 7. Stroop Task (Executive Control)
-- **Concept**: Interference control test.
-- **Objective**: Name the *color* of the ink, ignoring the *meaning* of the word (e.g., the word "RED" written in Blue ink).
-- **Scientific Goal**: Targets the *prefrontal cortex* to manage cognitive conflict and suppress dominant responses.
+- Next.js 16 (App Router, static export to GitHub Pages), React 19, TypeScript
+- Tailwind CSS 4 with a small set of design tokens; one typeface (Gabarito)
+- next-intl for English and Italian
+- Vitest for the scoring, profile, routine and game-generation logic
+- Biome for linting, pnpm for packages
+- `localStorage` for persistence: no account, no server
 
-### 8. Rapid Categorization (Processing Speed)
-- **Concept**: Speed-of-processing task.
-- **Objective**: Classify numbers (Even/Odd) as fast as possible.
-- **Scientific Goal**: Measures internal *latency* and the consistency of low-level decision-making.
+## Design
 
-### 9. Sustained Attention (Vigilance)
-- **Concept**: A long-term focus test.
-- **Objective**: Monitor a stream of stimuli for 60-90 seconds, reacting only to a rare target.
-- **Scientific Goal**: Combat *vigilance decrement*—the natural decline in focus over time.
+Each cognitive domain is a shape as well as a colour (circle, square, triangle, diamond, hexagon), so the interface can be read without colour vision. The same shapes are the panels in Memory Sequence and the icons across the app.
 
-### 10. Delayed Recall (Memory Consolidation)
-- **Concept**: Session-wide retention test.
-- **Objective**: Memorize 5 words at the *start* of the routine and recall them at the *very end*.
-- **Scientific Goal**: Measures *interference resistance* and the transformation of short-term memory into long-term consolidation.
+## Getting started
 
----
-
-## 🚀 Key Features
-
-- **Adaptive Training Engine**: Automatically generates a daily routine of 4-5 games based on your history and areas needing improvement.
-- **Dynamic Cognitive Profile**: A sophisticated algorithm that normalizes scores (0-100) using reaction time, accuracy, and consistency metrics.
-- **Mobile-First Design**: A premium, touch-optimized PWA experience with fluid animations and haptic-like feedback.
-- **Offline-First Persistence**: All progress is saved locally using `localStorage`, ensuring privacy and accessibility without a stable connection.
-
-## 🛠️ Tech Stack
-- **Framework**: Next.js (App Router)
-- **Styling**: Tailwind CSS (Premium Tokens)
-- **State/Hooks**: React Hooks (useDailyProgress, useDailyRoutineAdvanced)
-- **Persistence**: LocalStorage with Custom Serialization
-
----
-
-## 📈 Getting Started
-1. Run `npm install` to install dependencies.
-2. Run `npm run dev` to start the development server.
-3. Access the dashboard to view your baseline.
-4. Complete your first **Daily Training** to unlock your Cognitive Profile.
-
-*Developed with ❤️ for Cognitive Enhancement.*
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm test       # unit tests
+pnpm lint       # Biome
+pnpm build      # static export in out/
+```
