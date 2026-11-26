@@ -6,7 +6,6 @@ const withNextIntl = createNextIntlPlugin(
 );
 
 const nextConfig: NextConfig = {
-  experimental: { viewTransition: true },
   output: "export",
   basePath: process.env.NODE_ENV === "production" ? "/mind-forge" : "", // GitHub Pages path prefix
   images: { unoptimized: true },
