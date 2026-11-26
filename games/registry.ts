@@ -6,6 +6,7 @@ const MemorySequence = dynamic(() => import("./MemorySequence"));
 const GoNoGoGame = dynamic(() => import("./GoNoGo"));
 const VisualSearch = dynamic(() => import("./VisualSearch"));
 const RuleFinderGame = dynamic(() => import("./RuleFinderGame"));
+const SymbolDigitGame = dynamic(() => import("./SymbolDigitGame"));
 const TaskSwitch = dynamic(() => import("./TaskSwitch"));
 const NBackGame = dynamic(() => import("./NBackGame"));
 const StroopGame = dynamic(() => import("./StroopGame"));
@@ -96,6 +97,12 @@ export const gamesRegistry: GameConfig[] = [
     category: "speed",
     color: "bg-ink",
     component: RapidCategorizationGame,
+  },
+  {
+    id: "symbol-digit",
+    category: "speed",
+    color: "bg-ink",
+    component: SymbolDigitGame,
   },
   {
     id: "sustained-attention",

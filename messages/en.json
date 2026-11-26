@@ -1,7 +1,7 @@
 {
   "HomePage": {
     "title": "Mind Forge",
-    "description": "Ten short games for memory, attention, impulse control and mental flexibility, plus a daily session picked for you."
+    "description": "Eleven short games for memory, attention, impulse control, mental flexibility and speed, plus a daily session picked for you."
   },
   "Header": {
     "progress": "Progress",
@@ -104,6 +104,15 @@
       "curiosity": "Parity judgments are the task in which Stanislas Dehaene and colleagues discovered the SNARC effect in 1993: people answer faster with the left hand for small numbers and with the right hand for large ones, as if numbers were laid out on a mental line from left to right.",
       "even": "Even",
       "odd": "Odd"
+    },
+    "symbol-digit": {
+      "name": "Symbol Code",
+      "description": "Use the key to match each symbol to its number, as fast as you can.",
+      "instruction": "The key at the top pairs nine symbols with the numbers 1 to 9. A symbol appears in the middle: tap its number, or press it on the keyboard. Get through as many as you can in 90 seconds. The pairs change every game.",
+      "science": "This is a symbol-digit substitution task. A version of it was part of the US Army Beta tests in 1917; David Wechsler included it in his intelligence scales from 1939, where it survives as the Coding subtest; and Aaron Smith’s Symbol Digit Modalities Test (1973) is used in neurology, for example to follow multiple sclerosis. It is very sensitive but not specific: speed, visual scanning and remembering the pairs all play a part, so a low score tells you something slowed you down, not what.",
+      "curiosity": "Scores on this task drop steadily with age from early adulthood, one of the clearest age effects in cognitive testing. People also get faster as they learn the key by heart, which is why this version changes the pairs every game.",
+      "perMinute": "Correct per minute",
+      "legend": "Key"
     },
     "sustained-attention": {
       "name": "Sustained Attention",

@@ -1,7 +1,7 @@
 {
   "HomePage": {
     "title": "Mind Forge",
-    "description": "Dieci brevi giochi per memoria, attenzione, controllo degli impulsi e flessibilità mentale, più una sessione quotidiana scelta per te."
+    "description": "Undici brevi giochi per memoria, attenzione, controllo degli impulsi, flessibilità mentale e velocità, più una sessione quotidiana scelta per te."
   },
   "Header": {
     "progress": "Progressi",
@@ -104,6 +104,15 @@
       "curiosity": "Il giudizio pari/dispari è il compito in cui Stanislas Dehaene e colleghi scoprirono nel 1993 l’effetto SNARC: si risponde più in fretta con la mano sinistra per i numeri piccoli e con la destra per quelli grandi, come se i numeri fossero disposti su una linea mentale da sinistra a destra.",
       "even": "PARI",
       "odd": "DISPARI"
+    },
+    "symbol-digit": {
+      "name": "Codice dei simboli",
+      "description": "Usa la legenda per abbinare ogni simbolo al suo numero, il più velocemente possibile.",
+      "instruction": "La legenda in alto abbina nove simboli ai numeri da 1 a 9. Al centro compare un simbolo: tocca il suo numero, oppure premilo sulla tastiera. Completane il più possibile in 90 secondi. Gli abbinamenti cambiano a ogni partita.",
+      "science": "È un compito di sostituzione simbolo-numero. Una sua versione faceva parte dei test Army Beta dell’esercito americano nel 1917; David Wechsler lo inserì nelle sue scale di intelligenza dal 1939, dove sopravvive come subtest Cifrario; e il Symbol Digit Modalities Test di Aaron Smith (1973) si usa in neurologia, per esempio per seguire la sclerosi multipla. È molto sensibile ma poco specifico: velocità, scansione visiva e ricordo degli abbinamenti contano tutti, quindi un punteggio basso dice che qualcosa ti ha rallentato, non cosa.",
+      "curiosity": "I punteggi in questo compito calano in modo costante con l’età già dalla prima età adulta, uno degli effetti dell’età più netti nei test cognitivi. Si diventa anche più veloci man mano che si impara la legenda a memoria, ed è per questo che qui gli abbinamenti cambiano a ogni partita.",
+      "perMinute": "Corrette al minuto",
+      "legend": "Legenda"
     },
     "sustained-attention": {
       "name": "Attenzione Sostenuta",

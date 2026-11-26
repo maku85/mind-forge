@@ -38,6 +38,14 @@ describe("computeCognitiveProfile", () => {
     expect(p.processingSpeed).toBe(70);
   });
 
+  it("averages the speed games that were played, ignoring missing ones", () => {
+    const both = computeCognitiveProfile([session({ "rapid-categorization": 40, "symbol-digit": 80 })]);
+    const one = computeCognitiveProfile([session({ "symbol-digit": 80 })]);
+    // no reaction-time metrics here, so speed = 0.6 * game average
+    expect(both.processingSpeed).toBe(Math.round(60 * 0.6));
+    expect(one.processingSpeed).toBe(Math.round(80 * 0.6));
+  });
+
   it("takes details from the newest session (index 0)", () => {
     const p = computeCognitiveProfile([session({ stroop: 90 }), session({ stroop: 10 })]);
     expect(p.details.stroop.score).toBe(90);

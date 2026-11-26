@@ -1,6 +1,6 @@
 # Mind Forge
 
-Ten short games based on classic neuropsychological tasks, plus a daily session that picks four of them for the areas where you score lowest. English and Italian. Progress stays in your browser.
+Eleven short games based on classic neuropsychological tasks, plus a daily session that picks four of them for the areas where you score lowest. English and Italian. Progress stays in your browser.
 
 **Live demo:** https://maku85.github.io/mind-forge/
 
@@ -22,6 +22,7 @@ Each game is a browser version of a task used in cognitive psychology research, 
 | ◆ Flexibility | Cognitive Flexibility | Cued task switching | Accuracy, switch cost |
 | ◆ Flexibility | Rule Finder | Wisconsin Card Sorting Test (1948) | Rules found, perseverative errors |
 | ⬢ Speed | Cognitive Speed | Parity judgement | Accuracy, reaction time |
+| ⬢ Speed | Symbol Code | Symbol-digit substitution (WAIS Coding, SDMT) | Correct per minute, accuracy |
 
 Delayed Recognition only runs inside the daily session, because it tests words memorised at the start of it.
 

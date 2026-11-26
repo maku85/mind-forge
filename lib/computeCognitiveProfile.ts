@@ -105,8 +105,10 @@ export function computeCognitiveProfile(sessions: DailySession[]): CognitiveProf
   });
   
   const avgSystemRT = allRTs.length > 0 ? allRTs.reduce((a, b) => a + b, 0) / allRTs.length : 0;
-  const speedRC = getGameAvg("rapid-categorization");
-  const speedScore = Math.round((speedRC * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
+  // Average only the speed games that have been played, so a missing one does not count as 0
+  const speedGames = ["rapid-categorization", "symbol-digit"].map(getGameAvg).filter(v => v > 0);
+  const speedGamesAvg = speedGames.length > 0 ? speedGames.reduce((a, b) => a + b, 0) / speedGames.length : 0;
+  const speedScore = Math.round((speedGamesAvg * 0.6) + (normalizeRT(avgSystemRT) * 0.4));
 
   // Prepare details from latest session
   const details: CognitiveProfile["details"] = {};
